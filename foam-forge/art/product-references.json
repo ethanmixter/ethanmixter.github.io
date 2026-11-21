@@ -1,0 +1,45 @@
+{
+  "purpose": "Visual references for stylized, nonfunctional game models. Gameplay statistics are unchanged.",
+  "products": [
+    {
+      "asset": "nerf-1",
+      "product": "Elite 2.0 Echo CS-10",
+      "reference": "https://consumercare.hasbro.com/en-gb/product/nerf-elite-2-0-echo-cs-10-blaster-24-nerf-darts-10-dart-clip-removable-stock-and-barrel-extension-4-tactical-rails/19599B84-133C-41C0-94E0-D75159A6B426"
+    },
+    {
+      "asset": "nerf-2",
+      "product": "Rival Kronos XVIII-500 (red)",
+      "reference": "https://www.oztoystore.com.au/products/nerf-rival-kronos-xv111-500-limited-edition-red-colour"
+    },
+    {
+      "asset": "nerf-3",
+      "product": "Rival Prometheus MXVIII-20K",
+      "reference": "https://instructions.hasbro.com/es-cl/instruction/nerf-rival-prometheus-mxviii-20k"
+    },
+    {
+      "asset": "nerf-4",
+      "product": "Elite 2.0 Turbine CS-18",
+      "reference": "https://instructions.hasbro.com/en-au/instruction/nerf-elite-2-0-turbine-cs-18-motorized-blaster-36-nerf-darts-18-dart-clip-built-in-customizing-capabilities"
+    },
+    {
+      "asset": "xshot-1",
+      "product": "Insanity Manic",
+      "reference": "https://www.toytriangle.com/brands/x-shot/x-shot-insanity-manic-blaster"
+    },
+    {
+      "asset": "xshot-2",
+      "product": "Insanity Mad Mega Barrel",
+      "reference": "https://zurutoys.com/en-NZ/products/xshot-insanity-mad-mega-barrel-300-darts-36612"
+    },
+    {
+      "asset": "xshot-3",
+      "product": "Insanity Motorized Rage Fire",
+      "reference": "https://zurutoys.com/en-GB/products/xshot-insanity-motorized-rage-fire-36673"
+    },
+    {
+      "asset": "xshot-4",
+      "product": "Excel Hawk Eye (white/teal)",
+      "reference": "https://www.bol.com/nl/nl/p/zuru-x-shot-excel-hawk-eye-blaster-16-darts/9300000040530826/"
+    }
+  ]
+}

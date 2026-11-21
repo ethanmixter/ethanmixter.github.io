@@ -7,7 +7,7 @@ const dartsPerShot=()=>combined?3:equipped===7?4:1;
 let questStarted=0,questSeconds=0,earnedTimeBonus=0;
 const timeBonus=seconds=>Math.max(0,Math.floor(questConfig().bonus*2*(1-seconds/(questConfig().bots*12))));
 let equipped=0,combined=false,triggerHeld=false,nextShot=0,autoFireLatched=false;
-const roster={'X-Shot':['Pocket 2','Insanity Manic','Mad Mega Barrel','Rage Fire','Hawkeye','Storm Scout · custom','Cyclone · custom','Thunderbolt · custom'],'Nerf':['Pocket 2','Elite 2.0 Echo','Rival Kronos','Rival Prometheus','Elite 2.0 Turbine','Thunder Scout · custom','Volt Runner · custom','Dome Defender · custom','Ultra Nerf MOAB']};
+const roster={'X-Shot':['Pocket 2 · custom','Insanity Manic','Mad Mega Barrel','Rage Fire','Hawkeye','Storm Scout · custom','Cyclone · custom','Thunderbolt · custom'],'Nerf':['Pocket 2 · custom','Elite 2.0 Echo','Rival Kronos','Rival Prometheus','Elite 2.0 Turbine','Thunder Scout · custom','Volt Runner · custom','Dome Defender · custom','Ultra Nerf MOAB · custom']};
 let turretEnabled=false,turretNext=0,turretAmmo=20,turretReloadUntil=0,turretBeam=null;
 let questLevel=1,questUnlocked=1,questWon=false;
 let abilityShots=0,laserUntil=0,specialFx=[],multiplayerHit=null,multiplayerDraw=null;
@@ -41,12 +41,12 @@ function drawAbilityHUD(){
  }
  if(mode!=='forge')return;
  const info=specialInfo();
- const width=Math.min(370,W-32),height=64,x=W-width-18,y=20,activeLaser=laserUntil>clock;
+ const width=W-36,height=50,x=18,y=H*.68,activeLaser=laserUntil>clock;
  ctx.save();ctx.fillStyle='#102427ed';ctx.strokeStyle=activeLaser?'#ff665d':'#d6f76c';ctx.lineWidth=2;ctx.fillRect(x,y,width,height);ctx.strokeRect(x,y,width,height);
  ctx.fillStyle=activeLaser?'#ff8b82':'#d6f76c';ctx.font='800 11px sans-serif';ctx.textAlign='left';ctx.fillText('BLASTER SPECIAL · '+info[0],x+14,y+23);
  ctx.fillStyle='#e7f1ed';ctx.font='12px sans-serif';ctx.fillText(info[1],x+14,y+46);ctx.restore();
 }
-function update(){updateTurretUI();updateQuestPicker();saveProgress();updateAccessories(); $('coins').textContent=coins;$('ammo').textContent=`${ammo} / ${cap()}`;$('reloadLabel').textContent=reloading>0?'RELOADING…':'RELOAD [R]';$('health').textContent=mode==='quest'?'♥ '+health+' / '+maxHealth()+' lives':'FREE PLAY';$('stats').textContent=`${hits} hits · ${shots} shots`;$('blasterName').textContent=brand+' · '+(combined?'Full Insanity':roster[brand][equipped]);$('fireHint').textContent=combined?'HOLD TO AUTO FIRE · 3-DART MULTI-SHOT':automatic()?'HOLD CLICK / TOUCH TO AUTO FIRE':equipped===7?'CLICK / TAP · 4-DART MULTI-SHOT':'CLICK / TAP TO SHOOT';for(let i=1;i<=8;i++){const button=$('blaster'+i),have=owned[brand].includes(i);button.hidden=i>=roster[brand].length;if(button.hidden)continue;button.textContent=roster[brand][i]+(have?' · Equip':' · ◈ '+mainCosts[i]+(buildTier()<mainTier[i]?' · Tier '+mainTier[i]:''));button.disabled=!have&&(buildTier()<mainTier[i]||coins<mainCosts[i]);button.classList.toggle('selected',equipped===i&&!combined);} $('combine').hidden=brand!=='X-Shot';$('combine').disabled=turretEnabled||!ultimate()||!fullSet()||combined;$('combine').textContent=turretEnabled?'Turn off turret to combine':combined?'FULL INSANITY EQUIPPED':'Combine all three → Full Insanity';$('unlockHint').textContent=unlocked()===3?(brand==='Nerf'?'Core mains unlocked. MOAB needs 10 upgrades in every part.':'All core mains unlocked. Keep upgrading!'):'Upgrade all three parts to '+['II','III','IV'][unlocked()]+' to open tier '+(unlocked()+1)+' mains'+'.';$('dream').textContent=brand==='Nerf'?'Ultra Nerf MOAB · Tier 10':'X-Shot · Full Insanity';$('progress').style.width=Math.min(9,Object.values(levels).reduce((a,b)=>a+Math.min(b,3),0))/9*100+'%';for(const k of Object.keys(levels)){ $(k+'Level').textContent='Lv '+(levels[k]+1);$(k+'Buy').textContent='◈ '+price(k);$(k+'Buy').disabled=coins<price(k);} }
+function update(){updateTurretUI();updateQuestPicker();saveProgress();updateAccessories(); $('coins').textContent=coins;$('ammo').textContent=`${ammo} / ${cap()}`;$('reloadLabel').textContent=reloading>0?'RELOADING…':'RELOAD [R]';$('health').textContent=mode==='quest'?'♥ '+health+' / '+maxHealth()+' lives':'FREE PLAY';$('stats').textContent=`${hits} hits · ${shots} shots`;$('blasterName').textContent=brand+' · '+(combined?'Full Insanity':roster[brand][equipped]);$('fireHint').textContent=combined?'HOLD TO AUTO FIRE · 3-DART MULTI-SHOT':automatic()?'HOLD CLICK / TOUCH TO AUTO FIRE':equipped===7?'CLICK / TAP · 4-DART MULTI-SHOT':'CLICK / TAP TO SHOOT';for(let i=1;i<=8;i++){const button=$('blaster'+i),have=owned[brand].includes(i);button.hidden=i>=roster[brand].length;if(button.hidden)continue;button.style.backgroundImage='url(assets/blasters/'+(brand==='Nerf'?'nerf':'xshot')+'-'+i+'-workshop.png?v=real2)';button.textContent=roster[brand][i]+(have?' · Equip':' · ◈ '+mainCosts[i]+(buildTier()<mainTier[i]?' · Tier '+mainTier[i]:''));button.disabled=!have&&(buildTier()<mainTier[i]||coins<mainCosts[i]);button.classList.toggle('selected',equipped===i&&!combined);} $('combine').hidden=brand!=='X-Shot';$('combine').disabled=turretEnabled||!ultimate()||!fullSet()||combined;$('combine').textContent=turretEnabled?'Turn off turret to combine':combined?'FULL INSANITY EQUIPPED':'Combine all three → Full Insanity';$('unlockHint').textContent=unlocked()===3?(brand==='Nerf'?'Core mains unlocked. MOAB needs 10 upgrades in every part.':'All core mains unlocked. Keep upgrading!'):'Upgrade all three parts to '+['II','III','IV'][unlocked()]+' to open tier '+(unlocked()+1)+' mains'+'.';$('dream').textContent=brand==='Nerf'?'Ultra Nerf MOAB · Tier 10':'X-Shot · Full Insanity';$('progress').style.width=Math.min(9,Object.values(levels).reduce((a,b)=>a+Math.min(b,3),0))/9*100+'%';for(const k of Object.keys(levels)){ $(k+'Level').textContent='Lv '+(levels[k]+1);$(k+'Buy').textContent='◈ '+price(k);$(k+'Buy').disabled=coins<price(k);} }
 function spawn(i){return {slot:i,coverY:.44+Math.floor(i/4)*.16,exposure:0,fired:false,cycle:Math.random()*2,x:.14+(i%4)*.23,y:.34+Math.floor(i/4)*.19,base:.14+(i%4)*.23,r:.035+Math.random()*.01,hp:mode==='quest'?questConfig().hp:1,max:mode==='quest'?questConfig().hp:1,phase:Math.random()*6,age:0,deadline:7+Math.random()*4};}
 function practiceRespawn(oldTarget){const used=new Set(targets.filter(t=>t!==oldTarget).map(t=>t.slot)),open=[];for(let i=0;i<8;i++)if(!used.has(i))open.push(i);return spawn(open[Math.floor(Math.random()*open.length)]??oldTarget.slot??0);}
 function start(m){turretAmmo=turretStats().capacity;turretReloadUntil=0;turretNext=clock+.6;turretBeam=null;stopHandsFree();questStarted=Date.now();questSeconds=0;earnedTimeBonus=0;questWon=false;$('defeatScreen').hidden=true;if(typeof music!=='undefined')changeMusic(m);keys.clear();player.x=0;player.y=0;enemyDarts=[];triggerHeld=false;mode=m;document.body.classList.toggle('in-quest',m==='quest');document.body.classList.toggle('in-forge',m==='forge');health=maxHealth();kills=0;reloading=0;ammo=cap();active=true;targets=Array.from({length:m==='forge'?0:m==='practice'?6:4},(_,i)=>spawn(i));$('modeTitle').textContent=m==='forge'?'The Thunderdome':m==='practice'?'Target practice':'Bot Quest · Level '+questLevel;$('practice').classList.toggle('active',m==='practice');$('quest').classList.toggle('active',m==='quest');$('objective').textContent=m==='practice'?'Hit targets · earn 5 coins each':'Tag '+questConfig().bots+' bots · 0 / '+questConfig().bots;toast(m==='forge'?'Welcome to the Thunderdome. Make your blaster yours.':m==='practice'?'Pick a target. Every hit earns coins.':'Bots pop out of cover! WASD / arrows to dodge their darts.');update();}
@@ -96,15 +96,10 @@ function shoot(){
  update();if(!ammo&&active)reload();
 }
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill();}function circle(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
-function scene(){if(mode==='forge'){forgeScene();return;}let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#8ccdd0');sky.addColorStop(.5,'#c0ddd3');sky.addColorStop(.501,'#547b70');sky.addColorStop(1,'#233f3b');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-// Geometric 3D arena geometry, target hitboxes, and the equipped blaster are rendered by the game engine.
-poly([[0,H*.28],[W*.2,H*.36],[W*.2,H*.56],[0,H*.68]],'#427371');poly([[W,H*.2],[W*.82,H*.35],[W*.82,H*.57],[W,H*.69]],'#386562');rect(W*.2,H*.36,W*.62,H*.2,'#63968a');rect(W*.2,H*.36,W*.62,7,'#dcdea5');for(let i=0;i<14;i++)rect(W*(.205+i*.045),H*.38,2,H*.14,'#82afa1');
-ctx.strokeStyle='#93b4a24a';ctx.lineWidth=1;for(let i=-5;i<8;i++){ctx.beginPath();ctx.moveTo(W*.5,H*.5);ctx.lineTo(i*W*.25,H);ctx.stroke();}for(let i=0;i<7;i++){let y=H*(.52+i*i*.012);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-function crate(x,y,s){poly([[x,y],[x+s,y],[x+s,y+s],[x,y+s]],'#c29c60');poly([[x,y],[x+s*.2,y-s*.17],[x+s*1.2,y-s*.17],[x+s,y]],'#edc778');poly([[x+s,y],[x+s*1.2,y-s*.17],[x+s*1.2,y+s*.83],[x+s,y+s]],'#806e45');rect(x+8,y+8,s-16,5,'#e4c47e');rect(x+8,y+s-14,s-16,5,'#846f45');}crate(W*.025,H*.54,W*.12);crate(W*.81,H*.55,W*.12);crate(W*.72,H*.44,W*.055);
-ctx.save();ctx.translate(W*.5,H*.285);ctx.fillStyle='#224a48';ctx.font=`800 ${W*.037}px sans-serif`;ctx.textAlign='center';ctx.fillText('FOAM  //  FORGE',0,0);ctx.font=`bold ${W*.011}px sans-serif`;ctx.fillText('PLAYGROUND TRAINING FACILITY',0,22);ctx.restore();
-for(const t of targets){let x=t.x*W,y=t.y*H,r=t.r*W;ctx.save();ctx.globalAlpha=.25;ctx.fillStyle='#0b2725';ctx.beginPath();ctx.ellipse(x,H*.63,r*1.2,r*.25,0,0,7);ctx.fill();ctx.restore();if(mode==='practice'){rect(x-3,y,6,H*.62-y,'#284847');circle(x,y,r+4,'#253f42');circle(x,y,r,'#ecedc4');circle(x,y,r*.73,'#ed7050');circle(x,y,r*.47,'#f5eeca');circle(x,y,r*.2,'#e9784b');}else{y=t.y*H;rect(x-r*.75,y-r*.35,r*1.5,r*1.4,'#df795f');rect(x-r*.9,y-r,r*1.8,r*1.15,'#f5a782');rect(x-r*.68,y-r*.73,r*1.36,r*.47,'#294a4c');circle(x-r*.35,y-r*.5,r*.1,'#dffa86');circle(x+r*.35,y-r*.5,r*.1,'#dffa86');rect(x-r*.5,y+r,r*.35,r*.5,'#294a4c');rect(x+r*.2,y+r,r*.35,r*.5,'#294a4c');ctx.strokeStyle=t.cycle>3?'#ff7861':'#e5ff96';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r*1.5,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,(4-t.cycle)/2));ctx.stroke();if(t.exposure>.4){rect(x-r,y-r*1.75,r*2,4,'#304b44');rect(x-r,y-r*1.75,r*2*t.hp/t.max,4,'#effcba');ctx.fillStyle='#f4ffdf';ctx.font='12px sans-serif';ctx.fillText(t.hp+' HP',x-r,y-r*1.9);}drawBotBlaster(t,x,y,r);drawCover(t);}}
+function scene(){if(mode==='forge'){forgeScene();return;}drawArenaEnvironment();
+for(const t of targets){let x=t.x*W,y=t.y*H,r=t.r*W;ctx.save();ctx.globalAlpha=.25;ctx.fillStyle='#0b2725';ctx.beginPath();ctx.ellipse(x,H*.63,r*1.2,r*.25,0,0,7);ctx.fill();ctx.restore();if(mode==='practice'){drawRangeTarget(x,y,r);}else{y=t.y*H;drawArenaBot(t,x,y,r);ctx.strokeStyle=t.cycle>3?'#ff7861':'#e5ff96';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r*1.5,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,(4-t.cycle)/2));ctx.stroke();if(t.exposure>.4){rect(x-r,y-r*1.75,r*2,4,'#304b44');rect(x-r,y-r*1.75,r*2*t.hp/t.max,4,'#effcba');ctx.fillStyle='#f4ffdf';ctx.font='12px sans-serif';ctx.fillText(t.hp+' HP',x-r,y-r*1.9);}drawBotBlaster(t,x,y,r);drawCover(t);}}
 }
-function blaster(){ctx.save();if(mode==='forge'){ctx.translate(W*.14,-H*.08);ctx.translate(W*.57,H*.8);ctx.scale(1.45,1.45);ctx.rotate(.55);ctx.translate(-W*.57,-H);}let kick=recoil*16;ctx.translate(W*.57+ (look.x-.5)*50,H+(look.y-.5)*22+kick+(reloading?Math.sin(Math.PI*(1-reloading/reloadDuration))*65:0));let s=Math.min(W/850,H/570);ctx.scale(s,s);ctx.rotate(-.13+(reloading?Math.sin(Math.PI*(1-reloading/reloadDuration))*.18:0));let color=brand==='Nerf'?(equipped===2?'#df4944':equipped===3?'#d9dfe0':'#36a1c4'):'#35b9d4';poly([[-40,30],[-24,-100],[36,-90],[58,30]],'#283c45');poly([[-75,-90],[-90,-168],[-35,-228],[74,-224],[112,-150],[74,-72]],color);poly([[-35,-228],[-31,-273],[54,-273],[74,-224]],'#d9e3da');rect(-24,-273,69,39,'#ed7952');rect(-14,-263,47,19,'#2a4448');poly([[75,-224],[112,-150],[74,-72],[59,-163]],'#a47b2c');rect(-55,-165,102,48,'#31494f');rect(-40,-151,70,9,'#c7e2cf');rect(-68,-93,127,15,'#ed7d4c');for(let i=0;i<3+Math.min(levels.spring,6);i++)rect(-70+i*19,-196,9,19,'#425447');if(levels.capacity>0){rect(-85,-129,32,80,'#b4cac2');}drawModelDetails();drawUpgradeTrim();drawAttachments();drawReloadHand();ctx.restore();}
+function blaster(){if(drawRenderedBlaster())return;ctx.save();if(mode==='forge'){ctx.translate(W*.14,-H*.08);ctx.translate(W*.57,H*.8);ctx.scale(1.45,1.45);ctx.rotate(.55);ctx.translate(-W*.57,-H);}let kick=recoil*16;ctx.translate(W*.57+ (look.x-.5)*50,H+(look.y-.5)*22+kick+(reloading?Math.sin(Math.PI*(1-reloading/reloadDuration))*65:0));let s=Math.min(W/850,H/570);ctx.scale(s,s);ctx.rotate(-.13+(reloading?Math.sin(Math.PI*(1-reloading/reloadDuration))*.18:0));let color=brand==='Nerf'?(equipped===2?'#df4944':equipped===3?'#d9dfe0':'#36a1c4'):'#35b9d4';poly([[-40,30],[-24,-100],[36,-90],[58,30]],'#283c45');poly([[-75,-90],[-90,-168],[-35,-228],[74,-224],[112,-150],[74,-72]],color);poly([[-35,-228],[-31,-273],[54,-273],[74,-224]],'#d9e3da');rect(-24,-273,69,39,'#ed7952');rect(-14,-263,47,19,'#2a4448');poly([[75,-224],[112,-150],[74,-72],[59,-163]],'#a47b2c');rect(-55,-165,102,48,'#31494f');rect(-40,-151,70,9,'#c7e2cf');rect(-68,-93,127,15,'#ed7d4c');for(let i=0;i<3+Math.min(levels.spring,6);i++)rect(-70+i*19,-196,9,19,'#425447');if(levels.capacity>0){rect(-85,-129,32,80,'#b4cac2');}drawModelDetails();drawUpgradeTrim();drawAttachments();drawReloadHand();ctx.restore();}
 function frame(ms){let dt=Math.min((ms-last)/1000,.05);last=ms;clock+=dt;const follow=1-Math.exp(-dt*10);look.x+=(aim.x-look.x)*follow;look.y+=(aim.y-look.y)*follow;if((autoFireLatched||(triggerHeld&&automatic()))&&active&&mode!=='forge'&&clock>=nextShot){shoot();nextShot=clock+(automatic()?fireInterval():.3);}recoil=Math.max(0,recoil-dt*7);if(reloading){reloading-=dt;if(reloading<=0){reloading=0;ammo=cap();update();}}updateCombat(dt);updateTurret();if(mode==='quest'&&active){questSeconds=(Date.now()-questStarted)/1000;$('questTimer').textContent=questSeconds.toFixed(1)+'s · speed bonus +'+timeBonus(questSeconds);}ctx.save();if(mode!=='forge'){ctx.translate(W/2,H/2);ctx.scale(zoom(),zoom());const center=viewCenter();ctx.translate(-center.x*W,-center.y*H);}scene();ctx.restore();if(multiplayerDraw)multiplayerDraw();drawEnemyDarts();drawTurret();for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=220*dt;p.life-=dt;const screen=worldToScreen({x:p.x/W,y:p.y/H});rect(screen.x*W,screen.y*H,5,5,p.color);}particles=particles.filter(p=>p.life>0);blaster();for(const t of tracers){const screen=worldToScreen(t);ctx.strokeStyle='#fbf5a9';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W*.59,H*.69);ctx.lineTo(screen.x*W,screen.y*H);ctx.stroke();circle(screen.x*W,screen.y*H,5,'#fff3b4');t.t-=dt;}tracers=tracers.filter(t=>t.t>0);let ax=mode==='forge'?-100:aim.x*W,ay=aim.y*H;ctx.strokeStyle='#ffffffd9';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ax,ay,9,0,7);ctx.moveTo(ax-16,ay);ctx.lineTo(ax-5,ay);ctx.moveTo(ax+5,ay);ctx.lineTo(ax+16,ay);ctx.moveTo(ax,ay-16);ctx.lineTo(ax,ay-5);ctx.moveTo(ax,ay+5);ctx.lineTo(ax,ay+16);ctx.stroke();drawSight(ax,ay);if(clock>toastUntil)$('toast').style.opacity=0;requestAnimationFrame(frame);}
 var music;
 const SAVE_KEY='foam-forge-progress-v1';
@@ -119,7 +114,50 @@ $('xshot').classList.toggle('active',brand==='X-Shot');
 new ResizeObserver(()=>{let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);}).observe(canvas);start('forge');requestAnimationFrame(frame);
 if(document.modelContext?.registerTool){const lifecycle=new AbortController();try{Promise.resolve(document.modelContext.registerTool({name:'start_foam_session',description:'Start a fresh target practice session or bot quest. Keeps earned coins and upgrades.',inputSchema:{type:'object',properties:{mode:{type:'string',enum:['forge','practice','quest']}},required:['mode'],additionalProperties:false},annotations:{readOnlyHint:false},execute(input){if(!input||!['forge','practice','quest'].includes(input.mode))throw new Error('Choose forge, practice or quest');start(input.mode);return {mode,coins,ammo};}},{signal:lifecycle.signal})).catch(()=>{});}catch{}window.addEventListener('pagehide',()=>lifecycle.abort(),{once:true});}
 
-function forgeScene(){let bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#172e33');bg.addColorStop(1,'#42625a');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.strokeStyle='#8eb6a51c';ctx.lineWidth=1;for(let x=0;x<W;x+=35){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=35){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}ctx.save();ctx.translate(W*.66,H*.46);ctx.rotate(-.2);ctx.strokeStyle='#bde58c30';ctx.lineWidth=2;for(let r of [W*.19,W*.23]){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();}ctx.restore();poly([[0,H*.79],[W,H*.79],[W,H],[0,H]],'#12292b');rect(0,H*.79,W,5,'#93ab67');for(let i=0;i<W/30;i++)poly([[i*30,H*.79],[i*30+12,H*.79],[i*30,H*.79+5],[i*30-12,H*.79+5]],'#263c33');ctx.fillStyle='#c8e6b5';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('BLASTER WORKBENCH',W*.66,H*.72);ctx.textAlign='left';}
+function forgeScene(){
+ const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0b1424');bg.addColorStop(1,'#203d50');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#547b9220';ctx.lineWidth=1;
+ for(let x=0;x<W;x+=42){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+ for(let y=0;y<H;y+=42){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ const glow=ctx.createRadialGradient(W*.64,H*.48,0,W*.64,H*.48,W*.4);glow.addColorStop(0,'#4ccfdd35');glow.addColorStop(1,'#4ccfdd00');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.translate(W*.64,H*.66);ctx.scale(1,.28);
+ for(const [r,c] of [[W*.29,'#07121c'],[W*.27,'#36566a'],[W*.25,'#162d40']])circle(0,0,r,c);
+ ctx.strokeStyle='#55d9e9';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,W*.26,0,Math.PI*2);ctx.stroke();ctx.restore();
+ rect(0,H*.77,W,H*.23,'#0b1724');rect(0,H*.77,W,2,'#3a657b');
+}
+function drawArenaEnvironment(){
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#101f38');sky.addColorStop(.5,'#405d79');sky.addColorStop(.501,'#263b50');sky.addColorStop(1,'#0c1727');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // A roofed sport arena with luminous lane markings and padded barriers.
+ poly([[0,0],[W,0],[W*.8,H*.18],[W*.2,H*.18]],'#101b2b');
+ for(let i=0;i<5;i++){const x=W*(.08+i*.21);poly([[x,0],[x+W*.025,0],[W*.5+(x-W*.5)*.6,H*.19],[W*.5+(x-W*.5)*.6-W*.01,H*.19]],'#5b8b9e');}
+ poly([[0,H*.16],[W*.2,H*.31],[W*.2,H*.58],[0,H*.75]],'#1a344b');
+ poly([[W,H*.16],[W*.8,H*.31],[W*.8,H*.58],[W,H*.75]],'#1b3049');
+ rect(W*.2,H*.31,W*.6,H*.27,'#263e55');rect(W*.2,H*.32,W*.6,4,'#60e2ed');
+ for(let i=0;i<10;i++){rect(W*(.21+i*.06),H*.35,W*.045,H*.19,i%2?'#304d65':'#35566c');rect(W*(.225+i*.06),H*.37,W*.015,4,'#6a91a2');}
+ ctx.strokeStyle='#668da330';ctx.lineWidth=1;
+ for(let i=-6;i<=8;i++){ctx.beginPath();ctx.moveTo(W*.5,H*.5);ctx.lineTo(i*W*.2,H);ctx.stroke();}
+ for(let i=0;i<7;i++){const y=H*(.53+i*i*.013);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ for(const edge of [.15,.85]){ctx.strokeStyle='#57d5e688';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W*(.5+(edge-.5)*.15),H*.55);ctx.lineTo(W*edge,H);ctx.stroke();}
+ function barrier(x,y,w,h){poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],'#24465a');poly([[x,y],[x+w*.15,y-h*.13],[x+w*1.15,y-h*.13],[x+w,y]],'#4d7a8e');poly([[x+w,y],[x+w*1.15,y-h*.13],[x+w*1.15,y+h*.87],[x+w,y+h]],'#122d42');rect(x,y+h*.15,w,h*.15,'#ff9c47');rect(x+w*.12,y+h*.55,w*.65,3,'#6a93a7');}
+ barrier(W*.025,H*.56,W*.12,H*.15);barrier(W*.82,H*.56,W*.12,H*.15);barrier(W*.72,H*.45,W*.06,H*.09);
+ ctx.save();ctx.textAlign='center';ctx.fillStyle='#edf9ff';ctx.font='800 '+W*.036+'px sans-serif';ctx.fillText('FOAM / FORGE',W*.5,H*.24);ctx.fillStyle='#70dbe9';ctx.font='600 '+Math.max(10,W*.012)+'px sans-serif';ctx.fillText(mode==='quest'?'BOT LEAGUE  /  SECTOR '+questLevel:'PRECISION LAB  /  TARGET PRACTICE',W*.5,H*.275);ctx.restore();
+}
+function drawRangeTarget(x,y,r){
+ rect(x-4,y,8,H*.66-y,'#132c40');rect(x-2,y,2,H*.66-y,'#618a9d');
+ ctx.save();ctx.shadowColor='#5bdeed';ctx.shadowBlur=10;circle(x,y,r+4,'#57d5e6');ctx.restore();
+ circle(x,y,r,'#162d43');circle(x,y,r*.85,'#e9f2ec');circle(x,y,r*.65,'#ff9145');circle(x,y,r*.44,'#f5efdc');circle(x,y,r*.19,'#203e57');
+ for(let i=0;i<4;i++){const a=i*Math.PI/2;circle(x+Math.cos(a)*r*.94,y+Math.sin(a)*r*.94,2,'#e6fbff');}
+}
+function drawArenaBot(t,x,y,r){
+ const shell=t.max>3?'#9b79d3':'#f39b4b';
+ poly([[x-r*.66,y-r*.2],[x+r*.66,y-r*.2],[x+r*.52,y+r],[x-r*.52,y+r]],'#172d42');
+ poly([[x-r*.7,y-r*.18],[x,y+r*.1],[x+r*.7,y-r*.18],[x+r*.55,y+r*.7],[x-r*.55,y+r*.7]],shell);
+ for(const side of [-1,1]){circle(x+side*r*.79,y+r*.15,r*.24,'#25465a');rect(x+side*r*.65-r*.15,y+r*.8,r*.3,r*.65,'#132a40');}
+ poly([[x-r*.9,y-r*.84],[x-r*.65,y-r*1.1],[x+r*.65,y-r*1.1],[x+r*.9,y-r*.84],[x+r*.8,y-r*.15],[x-r*.8,y-r*.15]],'#e5edf1');
+ rect(x-r*.72,y-r*.83,r*1.44,r*.43,'#10283b');rect(x-r*.55,y-r*.67,r*1.1,r*.1,t.cycle>3?'#ff634d':'#5de9f0');
+ circle(x,y+r*.35,r*.19,'#182b40');circle(x,y+r*.35,r*.1,'#65e0ee');
+ rect(x-r*.1,y-r*1.35,r*.2,r*.25,'#35586c');circle(x,y-r*1.35,r*.09,'#ff9a48');
+}
 
 function drawModelDetails(){
  if(equipped===0)return;
@@ -254,7 +292,7 @@ function updateCombat(dt){
  for(const dart of enemyDarts){dart.age+=dt;if(dart.age>=(dart.flight||.65)&&!dart.done){dart.done=true;if(Math.hypot(player.x-dart.px,player.y-dart.py)<.033){health--;hitFlash=.25;update();if(health<=0){health=0;active=false;triggerHeld=false;enemyDarts=[];showDefeat();update();break;}}}}
  enemyDarts=enemyDarts.filter(d=>!d.done);
 }
-function drawCover(t){const x=t.x*W,r=t.r*W,y=t.coverY*H,w=r*3.3,h=r*2.6;rect(x-w/2,y,w,h,'#bd9255');rect(x-w/2+5,y+5,w-10,7,'#e6bd76');rect(x-w/2+5,y+h-12,w-10,7,'#866837');rect(x-w/2+6,y+10,7,h-20,'#e0b371');rect(x+w/2-13,y+10,7,h-20,'#e0b371');ctx.strokeStyle='#856734';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x-w/2+14,y+h-16);ctx.lineTo(x+w/2-14,y+16);ctx.stroke();}
+function drawCover(t){const x=t.x*W,r=t.r*W,y=t.coverY*H,w=r*3.3,h=r*2.6;rect(x-w/2,y,w,h,'#27495e');rect(x-w/2+5,y+5,w-10,7,'#ffac60');rect(x-w/2+5,y+h-12,w-10,7,'#162c42');rect(x-w/2+6,y+10,7,h-20,'#50778c');rect(x+w/2-13,y+10,7,h-20,'#50778c');ctx.strokeStyle='#3b6177';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x-w/2+14,y+h-16);ctx.lineTo(x+w/2-14,y+16);ctx.stroke();}
 function drawEnemyDarts(){if(mode!=='quest')return;for(const dart of enemyDarts){const from=worldToScreen(dart),p=Math.min(1,dart.age/(dart.flight||.65)),x=from.x+( .5+(dart.px-player.x)*3-from.x)*p,y=from.y+(.65+(dart.py-player.y)*3-from.y)*p;circle(x*W,y*H,4+p*9,'#ff986a');}if(hitFlash){ctx.fillStyle='rgba(255,85,60,'+hitFlash+')';ctx.fillRect(0,0,W,H);}}
 function drawReloadHand(){if(!reloading)return;const p=1-reloading/reloadDuration,reach=Math.sin(Math.PI*Math.min(1,p/.85)),x=-240+reach*207,y=15-reach*166;poly([[x-70,y+110],[x-95,y+63],[x-25,y-2],[x+14,y+30]],'#355c68');poly([[x-25,y-2],[x-22,y-28],[x+7,y-35],[x+30,y-16],[x+29,y+18],[x+14,y+30]],'#d5a27e');for(let i=0;i<3;i++){rect(x-13+i*10,y-37,8,24,'#eac454');rect(x-13+i*10,y-42,8,7,'#f07e40');}if(p>.7){rect(-42,-218+(p-.7)*65,90,12,'#c8ded2');} }
 
@@ -404,9 +442,12 @@ function drawTurret(){
  const x=W*.10,y=H*.76,s=Math.min(W/1000,H/650);
  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
  poly([[-15,0],[-48,91],[-38,91],[0,20],[38,91],[48,91],[15,0]],'#304d50');
+ const turretArt=loadBlasterArt('xshot-3-workshop');
+ if(turretArt.complete&&turretArt.naturalWidth){ctx.drawImage(turretArt,-120,-145,240,240);}else{
  rect(-47,-65,94,57,'#3eaabe');rect(-53,-58,106,10,'#ff922e');
  circle(0,-77,31,'#273e47');for(let i=0;i<6;i++){const a=i*Math.PI/3+(turretBeam&&clock<turretBeam.until?clock*8:0);circle(Math.cos(a)*18,-77+Math.sin(a)*18,8,'#f48b36');circle(Math.cos(a)*18,-77+Math.sin(a)*18,4,'#22373e');}
  for(let i=0;i<5;i++)rect(44+i*4,-43+i*13,20,8,'#ecab44');
+ }
  ctx.fillStyle='#dafa9e';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText(turretReloadUntil?'RELOADING':'RAGE FIRE · '+turretAmmo,0,112);ctx.restore();
  if(turretBeam&&clock<turretBeam.until){const point=worldToScreen(turretBeam);ctx.strokeStyle='#ffa850';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y-77*s);ctx.lineTo(point.x*W,point.y*H);ctx.stroke();}
 }
@@ -424,3 +465,27 @@ function drawMoab(){
 }
 function hideHeavyReceiver(){if(isMoab()||(brand==='X-Shot'&&equipped===3))rect(-64,-174,120,61,'#294955');}
 const multiplayerScript=document.createElement('script');multiplayerScript.src='multiplayer.js';multiplayerScript.defer=true;document.body.append(multiplayerScript);
+
+// Blender renders are loaded on demand; the vector art remains a safe fallback.
+const blasterArt=new Map();
+function renderedBlasterImage(view){
+ const key=(combined?'combo-0':(brand==='Nerf'?'nerf':'xshot')+'-'+equipped)+'-'+view;
+ return loadBlasterArt(key);
+}
+function loadBlasterArt(key){
+ if(!blasterArt.has(key)){const image=new Image();image.src='assets/blasters/'+key+'.png?v=real2';blasterArt.set(key,image);}
+ return blasterArt.get(key);
+}
+function drawRenderedBlaster(){
+ const workshop=mode==='forge',image=renderedBlasterImage(workshop?'workshop':'play');
+ if(!image.complete||!image.naturalWidth)return false;
+ const scale=Math.min(W/850,H/570),size=(workshop?(equipped===0||brand==='Nerf'&&equipped===2?780:570):650)*scale;
+ const reload=reloading?Math.sin(Math.PI*(1-reloading/reloadDuration)):0;
+ ctx.save();
+ ctx.translate(workshop?W*.64:W*.59+(look.x-.5)*50,workshop?H*.46:H*.91+(look.y-.5)*22+recoil*16+reload*85);
+ ctx.rotate(workshop?Math.sin(clock*.55)*.025:-.12+reload*.18);
+ ctx.drawImage(image,-size/2,-size/2,size,size);
+ ctx.restore();
+ if(reloading){ctx.save();ctx.translate(W*.57,H+reload*65);ctx.scale(scale,scale);drawReloadHand();ctx.restore();}
+ return true;
+}
