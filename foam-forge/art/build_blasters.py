@@ -1,7 +1,7 @@
 """Rebuild the editable blaster library and transparent in-game sprites in Blender."""
 import bpy, math
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Vector, Matrix
 ROOT=Path(__file__).resolve().parents[1]
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
 scene=bpy.context.scene
@@ -130,6 +130,13 @@ for brand,count in [('nerf',9),('xshot',8),('combo',1)]:
     for side in (-1,1):
      box('Insanity side pod',(.1,side*.85,.5),(2.1,.45,.6),teal)
      cyl('Insanity side muzzle',(1.3,side*.85,.5),.22,.4,orange)
+  if brand=='xshot' and i==6:
+   # Cyclone's drum axis follows the barrel (+X), not the side of the receiver.
+   turn=Matrix.Rotation(-math.pi/2,3,'Z');pivot=Vector((.4,0,-.37))
+   for o in parts:
+    if o.name.startswith(('Dart drum','Drum face','Drum hub','Dart chamber')):
+     o.location=pivot+turn@(o.location-pivot)
+     o.rotation_euler=(turn@o.rotation_euler.to_matrix()).to_euler()
   collection=bpy.data.collections.new(f'{brand}-{i}'); scene.collection.children.link(collection)
   for o in parts:
    for c in list(o.users_collection): c.objects.unlink(o)
