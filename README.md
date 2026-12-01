@@ -26,10 +26,11 @@ HTTP (GitHub Pages or `python3 -m http.server`); opening the file directly won't
 the 3D models. Internet access is required for the Three.js CDN and Google Fonts.
 The models and art were made in Blender; `models/`, `tex/` and `sprites/` hold the exports.
 
-### Kepler Drift cloud saves (optional)
+### Kepler Drift online saves (optional)
 
-Progress always saves in the browser, and save codes move it between devices.
-To turn on "Sign in with Google" so saves follow a Google account:
+Progress always saves in the browser. With Firebase switched on, players also get
+**short save codes** (10 characters, like `7KQ2M-XRH4P`) and **Sign in with Google**.
+Without it, the game falls back to long save codes that hold the whole save.
 
 1. At https://console.firebase.google.com create a project (Analytics can be off).
 2. Project settings → Your apps → add a **Web** app. Copy `apiKey`, `authDomain`,
@@ -46,8 +47,17 @@ service cloud.firestore {
     match /saves/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    match /codes/{code} {
+      allow get: if true;
+      allow create: if code.size() == 10
+        && request.resource.data.keys().hasOnly(['s', 't'])
+        && request.resource.data.s is string
+        && request.resource.data.s.size() < 60000;
+    }
   }
 }
 ```
 
-Each player's save is stored at `saves/{their uid}` and only they can read or write it.
+Each Google player's save is stored at `saves/{their uid}` and only they can read or
+write it. Each short code is a snapshot stored at `codes/{CODE}`: anyone who types the
+code can load it, nobody can change or delete it, and codes can't be listed.

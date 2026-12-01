@@ -138,6 +138,10 @@ body.combat .hint{display:none}
 .acct section{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}
 .acct p{margin:0} .acct .muted{color:var(--muted);font-size:13px}
 .acct .save-sum{font-family:var(--mono);font-size:12.5px;color:var(--text)}
+.acct input.code{width:100%;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:20px;letter-spacing:.12em;padding:10px;text-align:center;text-transform:uppercase}
+.acct input.code::placeholder{text-transform:none;letter-spacing:.04em;font-size:16px}
+.acct input.code:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.acct input.code.long{font-size:12px;letter-spacing:0;text-transform:none;text-align:left}
 .acct textarea{width:100%;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:12px;padding:8px;resize:vertical}
 .acct textarea:focus-visible,.acct .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
 .acct .lbl{font-size:12px;color:var(--muted)} .acct .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -232,10 +236,10 @@ button{touch-action:manipulation}
     <div class="acct-head"><h2 id="acctTitle">Account & saves</h2><button class="btn" id="acctClose" aria-label="Close">Close</button></div>
     <section><h3>On this device</h3><p class="muted">Your colony saves automatically in this browser every few seconds.</p><p class="save-sum" id="acctDevice"></p></section>
     <section><h3>Across your devices</h3><div id="acctCloud"></div></section>
-    <section><h3>Save codes</h3><p class="muted">Copy a code here, then load it on another device. No account needed.</p>
-      <button class="btn" id="copyCode">Copy save code</button>
-      <label for="codeOut" class="sr">Your save code</label><textarea id="codeOut" rows="2" readonly placeholder="Your code appears here"></textarea>
-      <label for="codeIn" class="lbl">Load a save code</label><textarea id="codeIn" rows="2" placeholder="Paste a code that starts with KD1:"></textarea>
+    <section><h3>Save codes</h3><p class="muted" id="codeHelp">Get a code here, then type it into “Load a save code” on another device. No account needed.</p>
+      <button class="btn" id="copyCode">Get save code</button>
+      <label for="codeOut" class="sr">Your save code</label><input id="codeOut" class="code" readonly placeholder="Your code appears here" autocomplete="off" spellcheck="false">
+      <label for="codeIn" class="lbl">Load a save code</label><input id="codeIn" class="code" placeholder="Like 7KQ2M-XRH4P" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <button class="btn" id="loadCode">Load save code</button></section>
     <p class="acct-status" id="acctStatus" role="status" hidden></p>
   </div>
@@ -872,7 +876,7 @@ function updHud(){
   $('foesTxt').textContent=`${C.queue.length+C.ships.length} / ${C.total}`;
 }
 function endCombat(win, abandoned){
-  if(C.over) return; C.over=true; C.firing=false;
+  if(C.over) return; C.over=true; C.firing=false; C.won=!!win; if(!win) C.lostFight=true;   // losers' foes fly off
   const b=C.b;
   if(win){
     const bonus=Math.round(Math.max(price(b)*0.6, econ().crs*25, 40)*(C.bonusMult||1));
@@ -940,7 +944,8 @@ function boom(x,y,z,big,col){
 function combatUpdate(dt){
   C.time+=dt;
   if(!C.aim) C.aim={x:W/2,y:H*0.42};
-  if(C.over){ // let particles finish
+  if(C.over){ // let particles finish; after a loss the surviving pirates fly off with the station
+    if(!C.won){ for(const s of C.ships){ s.leave=(s.leave||0)+dt; s.z+=dt*(40+s.leave*s.leave*420); s.yn-=dt*.15; } C.ships=C.ships.filter(s=>s.z<1400); }
     for(const p of C.parts){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=.97; p.vy*=.97; p.life-=dt; }
     C.parts=C.parts.filter(p=>p.life>0); return;
   }
@@ -1695,6 +1700,15 @@ G.combat3d=null;
       // ships
       const T=V(0,0,0), acc=V(0,0,0);
       for(const s of C.ships){ if(s.dead) continue; const st=s.st; s.t+=dt;
+        // lost the fight: every surviving pirate peels away and jumps out, one after another
+        if(C.lostFight && s.mode!=='leave'){ s.mode='leave'; s.lt=-Math.random()*.6; s.ld=V((s.p.x>=0?1:-1)*rnd(.3,.7),rnd(.15,.4),-1).normalize(); }
+        if(s.mode==='leave'){ const rd=realDt; s.lt+=rd; const u=Math.max(0,s.lt), sp=Math.min(900,40+u*u*380);
+          s.v.lerp(s.ld.clone().multiplyScalar(sp),1-Math.exp(-rd*3)); s.p.addScaledVector(s.v,rd); s.g.position.copy(s.p);
+          s.g.lookAt(s.p.clone().add(s.v)); s.g.scale.set(1,1,1+Math.max(0,u-1.2)*5);
+          const b=s.p.clone().addScaledVector(s.v.clone().normalize(),-st.size*.5);
+          FX.add({x:b.x,y:b.y,z:b.z,vx:0,vy:0,vz:0,life:.4,drag:1,c0:hex(st.col),c1:[.1,0,.1],s0:st.size*.25,s1:.3,a:.8});
+          if(u>2.0){ s.dead=true; scene.remove(s.g); FX.add({x:s.p.x,y:s.p.y,z:s.p.z,vx:0,vy:0,vz:0,life:.35,drag:1,c0:[1,1,1],c1:hex(st.col),s0:st.size*.8,s1:st.size*1.6,a:.9}); }
+          continue; }
         if(s.mode==='warp'){ s.warp+=dt/.45; s.g.scale.set(1,1,1+5*Math.max(0,1-s.warp)); if(s.warp>=1){ s.mode='fly'; s.g.scale.set(1,1,1); } }
         if(s.type==='raider'){ s.runT-=dt;
           if(s.mode==='fly' && s.runT<=0){ s.mode='run'; s.runPh=0; s.runSide=Math.random()<.5?-1:1; s.runT=rnd(7,11); }
@@ -1758,7 +1772,7 @@ G.combat3d=null;
       deckLights.forEach((d,i)=>{ d.m.visible=Math.sin(t*.003+d.ph*3)>-.2; });
       // outcome
       if(!C.over){
-        if(C.hull<=0 && !C.dying){ C.dying=1.4; C.firing=false; explode(PIV.clone().add(V(0,1,-2)),2.6,0xff5c7a); C.flashW=.9; banner('HULL BREACH','',true,1.4); }
+        if(C.hull<=0 && !C.dying){ C.dying=1.4; C.firing=false; C.lostFight=true; explode(PIV.clone().add(V(0,1,-2)),2.6,0xff5c7a); C.flashW=.9; banner('HULL BREACH','',true,1.4); }
         if(C.dying){ C.dying-=realDt; if(C.dying<=0){ C.dying=0; endCombat(false); } }
         if(C.finishT){ C.finishT-=realDt; if(C.finishT<=0){ C.finishT=0; C.bonusMult=1+Math.min(1,(C.bestCombo-1)*.1); endCombat(true); } } }
       C.hitMark=Math.max(0,C.hitMark-realDt); C.hitKill=Math.max(0,C.hitKill-realDt); C.hit=Math.max(0,C.hit-realDt); C.flashW=Math.max(0,C.flashW-realDt*1.4);
@@ -2299,6 +2313,18 @@ const Account=(()=>{
   // ---------- save codes (work everywhere, no account needed)
   const encode=o=>'KD1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
   const decode=c=>{ c=(c||'').trim(); if(!c.startsWith('KD1:')) throw new Error('That isn’t a Kepler Drift save code. Codes start with KD1:'); const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(4))))); if(typeof o!=='object'||!o.own) throw new Error('That save code is damaged. Copy it again from the other device.'); return o; };
+  // ---------- short codes: the save lives in Firestore at codes/{CODE}, the code is 10 characters
+  const ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';           // no 0/O, 1/I/L to mix up
+  const newCode=()=>{ const r=new Uint32Array(10); crypto.getRandomValues(r); return Array.from(r,x=>ABC[x%ABC.length]).join(''); };
+  const pretty=c=>c.slice(0,5)+'-'+c.slice(5);
+  const asShort=c=>{ const k=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); return k.length===10 && [...k].every(x=>ABC.includes(x)) ? k : null; };
+  async function makeShort(){ await initFirebase();
+    for(let tries=0;tries<3;tries++){ const code=newCode();
+      try{ await db.collection('codes').doc(code).set({s:JSON.stringify(S),t:firebase.firestore.FieldValue.serverTimestamp()}); return code; }
+      catch(e){ if(!/permission-denied/.test(e.code||'')||tries===2) throw e; } } }
+  async function readShort(code){ await initFirebase(); const snap=await db.collection('codes').doc(code).get();
+    if(!snap.exists) throw new Error('No save has that code. Check the letters and try again.');
+    const o=JSON.parse(snap.data().s||'{}'); if(typeof o!=='object'||!o.own) throw new Error('That save is damaged. Make a new code on the other device.'); return o; }
   // ---------- Firebase (loaded only when the site has a config)
   const load=src=>new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>rej(new Error('Could not load '+src)); document.head.appendChild(s); });
   async function initFirebase(){ if(fb||!cfg) return !!fb; const V='10.12.2', base=`https://cdn.jsdelivr.net/npm/firebase@${V}/`;
@@ -2310,6 +2336,7 @@ const Account=(()=>{
   const niceError=e=>{ const c=(e&&e.code)||''; if(/popup-closed|cancelled-popup/.test(c)) return 'Sign-in was closed before it finished.';
     if(/unauthorized-domain/.test(c)) return 'This website isn’t on the Firebase list of allowed domains yet. Add it under Authentication → Settings → Authorized domains.';
     if(/permission-denied/.test(c)) return 'Firebase refused the save. Check the Firestore rules from the setup checklist.';
+    if(/unavailable|deadline/.test(c)) return 'Couldn’t reach the save server. Check your internet and try again.';
     if(/network/.test(c)) return 'No connection to Google right now. Your progress is still saved on this device.'; return (e&&e.message)||'Something went wrong.'; };
   async function signIn(){ status=''; render(); try{ await initFirebase(); const p=new firebase.auth.GoogleAuthProvider();
       try{ await auth.signInWithPopup(p); } catch(e){ if(/popup-blocked|operation-not-supported/.test(e.code||'')) await auth.signInWithRedirect(p); else throw e; } }
@@ -2350,10 +2377,22 @@ const Account=(()=>{
   function close(){ el('acct').hidden=true; }
   function wire(){ el('acctClose').onclick=close; el('acct').addEventListener('click',e=>{ if(e.target.id==='acct') close(); });
     window.addEventListener('keydown',e=>{ if(e.key==='Escape' && !el('acct').hidden) close(); });
-    el('copyCode').onclick=()=>{ save(); const code=encode(S), out=el('codeOut'); out.value=code;
-      const done=()=>{ status='Save code copied. Paste it into “Load a save code” on your other device.'; render(); };
-      try{ navigator.clipboard.writeText(code).then(done,()=>{ out.focus(); out.select(); status='Select the code above and copy it.'; render(); }); }catch(e){ out.focus(); out.select(); } };
-    el('loadCode').onclick=()=>{ const btn=el('loadCode'); let data; try{ data=decode(el('codeIn').value); }catch(e){ status=e.message; render(); return; }
+    let busy=false;
+    el('copyCode').onclick=async()=>{ if(busy) return; save(); const out=el('codeOut'); let code, shown;
+      if(cfg){ busy=true; status='Making your code…'; render();
+        try{ code=await makeShort(); shown=pretty(code); }catch(e){ busy=false; status=niceError(e); render(); return; } busy=false; out.classList.remove('long'); }
+      else { code=encode(S); shown=code; out.classList.add('long'); }
+      out.value=shown;
+      const msg = cfg ? `Your code is ${shown}. Type it into “Load a save code” on your other device. It holds your colony as it is right now, so make a new code later to bring newer progress.`
+                      : 'Short codes need online saves, which aren’t switched on for this copy of the game, so this is a long code. Paste it on your other device.';
+      try{ navigator.clipboard.writeText(shown).then(()=>{ status=msg+' (Copied.)'; render(); },()=>{ out.focus(); out.select(); status=msg; render(); }); }catch(e){ out.focus(); out.select(); status=msg; render(); } };
+    el('loadCode').onclick=async()=>{ const btn=el('loadCode'); if(busy) return; const raw=el('codeIn').value; let data;
+      try{ const k=asShort(raw);
+        if(k){ if(!cfg) throw new Error('Short codes need online saves, which aren’t switched on for this copy of the game. Use the website version, or a long code.');
+          busy=true; status='Looking up your code…'; render(); try{ data=await readShort(k); } finally{ busy=false; } }
+        else if((raw||'').trim().startsWith('KD1:')) data=decode(raw);
+        else throw new Error('That isn’t a save code. Codes look like 7KQ2M-XRH4P.'); }
+      catch(e){ status=e.code?niceError(e):e.message; render(); return; }
       if(btn.dataset.armed!=='1'){ btn.dataset.armed='1'; btn.textContent='Tap again to replace this device’s save'; status=`This loads: ${summary(data)}`; render(); setTimeout(()=>{ btn.dataset.armed=''; btn.textContent='Load save code'; },5000); return; }
       btn.dataset.armed=''; btn.textContent='Load save code'; applySave(data); el('codeIn').value=''; el('acctDevice').textContent=summary(S); status='Save loaded.'; render(); if(user) pushNow(); };
     ['homeAcct'].forEach(id=>{ const b=el(id); if(b) b.onclick=open; });
