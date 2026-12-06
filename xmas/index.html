@@ -265,22 +265,62 @@ input[type=text]{min-height:44px;border-radius:10px;background:#0b2f23;color:#ff
 .pbtn{cursor:pointer;border-width:2px}
 @media(max-width:700px){.menu .play{grid-column:1/-1!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Realistic Christmas UI: every texture below was rendered in Blender ===== */
+body{background:#1a0f08}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(12,7,4,.30),rgba(12,7,4,.70) 50%,rgba(8,5,3,.86)),url(art/ui/bg.webp?v=1) center top/cover no-repeat}
+.card,.mbox{background:none;border:1px solid transparent;border-image:url(art/ui/panel.webp?v=1) 64 fill/32px round;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.mbox{border-image-width:36px;padding:32px 28px 26px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.cont{background:none}
+.item{border-top:1px solid transparent;position:relative}
+.item::after{content:'';position:absolute;left:24px;right:24px;bottom:9px;height:3px;border-radius:3px;background:var(--rc,transparent);opacity:.85;pointer-events:none}
+.btn{border:1px solid transparent;background:none;border-image:url(art/ui/btn_green.webp?v=1) 40 fill/20px stretch;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);transition:filter .15s,transform .1s}
+.btn:hover:not(:disabled){background:none;filter:brightness(1.13)}
+.btn:active:not(:disabled){filter:brightness(.95)}
+.btn.red,.btn.abil{background:none;border-image-source:url(art/ui/btn_red.webp?v=1)}
+.btn.red:hover:not(:disabled){background:none}
+.btn.gold{background:none;border-image-source:url(art/ui/btn_gold.webp?v=1);color:#3a2200;text-shadow:0 1px 0 rgba(255,240,200,.55)}
+.btn.gold:hover:not(:disabled){background:none}
+.btn.ghost{border-image:none;border:1px solid rgba(242,193,78,.35);background:rgba(0,0,0,.3)}
+.btn.big{border-image-width:24px}
+.iconbtn{border:1px solid transparent;background:none;border-image:url(art/ui/btn_green.webp?v=1) 40 fill/20px stretch;color:#fff}
+.iconbtn:hover{background:none;filter:brightness(1.13)}
+.pill{background:none;border:1px solid transparent;border-image:url(art/ui/plaque.webp?v=1) 34 fill/16px stretch;padding:5px 14px 5px 9px;color:#fff6dc}
+.seg{background:none;border:1px solid transparent;border-image:url(art/ui/plaque.webp?v=1) 34 fill/20px stretch;padding:7px 9px}
+.seg button{color:#fff6dc}
+.seg button.on{background:none;border:1px solid transparent;border-image:url(art/ui/btn_gold.webp?v=1) 40 fill/16px stretch;color:#3a2200}
+.tabs button{background:none;border:1px solid transparent;border-image:url(art/ui/btn_green.webp?v=1) 40 fill/18px stretch;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tabs button.on{background:none;border-image-source:url(art/ui/btn_red.webp?v=1);border-color:transparent}
+.cvbox{border:28px solid transparent;border-radius:0;border-image:url(art/ui/frame.webp?v=1) 56/28px round;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.hero{border:28px solid transparent;border-radius:0;border-image:url(art/ui/frame.webp?v=1) 56/28px round;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#toast{background:none;border:1px solid transparent;border-image:url(art/ui/parchment.webp?v=1) 40 fill/20px stretch;color:#3a2410;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:12px 22px 12px 14px}
+#toast small{color:#6b4a2a}
+.tb{background:linear-gradient(180deg,rgba(60,36,20,.85),rgba(28,16,9,.9));border:1px solid rgba(217,165,32,.35);box-shadow:inset 0 1px 0 rgba(255,220,160,.12),0 3px 8px rgba(0,0,0,.35)}
+.tb.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(120,80,20,.75),rgba(60,36,12,.85));box-shadow:0 0 0 2px var(--gold) inset,0 0 14px rgba(242,193,78,.45)}
+.sw span{background:linear-gradient(#1d120b,#3a2416);box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 0 0 2px #b8892a}
+.sw span::after{background:radial-gradient(circle at 35% 30%,#fff6d0,#e2b23a 55%,#8a6414);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.sw input:checked+span{background:linear-gradient(#e0283f,#8a0d1c)}
+#modal{background:rgba(10,6,4,.7)}
+.mapcard.sel{outline:3px solid var(--gold);outline-offset:-8px}
+.item canvas,.item .glyph{background:radial-gradient(circle,rgba(255,230,180,.16),transparent 70%)}
+.ach .medal{background:rgba(0,0,0,.3);border:2px dashed rgba(242,193,78,.35)}
+.ach.got .medal{background:radial-gradient(circle at 35% 30%,#fff3c4,#e2b23a 55%,#8a6414);border:2px solid #fff6}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
-  <symbol id="coin" viewBox="0 0 24 24"><image href="art/icons/coin.webp?v=1" x="-1" y="-1" width="26" height="26"/></symbol>
-  <symbol id="cane" viewBox="0 0 24 24"><image href="art/icons/cane.webp?v=1" x="-1" y="-1" width="26" height="26"/></symbol>
-  <symbol id="heart" viewBox="0 0 24 24"><image href="art/icons/heart.webp?v=1" x="-1" y="-1" width="26" height="26"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><image href="art/icons/coin.webp?v=2" x="-1" y="-1" width="26" height="26"/></symbol>
+  <symbol id="cane" viewBox="0 0 24 24"><image href="art/icons/cane.webp?v=2" x="-1" y="-1" width="26" height="26"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><image href="art/icons/heart.webp?v=2" x="-1" y="-1" width="26" height="26"/></symbol>
   <symbol id="flag" viewBox="0 0 24 24"><path d="M6 21V4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M6 4h11l-2.5 4L17 12H6z" fill="#f2c14e"/></symbol>
   <symbol id="gear" viewBox="0 0 24 24"><path d="M19.77 10.10 L22.38 10.43 L22.38 13.57 L19.77 13.90 L18.84 16.15 L20.45 18.23 L18.23 20.45 L16.15 18.84 L13.90 19.77 L13.57 22.38 L10.43 22.38 L10.10 19.77 L7.85 18.84 L5.77 20.45 L3.55 18.23 L5.16 16.15 L4.23 13.90 L1.62 13.57 L1.62 10.43 L4.23 10.10 L5.16 7.85 L3.55 5.77 L5.77 3.55 L7.85 5.16 L10.10 4.23 L10.43 1.62 L13.57 1.62 L13.90 4.23 L16.15 5.16 L18.23 3.55 L20.45 5.77 L18.84 7.85Z M15.4 12a3.4 3.4 0 1 0-6.8 0 3.4 3.4 0 1 0 6.8 0Z" fill="currentColor" fill-rule="evenodd"/></symbol>
-  <symbol id="gift" viewBox="0 0 24 24"><image href="art/icons/gift.webp?v=1" x="-1" y="-1" width="26" height="26"/></symbol>
-  <symbol id="flake" viewBox="0 0 24 24"><image href="art/icons/flake.webp?v=1" x="-1" y="-1" width="26" height="26"/></symbol>
-  <symbol id="trophy" viewBox="0 0 24 24"><image href="art/icons/trophy.webp?v=1" x="-1" y="-1" width="26" height="26"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><image href="art/icons/gift.webp?v=2" x="-1" y="-1" width="26" height="26"/></symbol>
+  <symbol id="flake" viewBox="0 0 24 24"><image href="art/icons/flake.webp?v=2" x="-1" y="-1" width="26" height="26"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><image href="art/icons/trophy.webp?v=2" x="-1" y="-1" width="26" height="26"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M4 4.5A2 2 0 0 1 6 3h13v15H6a2 2 0 0 0-2 2z" fill="#4aa3df"/><path d="M4 20a2 2 0 0 1 2-2h13v3H6a2 2 0 0 1-2-1z" fill="#fff"/><path d="M8 7h8M8 10h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M9.5 7.5v9l7.5-4.5z" fill="#c8102e"/></symbol>
-  <symbol id="bag" viewBox="0 0 24 24"><image href="art/icons/bag.webp?v=1" x="-1" y="-1" width="26" height="26"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><image href="art/icons/bag.webp?v=2" x="-1" y="-1" width="26" height="26"/></symbol>
   <symbol id="pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></symbol>
   <symbol id="team" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.4" fill="#f2c14e"/><circle cx="16.5" cy="8.5" r="3" fill="#9fdcff"/><path d="M2 20c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5z" fill="#e0283f"/><path d="M11.5 20c.3-3.6 2.4-5.6 5-5.6S21.7 16.4 22 20z" fill="#22a35a"/></symbol>
   <symbol id="map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#9fd3b6"/><path d="M9 4v14M15 6v14" stroke="#0d3a2b" stroke-width="1.4"/><path d="M5 14c3-1 4 1 7-1s4-4 7-3" fill="none" stroke="#c8102e" stroke-width="1.8" stroke-dasharray="2 2"/></symbol>
@@ -697,7 +737,7 @@ const segAt=(pi,d)=>{for(let i=0;i<pi.segs.length;i++)if(d<=pi.segs[i].s+pi.segs
 function bow(c,x,y,col){col=col||'#e0182b';ell(c,x-4,y,4,2.6,col);ell(c,x+4,y,4,2.6,col);circ(c,x,y,1.8,col)}
 
 /* ---------- Blender-rendered art ---------- */
-const ART={},ARTV='1';let artLeft=0,artT=0;
+const ART={},ARTV='2';let artLeft=0,artT=0;
 function artImg(p){let im=ART[p];if(im)return im.ok?im:null;im=new Image();im.decoding='async';artLeft++;
  im.onload=()=>{im.ok=1;artLeft--;if(p=='misc/hero')heroBg=null;if(p.startsWith('maps/'))for(const k in BG)if(k.startsWith(p.slice(5)))delete BG[k];clearTimeout(artT);artT=setTimeout(artRefresh,120)};
  im.onerror=()=>{artLeft--;im.bad=1};im.src='art/'+p+'.webp?v='+ARTV;ART[p]=im;return null}
@@ -1112,7 +1152,7 @@ function renderShop(){const tabs={presents:'Presents',collection:`Collection ${f
  if(tab=='upgrades')h=[['reindeer',500],['tree',800]].map(([k,c])=>`<div class="card item" style="--rc:#f2c14e"><div class="top"><canvas data-item="p:${k}" width="128" height="128"></canvas><div><h3>Gold ${TW[k].n}</h3><small style="color:var(--mut)">Starter players can't come from presents, so buy their Gold version here</small></div></div><p>+30% damage and +10% range, forever.</p>${S.gold[k]?'<span class="own">Owned</span>':`<button class="btn gold" data-act="buy:g:${k}">${ico('cane')} Buy · ${c}</button>`}</div>`).join('')+Object.entries(UPG).map(([k,u])=>{const l=S.upg[k],c=150*(l+1);return `<div class="card item"><div class="top"><div class="glyph">${ico(u.ic)}</div><div><h3>${u.n}</h3><div class="pips">${[0,1,2,3,4].map(i=>`<i class="${i<l?'on':''}"></i>`).join('')}</div></div></div><p>${u.d}</p>${l>=5?'<span class="own">Maxed</span>':`<button class="btn gold" data-act="buy:u:${k}">${ico('cane')} Level ${l+1} · ${c}</button>`}</div>`}).join('');
  if(tab=='power')h=Object.entries(PW).map(([k,p])=>`<div class="card item"><div class="top"><div class="glyph">${ico(p.ic)}</div><div><h3>${p.n}</h3><small style="color:var(--mut)">You have ${S.pw[k]} · key ${p.key}</small></div></div><p>${p.d} Single use, 20s cooldown.</p>${S.pw[k]>=9?'<span class="own">Bag full (9)</span>':`<button class="btn gold" data-act="buy:w:${k}">${ico('cane')} Buy one · ${p.cost}</button>`}</div>`).join('');
  G2.innerHTML=h;paintMinis(G2)}
-function giftSvg(kind){if(kind===true)kind='golden';if(!kind)kind='normal';const[b,l,r]=BOX[kind];const dots=kind=='newyear'?[[60,120],[140,150],[70,165],[130,110],[100,135]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#f2c14e"/>`).join(''):kind=='snowday'?[[60,120],[140,150],[70,165],[130,110],[150,128]].map(([x,y])=>`<path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`).join(''):'';if(BOX[kind])return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="184" rx="72" ry="10" fill="rgba(0,0,0,.3)"/><image href="art/presents/${kind}_box.webp?v=1" x="30" y="84" width="140" height="106"/><g class="lid"><image href="art/presents/${kind}_lid.webp?v=1" x="20" y="20" width="160" height="80"/></g></svg>`;
+function giftSvg(kind){if(kind===true)kind='golden';if(!kind)kind='normal';const[b,l,r]=BOX[kind];const dots=kind=='newyear'?[[60,120],[140,150],[70,165],[130,110],[100,135]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#f2c14e"/>`).join(''):kind=='snowday'?[[60,120],[140,150],[70,165],[130,110],[150,128]].map(([x,y])=>`<path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`).join(''):'';if(BOX[kind])return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="184" rx="72" ry="10" fill="rgba(0,0,0,.3)"/><image href="art/presents/${kind}_box.webp?v=2" x="30" y="84" width="140" height="106"/><g class="lid"><image href="art/presents/${kind}_lid.webp?v=2" x="20" y="20" width="160" height="80"/></g></svg>`;
  return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="184" rx="72" ry="10" fill="rgba(0,0,0,.3)"/><rect x="38" y="90" width="124" height="92" rx="8" fill="${b}"/>${dots}<rect x="88" y="90" width="24" height="92" fill="${r}"/><g class="lid"><rect x="30" y="68" width="140" height="28" rx="7" fill="${l}"/><rect x="88" y="68" width="24" height="28" fill="${r}"/><path d="M100 68c-14-26-46-26-40-6 4 12 26 8 40 6zm0 0c14-26 46-26 40-6-4 12-26 8-40 6z" fill="none" stroke="${r}" stroke-width="9" stroke-linejoin="round"/></g></svg>`}
 function rollItem(kind){if(kind===true)kind='golden';const sea=SEASONS[kind];const w=kind=='golden'?{epic:75,legendary:25}:sea?{common:40,rare:35,epic:18,legendary:7}:{common:60,rare:27,epic:10,legendary:3};let tot=0;for(const k in w)tot+=w[k];let r=Math.random()*tot,rar='common';for(const k in w){r-=w[k];if(r<=0){rar=k;break}}
  const base=ITEMS.filter(i=>sea?i.season==kind:!i.season);let pool=base.filter(i=>i.rar==rar);if(!pool.length)pool=base;return pool[Math.floor(Math.random()*pool.length)]}
