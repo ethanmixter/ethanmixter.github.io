@@ -269,30 +269,30 @@ input[type=text]{min-height:44px;border-radius:10px;background:#0b2f23;color:#ff
 /* ===== Realistic Christmas UI: every texture below was rendered in Blender ===== */
 body{background:#1a0f08}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(12,7,4,.30),rgba(12,7,4,.70) 50%,rgba(8,5,3,.86)),url(art/ui/bg.webp?v=1) center top/cover no-repeat}
-.card,.mbox{background:none;border:1px solid transparent;border-image:url(art/ui/panel.webp?v=1) 64 fill/32px round;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.card,.mbox{background:none;border:1px solid transparent;border-image:url(art/ui/panel.webp?v=2) 64 fill/32px round;box-shadow:0 10px 26px rgba(0,0,0,.45)}
 .mbox{border-image-width:36px;padding:32px 28px 26px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
 .cont{background:none}
 .item{border-top:1px solid transparent;position:relative}
 .item::after{content:'';position:absolute;left:24px;right:24px;bottom:9px;height:3px;border-radius:3px;background:var(--rc,transparent);opacity:.85;pointer-events:none}
-.btn{border:1px solid transparent;background:none;border-image:url(art/ui/btn_green.webp?v=1) 40 fill/20px stretch;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);transition:filter .15s,transform .1s}
+.btn{border:1px solid transparent;background:none;border-image:url(art/ui/btn_green.webp?v=2) 40 fill/20px stretch;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);transition:filter .15s,transform .1s}
 .btn:hover:not(:disabled){background:none;filter:brightness(1.13)}
 .btn:active:not(:disabled){filter:brightness(.95)}
-.btn.red,.btn.abil{background:none;border-image-source:url(art/ui/btn_red.webp?v=1)}
+.btn.red,.btn.abil{background:none;border-image-source:url(art/ui/btn_red.webp?v=2)}
 .btn.red:hover:not(:disabled){background:none}
-.btn.gold{background:none;border-image-source:url(art/ui/btn_gold.webp?v=1);color:#3a2200;text-shadow:0 1px 0 rgba(255,240,200,.55)}
+.btn.gold{background:none;border-image-source:url(art/ui/btn_gold.webp?v=2);color:#3a2200;text-shadow:0 1px 0 rgba(255,240,200,.55)}
 .btn.gold:hover:not(:disabled){background:none}
 .btn.ghost{border-image:none;border:1px solid rgba(242,193,78,.35);background:rgba(0,0,0,.3)}
 .btn.big{border-image-width:24px}
-.iconbtn{border:1px solid transparent;background:none;border-image:url(art/ui/btn_green.webp?v=1) 40 fill/20px stretch;color:#fff}
+.iconbtn{border:1px solid transparent;background:none;border-image:url(art/ui/btn_green.webp?v=2) 40 fill/20px stretch;color:#fff}
 .iconbtn:hover{background:none;filter:brightness(1.13)}
 .pill{background:none;border:1px solid transparent;border-image:url(art/ui/plaque.webp?v=1) 34 fill/16px stretch;padding:5px 14px 5px 9px;color:#fff6dc}
 .seg{background:none;border:1px solid transparent;border-image:url(art/ui/plaque.webp?v=1) 34 fill/20px stretch;padding:7px 9px}
 .seg button{color:#fff6dc}
-.seg button.on{background:none;border:1px solid transparent;border-image:url(art/ui/btn_gold.webp?v=1) 40 fill/16px stretch;color:#3a2200}
-.tabs button{background:none;border:1px solid transparent;border-image:url(art/ui/btn_green.webp?v=1) 40 fill/18px stretch;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.tabs button.on{background:none;border-image-source:url(art/ui/btn_red.webp?v=1);border-color:transparent}
-.cvbox{border:28px solid transparent;border-radius:0;border-image:url(art/ui/frame.webp?v=1) 56/28px round;box-shadow:0 18px 40px rgba(0,0,0,.55)}
-.hero{border:28px solid transparent;border-radius:0;border-image:url(art/ui/frame.webp?v=1) 56/28px round;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.seg button.on{background:none;border:1px solid transparent;border-image:url(art/ui/btn_gold.webp?v=2) 40 fill/16px stretch;color:#3a2200}
+.tabs button{background:none;border:1px solid transparent;border-image:url(art/ui/btn_green.webp?v=2) 40 fill/18px stretch;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tabs button.on{background:none;border-image-source:url(art/ui/btn_red.webp?v=2);border-color:transparent}
+.cvbox{border:28px solid transparent;border-radius:0;border-image:url(art/ui/frame.webp?v=2) 56/28px round;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.hero{border:28px solid transparent;border-radius:0;border-image:url(art/ui/frame.webp?v=2) 56/28px round;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 #toast{background:none;border:1px solid transparent;border-image:url(art/ui/parchment.webp?v=1) 40 fill/20px stretch;color:#3a2410;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:12px 22px 12px 14px}
 #toast small{color:#6b4a2a}
 .tb{background:linear-gradient(180deg,rgba(60,36,20,.85),rgba(28,16,9,.9));border:1px solid rgba(217,165,32,.35);box-shadow:inset 0 1px 0 rgba(255,220,160,.12),0 3px 8px rgba(0,0,0,.35)}
@@ -451,7 +451,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <div class="card srow"><label for="st-sfx">Sound effects<small>Shots, coins and explosions</small></label><input type="range" id="st-sfx" min="0" max="1" step="0.05"></div>
    <div class="card srow"><label for="st-ranges">Always show ranges<small>Draw every player's reach on the board</small></label><span class="sw"><input type="checkbox" id="st-ranges"><span></span></span></div>
    <div class="card srow"><label for="st-cb">Colour-blind friendly<small>Swaps red and green for blue and orange, and marks bad spots with an X</small></label><span class="sw"><input type="checkbox" id="st-cb"><span></span></span></div>
-   <div class="card srow"><label for="st-snow">Snowfall<small>Falling snow over the board</small></label><span class="sw"><input type="checkbox" id="st-snow"><span></span></span></div>
+   <div class="card srow"><label for="st-snow">Snowfall<small>Falling snow over the board and menu</small></label><span class="sw"><input type="checkbox" id="st-snow"><span></span></span></div>
    <div class="card srow"><label for="st-nums">Damage numbers<small>Floating numbers when enemies are hit</small></label><span class="sw"><input type="checkbox" id="st-nums"><span></span></span></div>
    <div class="card srow"><label for="st-shake">Screen shake<small>On explosions and boss hits</small></label><span class="sw"><input type="checkbox" id="st-shake"><span></span></span></div>
    <div class="card srow"><label for="st-auto">Auto-start waves<small>Next wave begins 3 seconds after a clear</small></label><span class="sw"><input type="checkbox" id="st-auto"><span></span></span></div>
@@ -737,7 +737,7 @@ const segAt=(pi,d)=>{for(let i=0;i<pi.segs.length;i++)if(d<=pi.segs[i].s+pi.segs
 function bow(c,x,y,col){col=col||'#e0182b';ell(c,x-4,y,4,2.6,col);ell(c,x+4,y,4,2.6,col);circ(c,x,y,1.8,col)}
 
 /* ---------- Blender-rendered art ---------- */
-const ART={},ARTV='2';let artLeft=0,artT=0;
+const ART={},ARTV='4';let artLeft=0,artT=0;
 function artImg(p){let im=ART[p];if(im)return im.ok?im:null;im=new Image();im.decoding='async';artLeft++;
  im.onload=()=>{im.ok=1;artLeft--;if(p=='misc/hero')heroBg=null;if(p.startsWith('maps/'))for(const k in BG)if(k.startsWith(p.slice(5)))delete BG[k];clearTimeout(artT);artT=setTimeout(artRefresh,120)};
  im.onerror=()=>{artLeft--;im.bad=1};im.src='art/'+p+'.webp?v='+ARTV;ART[p]=im;return null}
@@ -1660,7 +1660,7 @@ function paintHeroBg(){const o=document.createElement('canvas'),d=Math.min(2,win
 function renderHero(t){if(!heroBg)paintHeroBg();const c=hx,s=t/1000;c.drawImage(heroBg,0,0,960,400);
  const glow=c.createRadialGradient(480,300,10,480,300,260);glow.addColorStop(0,'rgba(255,220,120,.25)');glow.addColorStop(1,'rgba(255,220,120,0)');c.fillStyle=glow;c.fillRect(0,0,960,400);
  drawTower(c,'reindeer',230,300,3.3,{t:s,lv:3});drawTower(c,'tree',740,292,3.6,{t:s,lv:4});drawTower(c,'santa',480,318,4,{t:s,lv:4,skin:S.skin,rec:Math.max(0,Math.sin(s*2))*.6});
- for(const f of hsnow){f.y+=f.v/60;f.x+=Math.sin(s+f.p)*.3;if(f.y>400){f.y=-4;f.x=Math.random()*960}flake(c,f,t)}}
+ if(S.set.snow)for(const f of hsnow){f.y+=f.v/60;f.x+=Math.sin(s+f.p)*.3;if(f.y>400){f.y=-4;f.x=Math.random()*960}flake(c,f,t)}}
 
 /* loop */
 let last=performance.now();
