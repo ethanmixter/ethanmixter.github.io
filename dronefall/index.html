@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Dronefall</title>
+<meta name="claude:search" content="Dronefall is a 3D first-person shooter in the browser where you hold off waves of robot drones on a freight yard, a neon rooftop and a stormy oil rig. Buy and research guns in an armory between waves, take on objectives and the Goliath walker boss, play a daily run, split-screen co-op, or online versus, team and co-op matches. A sci-fi arcade FPS like a wave survival or horde mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -123,6 +124,7 @@ body.split #ks { transform: scale(.7); transform-origin: bottom left; bottom: 70
 #streak.show { animation: streak 1.4s ease-out forwards; }
 @keyframes streak { 0% { opacity: 0; transform: scale(1.6); } 10% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
 #breakbar { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); font-size: 18px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; background: var(--panel); padding: 6px 14px; border-left: 3px solid var(--amber); white-space: nowrap; }
+#breakbar.held { border-left-color: #4fd2ff; } #breakbar.held .t { color: #4fd2ff; }
 #breakbar .t { color: var(--amber); font-variant-numeric: tabular-nums; margin: 0 10px 0 6px; }
 #boss { position: absolute; left: 50%; top: 86px; transform: translateX(-50%); width: min(560px, 70vw); display: flex; flex-direction: column; gap: 4px; }
 #boss .name { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: .28em; color: var(--hostile); }
@@ -275,6 +277,119 @@ input[type=range] { accent-color: var(--amber); width: 100%; pointer-events: aut
 .ticker span { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--hud-dim); padding-right: 42px; }
 .ticker i { color: var(--amber); font-style: normal; margin-right: 10px; }
 @keyframes tick { to { transform: translateX(-50%); } }
+/* ---------- title v2: play cluster bottom-right, modes bottom-left, nav + season pass up top ---------- */
+.ttop { right: clamp(24px, 4vw, 56px); align-items: flex-start; }
+.tbrand { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; padding-top: 12px; } .tbrand .kicker { font-size: 11px; }
+@media (max-width: 1500px) { .tbrand .kicker, .tbrand .ksep { display: none; } }
+.tnav { display: flex; gap: 6px; margin-left: auto; }
+.tnb { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 9px 14px 8px; background: rgba(10,12,14,.62); border: 1px solid rgba(238,240,234,.14); border-bottom: 2px solid transparent; color: var(--hud); cursor: pointer; font: inherit; text-align: left; backdrop-filter: blur(4px); transition: border-color .15s, background .15s, transform .15s; }
+.tnb b { font: 700 15px var(--hudfont); letter-spacing: .14em; text-transform: uppercase; line-height: 1; }
+.tnb small { font: 500 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--hud-dim); }
+.tnb:hover, .tnb.padfocus { border-bottom-color: var(--amber); background: rgba(242,169,59,.14); transform: translateY(-1px); outline: none; }
+.spass { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; background: linear-gradient(135deg, rgba(40,24,6,.92), rgba(10,12,14,.85)); border: 1px solid rgba(242,169,59,.55); color: var(--hud); cursor: pointer; font: inherit; text-align: left; isolation: isolate; }
+.spass::before { content: ""; position: absolute; inset: -1px; z-index: -1; opacity: 0; box-shadow: 0 0 22px 4px rgba(242,169,59,.55), inset 0 0 18px rgba(242,169,59,.35); pointer-events: none; }
+.spass .ring { position: relative; width: 46px; height: 46px; flex: none; }
+.spass svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.spass circle { fill: none; stroke-width: 4; } .spass .bg { stroke: rgba(238,240,234,.15); } .spass .fg { stroke: var(--amber); stroke-linecap: round; stroke-dasharray: 119.4; stroke-dashoffset: 119.4; transition: stroke-dashoffset .6s; }
+.spass .ring em { position: absolute; inset: 0; display: grid; place-items: center; font: 400 20px var(--display); font-style: normal; color: var(--amber); }
+.spass .spt { display: flex; flex-direction: column; gap: 3px; }
+.spass .spt b { font: 700 17px var(--hudfont); letter-spacing: .14em; text-transform: uppercase; line-height: 1; }
+.spass .spt small { font: 600 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+.spass .bang { display: none; position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 50%; background: #ff3b30; color: #fff; font: 900 15px/24px system-ui, sans-serif; font-style: normal; text-align: center; box-shadow: 0 0 0 2px #0b0d10, 0 0 14px rgba(255,59,48,.9); }
+.spass:hover, .spass.padfocus { border-color: var(--amber); background: linear-gradient(135deg, rgba(70,40,8,.95), rgba(18,16,12,.9)); outline: none; }
+.spass.todo::before { animation: spglow 2.6s ease-in-out infinite; }
+.spass.claim { border-color: #ff6a3a; animation: spshake 2.8s ease-in-out infinite; }
+.spass.claim::before { opacity: 1; box-shadow: 0 0 26px 6px rgba(255,90,40,.6), inset 0 0 20px rgba(255,120,40,.4); animation: spglow 1.4s ease-in-out infinite; }
+.spass.claim .bang { display: block; animation: bangpop 1.4s ease-in-out infinite; }
+.spass.claim .spt small { color: #ff8a5c; }
+@keyframes spglow { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes spshake { 0%, 78%, 100% { transform: none; } 81% { transform: rotate(-5deg) scale(1.06); } 84% { transform: rotate(5deg) scale(1.06); } 87% { transform: rotate(-4deg) scale(1.04); } 90% { transform: rotate(3deg); } 93% { transform: rotate(-1deg); } }
+@keyframes bangpop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+.tleft { top: clamp(78px, 13vh, 130px); bottom: auto; justify-content: flex-start; width: min(400px, calc(100% - 48px)); }
+.tleft .opcard { margin-top: 4px; }
+.tbl { position: absolute; z-index: 2; left: clamp(24px, 5vw, 72px); bottom: 50px; display: flex; flex-direction: column; gap: 8px; width: min(340px, 36vw); }
+.mode { position: relative; display: grid; grid-template-columns: 46px 1fr 18px; align-items: center; gap: 12px; padding: 12px 14px; background: linear-gradient(100deg, rgba(10,12,14,.86), rgba(10,12,14,.5)); border: 1px solid rgba(238,240,234,.16); border-left: 3px solid var(--cyan); color: var(--hud); cursor: pointer; font: inherit; text-align: left; backdrop-filter: blur(4px); transition: transform .15s, background .15s, border-color .15s; }
+.mode::after { content: "›"; font: 600 26px var(--hudfont); opacity: .35; transition: transform .15s, opacity .15s; }
+.mode svg { width: 40px; height: 40px; fill: none; stroke: var(--cyan); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.mode .tx { display: flex; flex-direction: column; gap: 3px; }
+.mode b { font: 700 21px var(--hudfont); letter-spacing: .12em; text-transform: uppercase; line-height: 1; }
+.mode small { font: 500 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--hud-dim); }
+.mode.online { padding: 16px 14px; background: linear-gradient(100deg, rgba(8,40,56,.9), rgba(10,12,14,.55)); }
+.mode.online b { font-size: 25px; }
+.mode.split { border-left-color: #ff9f2e; } .mode.split svg { stroke: #ff9f2e; }
+.mode:hover:not(:disabled), .mode.padfocus { transform: translateX(4px); background: linear-gradient(100deg, rgba(79,210,255,.22), rgba(10,12,14,.55)); outline: none; }
+.mode.split:hover:not(:disabled), .mode.split.padfocus { background: linear-gradient(100deg, rgba(255,159,46,.22), rgba(10,12,14,.55)); }
+.mode:hover:not(:disabled)::after, .mode.padfocus::after { opacity: 1; transform: translateX(4px); }
+.mode:disabled { opacity: .5; cursor: default; }
+.tbr { position: absolute; z-index: 2; right: clamp(24px, 4vw, 56px); bottom: 50px; width: min(440px, 44vw); display: flex; flex-direction: column; gap: 10px; }
+.tbr .tmaps .mapbtn { display: flex; flex-direction: column; gap: 2px; padding: 0 0 7px; background: rgba(10,12,14,.75); border: 1px solid rgba(238,240,234,.16); color: var(--hud); cursor: pointer; text-align: left; font: inherit; transition: transform .15s, border-color .15s; }
+.tbr .mapbtn canvas { width: 100%; aspect-ratio: 2.3; display: block; margin-bottom: 4px; filter: saturate(.8) brightness(.8); transition: filter .2s; }
+.tbr .mapbtn b { font: 700 13px var(--hudfont); letter-spacing: .08em; text-transform: uppercase; padding: 0 8px; }
+.tbr .mapbtn small { font: 500 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--hud-dim); padding: 0 8px; }
+.tbr .mapbtn:hover, .tbr .mapbtn.padfocus { border-color: rgba(242,169,59,.6); transform: translateY(-2px); }
+.tbr .mapbtn.on { border-color: var(--amber); background: rgba(242,169,59,.14); box-shadow: inset 0 -3px 0 var(--amber); }
+.tbr .mapbtn.on canvas { filter: none; } .tbr .mapbtn.on small { color: var(--amber); }
+.tbr #tutNote { margin: 0; padding: 10px 12px; background: rgba(10,12,14,.8); border-left: 3px solid var(--amber); font-size: 13px; line-height: 1.35; color: rgba(238,240,234,.85); }
+.playrow { display: flex; gap: 8px; align-items: stretch; }
+.daily { flex: 0 0 34%; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 10px 12px; background: linear-gradient(160deg, rgba(60,20,90,.9), rgba(14,10,22,.85)); border: 1px solid rgba(178,107,255,.55); color: var(--hud); cursor: pointer; font: inherit; text-align: left; transition: transform .15s, border-color .15s; }
+.daily b { font: 700 18px var(--hudfont); letter-spacing: .12em; text-transform: uppercase; line-height: 1; }
+.daily b::before { content: "★ "; color: #c99bff; }
+.daily small { font: 500 9px/1.35 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(238,240,234,.7); }
+.daily:hover, .daily.padfocus { transform: translateY(-2px); border-color: #c99bff; outline: none; }
+.play { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; padding: 16px 26px 16px 22px; background: linear-gradient(180deg, #ffd06a, var(--amber) 55%, #d98a1c); border: 0; clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px); color: var(--ink); cursor: pointer; font: inherit; text-align: left; overflow: hidden; transition: transform .12s, filter .15s; }
+.play b { font: 400 clamp(40px, 4.4vw, 58px) var(--display); letter-spacing: .08em; text-transform: uppercase; line-height: .9; }
+.play small { font: 600 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(11,13,16,.65); }
+.play::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-18deg); animation: shine 3.4s 1.2s ease-in-out infinite; }
+.play:not(:disabled) { filter: drop-shadow(0 0 18px rgba(242,169,59,.45)); }
+.play:hover:not(:disabled), .play.padfocus { transform: scale(1.03); filter: drop-shadow(0 0 26px rgba(255,190,80,.75)) brightness(1.06); outline: none; }
+.play:active:not(:disabled) { transform: scale(.98); }
+.play:disabled { background: #4a4a4a; color: #999; cursor: default; } .play:disabled::after { display: none; }
+@keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+#title .new b::after { content: "NEW"; margin-left: 8px; padding: 2px 5px; font: 700 9px var(--mono); letter-spacing: .14em; color: #0b0d10; background: var(--amber); vertical-align: middle; }
+#title .play, #title .daily, #title .mode, #title .tnb, #title .spass { animation: fadein .45s .25s both; }
+#title .spass.claim { animation: fadein .45s .25s both, spshake 2.8s 1s ease-in-out infinite; }
+@media (max-height: 820px) { .tleft .odaily { display: none; } }
+@media (max-height: 700px) { .tleft { top: 64px; gap: 12px; } .logotype { font-size: clamp(44px, 5.6vw, 72px); } .emblem { width: 54px; height: 54px; } .tleft .opcard { display: none; } .mode { padding: 8px 12px; } .mode.online { padding: 10px 12px; } .mode svg { width: 32px; height: 32px; } .tbr .tmaps .lbl { display: none; } .play { padding: 10px 20px; } }
+@media (max-width: 1100px) { .tnav .tnb small { display: none; } .tbr { width: min(400px, 46vw); } }
+@media (max-width: 1240px) { .ttop .tbrand { display: none; } }
+.tnb b, .spass .spt b { white-space: nowrap; }
+@media (max-width: 860px), (max-height: 520px) {
+  #title { overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 14px 0 48px; }
+  #title .ttop, #title .tleft, #title .tbl, #title .tbr { position: relative; inset: auto; width: auto; margin: 0 16px; }
+  #title .ttop { order: 1; flex-wrap: wrap; } #title .tleft { order: 2; gap: 10px; } #title .tbr { order: 3; } #title .tbl { order: 4; }
+  .tbrand { display: none; } .tnav { margin-left: 0; flex-wrap: wrap; } .spass { margin-left: auto; }
+  .tleft .opcard, .tbr .tmaps, .tagline { display: none; } .ticker { position: fixed; }
+  .logotype { font-size: 48px; } .emblem { width: 48px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .spass, .spass::before, .spass .bang, .play::after { animation: none !important; } }
+/* season pass: claiming rewards */
+.claimbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px; background: linear-gradient(100deg, rgba(120,30,10,.55), rgba(40,24,6,.6)); border: 1px solid rgba(255,106,58,.6); box-shadow: 0 0 24px rgba(255,90,40,.25); }
+.claimbar b { font: 700 20px var(--hudfont); letter-spacing: .12em; text-transform: uppercase; }
+.claimbar b::before { content: "!"; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; background: #ff3b30; color: #fff; font: 900 14px system-ui, sans-serif; vertical-align: 2px; animation: bangpop 1.4s ease-in-out infinite; }
+.tcard { position: relative; border-bottom: 3px solid var(--rc, rgba(255,255,255,.1)); }
+.tcard .rar { font: 600 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--rc); }
+.tcard.ready { border-color: #ff8a3a; border-bottom-color: var(--rc); background: rgba(255,120,40,.12); animation: readyglow 1.6s ease-in-out infinite; }
+.tcard.ready .tnb { color: #ffb37a; }
+.tcard.ready::after { content: "!"; position: absolute; top: -7px; right: -7px; width: 20px; height: 20px; border-radius: 50%; background: #ff3b30; color: #fff; font: 900 13px/20px system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 2px #0b0d10; }
+@keyframes readyglow { 0%, 100% { box-shadow: 0 0 0 rgba(255,120,40,0); } 50% { box-shadow: 0 0 18px rgba(255,120,40,.55); } }
+.tiers { padding-top: 10px; }
+#reveal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, rgba(20,16,10,.82), rgba(2,3,4,.96) 70%); overflow: hidden; }
+#reveal .rays { position: absolute; left: 50%; top: 45%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(from 0deg, var(--rc) 0deg 6deg, transparent 6deg 18deg); opacity: .16; animation: spin 26s linear infinite; mask-image: radial-gradient(circle, #000 0, transparent 45%); -webkit-mask-image: radial-gradient(circle, #000 0, transparent 45%); }
+#reveal .rvcard { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(360px, 86vw); padding: 22px 22px 18px; background: linear-gradient(180deg, rgba(20,22,26,.96), rgba(8,9,11,.96)); border: 2px solid var(--rc); box-shadow: 0 0 60px color-mix(in srgb, var(--rc) 55%, transparent); text-align: center; }
+#reveal.go .rvcard { animation: rvpop .55s cubic-bezier(.2,1.4,.4,1) both; }
+#reveal.go .rays { animation: spin 26s linear infinite, fadein .8s both; }
+#reveal .rvk { font: 600 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--rc); }
+#reveal img { width: 100%; aspect-ratio: 1.3; object-fit: cover; background: #111; border: 1px solid rgba(255,255,255,.12); }
+#reveal b { font: 700 30px var(--hudfont); letter-spacing: .1em; text-transform: uppercase; line-height: 1; }
+#reveal .rvt { font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--hud-dim); }
+#reveal .rvr { padding: 3px 10px; font: 700 10px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #0b0d10; background: var(--rc); }
+#reveal .rvbtns { display: flex; gap: 8px; margin-top: 6px; }
+#reveal .flash { position: absolute; inset: 0; background: var(--rc); opacity: 0; pointer-events: none; }
+#reveal.go .flash { animation: rvflash .5s ease-out; }
+@keyframes rvpop { from { transform: scale(.4) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rvflash { 0% { opacity: .5; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #reveal .rays, #reveal .rvcard, #reveal .flash, .tcard.ready, .claimbar b::before { animation: none !important; } }
+
 #controls .keys { max-width: 760px; }
 @media (max-height: 760px) { .tleft { gap: 14px; top: 54px; bottom: 36px; } .logotype { font-size: clamp(48px, 6vw, 80px); } .emblem { width: 58px; height: 58px; } .mi { padding-top: 6px; padding-bottom: 6px; } .mi b { font-size: 19px; } .mi.primary b { font-size: 27px; } .mi small { font-size: 9px; } .odaily { display: none; } .tright { bottom: 40px; } }
 @media (max-width: 1100px) { .tright { width: 270px; right: 24px; } .odaily { display: none; } }
@@ -657,7 +772,7 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
     <div><span class="lbl">Hostiles</span><span id="enemyNum" class="num">0</span></div>
   </div>
   <div id="boss" hidden><div class="name"><span>GOLIATH WALKER</span><span id="bossPct">100%</span></div><div id="bossBar"><i></i><b></b></div></div>
-  <div id="breakbar" hidden>Next wave<span class="t" id="breakT">20</span><kbd id="breakKey">B</kbd>Armory</div>
+  <div id="breakbar" hidden><span id="breakLbl">Next wave</span><span class="t" id="breakT">20</span><kbd id="breakKey">B</kbd>Armory</div>
   <div id="score"><span class="lbl">Score</span><span id="scoreNum" class="num">0</span><span id="mult">×1.0</span><span id="credits"><small>CR</small><span id="credNum" class="num">0</span></span></div>
   <div id="pvpBoard"></div>
   <div id="coach" hidden></div>
@@ -703,8 +818,13 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
 <div id="title" class="overlay">
   <div class="tframe"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="scan"></i></div>
   <div class="ttop">
-    <div class="tbrand"><span class="live"></span><span>Season 1 · Iron Rain</span><span class="sep">/</span><span id="titleMapName">Freight Yard</span></div>
-    <div class="tstat"><span id="padhint" hidden>Controller connected</span><span class="kicker" id="titleKicker">Freight Yard 7 · 19:42 local</span></div>
+    <div class="tbrand"><span class="live"></span><span>Season 1 · Iron Rain</span><span class="sep">/</span><span id="titleMapName">Freight Yard</span><span class="sep ksep">/</span><span class="kicker" id="titleKicker">Freight Yard 7 · 19:42 local</span><span id="padhint" hidden>Controller connected</span></div>
+    <nav class="tnav">
+      <button class="tnb" id="labBtn"><b>Research lab</b><small id="labSub">0 intel</small></button>
+      <button class="tnb" id="lockerBtn"><b>Locker</b><small>Camos · outfits · poses</small></button>
+      <button class="tnb" id="controlsBtn"><b>Controls</b><small>Keyboard &amp; PS5</small></button>
+    </nav>
+    <button class="spass" id="seasonBtn"><span class="ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" id="spRing" cx="22" cy="22" r="19"/></svg><em id="spTier">0</em></span><span class="spt"><b>Season pass</b><small id="seasonSub">Tier 0 / 50</small></span><i class="bang" aria-hidden="true">!</i></button>
   </div>
   <div class="tleft">
     <div class="logo">
@@ -713,25 +833,6 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
       <div class="tagline">Hold the line or go online · <b>3 maps</b> · <b>58 guns</b> · <b>9 robot types</b></div>
     </div>
     <div id="loadwrap"><span class="lbl" id="loadtxt">Loading Blender assets</span><div id="loadbar"><i></i></div></div>
-    <nav class="tmenu">
-      <button class="mi primary" id="startBtn" disabled><em>01</em><b>Deploy</b><small>Solo · keyboard, mouse or controller</small></button>
-      <p id="tutNote" hidden>Play your first mission to unlock the daily run, online multiplayer, the research lab, the season pass and the locker.</p>
-      <button class="mi" id="dailyBtn"><em>02</em><b>Daily run</b><small>Same gun, map and twist for everyone today</small></button>
-      <button class="mi" id="mpBtn" disabled><em>03</em><b>Online multiplayer</b><small>Versus, teams or co-op · any device</small></button>
-      <button class="mi" id="coopBtn" disabled><em>04</em><b>Co-op split-screen</b><small id="coopNote">Needs 2 controllers</small></button>
-      <button class="mi" id="seasonBtn"><em>05</em><b>Season pass</b><small id="seasonSub">Tier 0 / 50</small></button>
-      <button class="mi" id="labBtn"><em>06</em><b>Research lab</b><small id="labSub">0 intel</small></button>
-      <button class="mi" id="lockerBtn"><em>07</em><b>Locker</b><small>Camos · outfits · poses</small></button>
-      <button class="mi" id="controlsBtn"><em>08</em><b>Controls</b><small>Keyboard &amp; PS5 layouts</small></button>
-    </nav>
-    <p class="fine" id="touchnote" hidden>This looks like a touch device. Touch controls appear once you start playing and touch the screen.</p>
-  </div>
-  <div class="tright">
-    <div class="tmaps"><span class="lbl">Battleground</span><div class="mcards">
-      <button class="mapbtn on" data-map="yard"><canvas width="220" height="96"></canvas><b>Freight Yard</b><small>Sunset</small></button>
-      <button class="mapbtn" data-map="roof"><canvas width="220" height="96"></canvas><b>Rooftop</b><small>Night · neon</small></button>
-      <button class="mapbtn" data-map="rig"><canvas width="220" height="96"></canvas><b>Oil Rig</b><small>Storm</small></button>
-    </div></div>
     <aside class="opcard">
       <div class="ohead"><div><span class="lbl">Operator</span><b id="opName">Vanguard</b></div><div class="otier"><em id="opTier">0</em><small>Tier</small></div></div>
       <div class="xpbar"><i id="opBar"></i></div>
@@ -739,6 +840,23 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
       <div class="odaily" id="opDaily"></div>
       <div class="orow best"><span id="bestLine">No runs yet</span></div>
     </aside>
+    <p class="fine" id="touchnote" hidden>This looks like a touch device. Touch controls appear once you start playing and touch the screen.</p>
+  </div>
+  <div class="tbl">
+    <button class="mode online" id="mpBtn" disabled><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c6 5 6 25 0 30M20 5c-6 5-6 25 0 30"/></svg><span class="tx"><b>Online multiplayer</b><small>Versus, teams or co-op · any device</small></span></button>
+    <button class="mode split" id="coopBtn" disabled><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="24" rx="2"/><path d="M5 19h30M14 36h12M20 31v5"/></svg><span class="tx"><b>Co-op split-screen</b><small id="coopNote">Needs 2 controllers</small></span></button>
+  </div>
+  <div class="tbr">
+    <div class="tmaps"><span class="lbl">Battleground</span><div class="mcards">
+      <button class="mapbtn on" data-map="yard"><canvas width="220" height="96"></canvas><b>Freight Yard</b><small>Sunset</small></button>
+      <button class="mapbtn" data-map="roof"><canvas width="220" height="96"></canvas><b>Rooftop</b><small>Night · neon</small></button>
+      <button class="mapbtn" data-map="rig"><canvas width="220" height="96"></canvas><b>Oil Rig</b><small>Storm</small></button>
+    </div></div>
+    <p id="tutNote" hidden>Play your first mission to unlock the daily run, online multiplayer, the research lab, the season pass and the locker.</p>
+    <div class="playrow">
+      <button class="daily" id="dailyBtn"><b>Daily run</b><small>Same gun, map and twist for everyone today</small></button>
+      <button class="play" id="startBtn" disabled><b>Deploy</b><small>Solo · keyboard, mouse or controller</small></button>
+    </div>
   </div>
   <div class="ticker"><div class="tk"><span><i>//</i>Bulwark shields block frontal fire: flank them or use the Lance</span><span><i>//</i>Flak shells burst next to drones, so you don't need a direct hit</span><span><i>//</i>Hold □ next to a downed partner to revive them</span><span><i>//</i>7 kills calls a sentry, 14 an attack drone, 24 an airstrike</span><span><i>//</i>Sniper drones glow red before they fire: break line of sight</span><span><i>//</i>Purple intel drives unlock prototype weapons in the Research Lab</span><span><i>//</i>The Hush EMP drops fliers out of the sky; don't let it overheat</span><span><i>//</i>Climb the derrick on the Oil Rig for the high ground</span><span><i>//</i>Crits on glowing weak points earn bonus season XP</span><span><i>//</i>Daily challenges refresh at midnight, weekly ones every Monday</span><span><i>//</i>Bulwark shields block frontal fire: flank them or use the Lance</span><span><i>//</i>Flak shells burst next to drones, so you don't need a direct hit</span><span><i>//</i>Hold □ next to a downed partner to revive them</span><span><i>//</i>7 kills calls a sentry, 14 an attack drone, 24 an airstrike</span><span><i>//</i>Sniper drones glow red before they fire: break line of sight</span><span><i>//</i>Purple intel drives unlock prototype weapons in the Research Lab</span><span><i>//</i>The Hush EMP drops fliers out of the sky; don't let it overheat</span><span><i>//</i>Climb the derrick on the Oil Rig for the high ground</span><span><i>//</i>Crits on glowing weak points earn bonus season XP</span><span><i>//</i>Daily challenges refresh at midnight, weekly ones every Monday</span></div></div>
 </div>
@@ -818,9 +936,11 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
   <div class="wrap">
     <header><div><div class="kicker" id="sKicker">Season 1 · Iron Rain</div><h2>Season pass</h2></div><div class="ptabs"></div></header>
     <div class="tierline"><b id="sTier" class="num">0</b><div class="xpwrap"><div class="xpbar"><i id="sBar"></i></div><span class="lbl" id="sXp">0 / 1,000 XP</span></div></div>
+    <div class="claimbar" id="sClaimBar" hidden><b id="sClaimTxt">Rewards ready</b><button class="btn" id="sClaimAll">Claim all</button></div>
     <div class="tiers" id="sTiers"></div>
     <div class="chalwrap"><div><h3 id="sDailyH">Daily challenges</h3><div class="chal" id="sDaily"></div></div><div><h3 id="sWeeklyH">Weekly challenges</h3><div class="chal" id="sWeekly"></div></div></div>
-    <p class="fine">Earn XP from every kill (+5 for crits), clearing waves, reviving your partner, beating bosses and finishing challenges. All 50 tiers are free and unlock as you level; select an unlocked reward to equip it.</p>
+    <p class="fine">Earn XP from every kill (+5 for crits), clearing waves, reviving your partner, beating bosses and finishing challenges. All 50 tiers are free: when you reach one, claim its reward here, then select it to equip it.</p>
+    <div id="reveal" hidden><div class="rays"></div><div class="flash"></div><div class="rvcard"><span class="rvk" id="rvKick">Tier 1 unlocked</span><img id="rvImg" alt=""><span class="rvr" id="rvRar">Common</span><b id="rvName"></b><span class="rvt" id="rvType"></span><div class="rvbtns"><button class="btn alt" id="rvEquip">Equip</button><button class="btn" id="rvNext">Nice</button></div></div></div>
     <footer><button class="btn" data-back>Back</button></footer>
   </div>
 </div>
@@ -4488,6 +4608,7 @@ function waveList(n) {
 }
 function startWave() {
   if (COOP.on && game.state === "shop") closeShop();
+  COOP.holdT = 0; COOP.held = false;
   game.wave++; game.queue = waveList(game.wave); game.nextSpawn = game.time + 1.2; game.inBreak = false;
   const boss = game.wave % 5 === 0;
   forHuds(() => {
@@ -4567,7 +4688,14 @@ function updateGame(dt) {
     });
     if (COOP.on && !player.alive) coopRespawn(); else SFX.streak();
   }
-  if (game.inBreak) { game.breakT -= dt; const bt = Math.ceil(Math.max(0, game.breakT)); forHuds(() => { H("breakT").textContent = bt; }); if (game.breakT <= 0) startWave(); }
+  if (game.inBreak) {
+    const hold = COOP.on && COOP.shopping.length > 0 && COOP.holdT < COOP_HOLD_MAX;
+    if (hold) { COOP.holdT += dt; COOP.held = true; }
+    else { if (COOP.held) { COOP.held = false; game.breakT = Math.max(game.breakT, 5); } game.breakT -= dt; }
+    const bt = Math.ceil(Math.max(0, game.breakT)); forHuds(() => { H("breakT").textContent = bt; });
+    if (COOP.on) coopBreakLabel(hold ? COOP.shopping : []);
+    if (game.breakT <= 0) startWave();
+  }
   const prevC = curCtx, act = coopTargets();
   for (let i = enemies.length - 1; i >= 0; i--) { const d = enemies[i]; if (d.dead) { if (d === game.boss) game.boss = null; if (d.iceFX) scene.remove(d.iceFX); enemies.splice(i, 1); continue; } if (act.length > 1) useCtx(targetCtxFor(d.pos)); curEnemy = d; flinchPre(d); d.update(dt * slowMul(d)); flinchPost(d, dt); curEnemy = null;
     if (d.chill > 0 || d.frozenT > 0) frostTick(d, dt);
@@ -5438,6 +5566,7 @@ function defaultProf(id) { return { id, xp: 0, intel: 0, research: {}, eq: { cam
 function loadProf(id) {
   const p = Object.assign(defaultProf(id), store.get("prof" + id, {}) || {});
   p.eq = Object.assign(defaultProf(id).eq, p.eq || {});
+  if (typeof p.claimed !== "number") p.claimed = tierOf(p); // tiers you'd already reached count as claimed
   if (p.tutDone === undefined) p.tutDone = (p.stats && p.stats.runs > 0) || p.xp > 0 || store.get("best", 0) > 0; // existing players skip the intro
   refreshChallenges(p); PROF[id] = p; return p;
 }
@@ -5450,15 +5579,18 @@ function refreshChallenges(p) {
   if (!p.weekly || p.weekly.key !== wk) p.weekly = { key: wk, list: pickChallenges(CH_WEEKLY, wk, 3) };
 }
 const tierOf = p => Math.min(SEASON.tiers, Math.floor(p.xp / SEASON.xpPer));
-const owns = (p, type, id) => { const t = tierFor(type, id); return t < 0 || tierOf(p) >= t; };
+const claimedOf = p => Math.min(tierOf(p), typeof p.claimed === "number" ? p.claimed : tierOf(p));
+const owns = (p, type, id) => { const t = tierFor(type, id); return t < 0 || claimedOf(p) >= t; };
+const claimPending = p => Math.max(0, tierOf(p) - claimedOf(p));
+const RARITY = n => n % 10 === 0 ? ["legendary", "Legendary", "#ffb02e"] : n >= 35 ? ["epic", "Epic", "#b26bff"] : n >= 15 ? ["rare", "Rare", "#4fa3ff"] : ["common", "Common", "#9fb0bf"];
 function profOf(c) { return (c && c.prof) || PROF[1]; }
 function grantXP(c, n, why) {
   const p = profOf(c); if (!p || n <= 0) return;
   const before = tierOf(p); p.xp += Math.round(n); if (c) c.runXp = (c.runXp || 0) + Math.round(n);
   const after = tierOf(p);
   for (let t = before + 1; t <= after; t++) {
-    const r = REWARDS[t]; const msg = `TIER ${t} · ${COS[r[0]][r[1]].name.toUpperCase()}`;
-    if (c && (game.state === "playing" || game.state === "shop")) withCtx(c, () => { showStreak(msg); addFeed("Season tier " + t, COS_LABEL[r[0]], "good"); });
+    const msg = `TIER ${t} UNLOCKED · CLAIM IT IN THE SEASON PASS`;
+    if (c && (game.state === "playing" || game.state === "shop")) withCtx(c, () => { showStreak(msg); addFeed("Season tier " + t, "Reward ready to claim", "good"); });
     SFX.streak();
   }
   saveT = 1;
@@ -5701,6 +5833,30 @@ function screenClose() {
 function renderTabs() {
   for (const el of document.querySelectorAll(".screen .ptabs")) el.innerHTML = [1, 2].map(n => `<button class="ptab ${ui.slot === n ? "on" : ""}" data-slot="${n}">Player ${n}</button>`).join("");
 }
+// claiming tier rewards: each one gets its own reveal
+let rvQueue = [];
+function claimTiers(upTo) {
+  const p = PROF[ui.slot], top = Math.min(upTo, tierOf(p)), from = claimedOf(p) + 1;
+  if (top < from) return SFX.deny();
+  for (let n = from; n <= top; n++) rvQueue.push(n);
+  p.claimed = top; saveProf(p); renderSeason(true); refreshTitleProg(); showReveal();
+}
+function showReveal() {
+  const el = $("reveal"), n = rvQueue.shift();
+  if (n == null) { el.hidden = true; el.classList.remove("go"); if (typeof setNav === "function" && nav.root === $("season")) setNav(null); return; }
+  const r = REWARDS[n], [, rl, col] = RARITY(n), p = PROF[ui.slot];
+  el.style.setProperty("--rc", col);
+  $("rvKick").textContent = `Tier ${n} unlocked`; $("rvImg").src = rewardIcon(r[0], r[1]); $("rvRar").textContent = rl;
+  $("rvName").textContent = COS[r[0]][r[1]].name; $("rvType").textContent = COS_LABEL[r[0]];
+  $("rvEquip").textContent = p.eq[r[0]] === r[1] ? "Equipped" : "Equip"; $("rvEquip").dataset.k = r[0] + ":" + r[1];
+  $("rvNext").textContent = rvQueue.length ? `Next (${rvQueue.length})` : "Nice";
+  el.hidden = false; el.classList.remove("go"); void el.offsetWidth; el.classList.add("go");
+  SFX.buy(); SFX.streak(); if (rl === "Legendary" || rl === "Epic") setTimeout(() => SFX.streak(), 220);
+  if (typeof setNav === "function" && nav.root === $("season")) setNav($("rvNext"));
+}
+$("rvNext").addEventListener("click", e => { e.stopPropagation(); SFX.click(0, 1500, 0.2); showReveal(); });
+$("rvEquip").addEventListener("click", e => { e.stopPropagation(); const [t, id] = e.currentTarget.dataset.k.split(":"); equipCos(t, id); e.currentTarget.textContent = "Equipped"; renderSeason(true); });
+$("sClaimAll").addEventListener("click", e => { e.stopPropagation(); claimTiers(SEASON.tiers); });
 function renderSeason(keepScroll = false) {
   const row0 = $("sTiers"), sx = row0.scrollLeft, sy = $("season").scrollTop;
   const p = PROF[ui.slot]; refreshChallenges(p);
@@ -5708,8 +5864,12 @@ function renderSeason(keepScroll = false) {
   $("sKicker").textContent = SEASON.name + (ui.slot === 2 ? " · Player 2" : " · Player 1");
   $("sTier").textContent = t; $("sBar").style.width = (into / SEASON.xpPer * 100) + "%";
   $("sXp").textContent = t >= SEASON.tiers ? `Season complete · ${p.xp.toLocaleString()} XP` : `Tier ${t} · ${into.toLocaleString()} / ${SEASON.xpPer.toLocaleString()} XP to tier ${t + 1}`;
-  $("sTiers").innerHTML = REWARDS.slice(1).map((r, i) => { const n = i + 1, un = t >= n, eq = p.eq[r[0]] === r[1];
-    return `<button class="tcard ${un ? "" : "lock"} ${n === t + 1 ? "cur" : ""} ${eq ? "eq" : ""}" data-act="equip" data-k="${r[0]}:${r[1]}"><span class="tn">TIER ${n}${un ? "" : " · LOCKED"}</span><img alt="" src="${rewardIcon(r[0], r[1])}"><span class="tt">${COS[r[0]][r[1]].name}</span><span class="ty">${eq ? "Equipped" : un ? COS_LABEL[r[0]] + " · equip" : COS_LABEL[r[0]]}</span></button>`; }).join("");
+  const cl = claimedOf(p), pend = t - cl;
+  $("sClaimBar").hidden = pend <= 0; $("sClaimTxt").textContent = pend === 1 ? "1 reward ready to claim" : `${pend} rewards ready to claim`;
+  if (!keepScroll) { $("reveal").hidden = true; rvQueue = []; }
+  $("sTiers").innerHTML = REWARDS.slice(1).map((r, i) => { const n = i + 1, ready = n > cl && n <= t, un = n <= cl, eq = p.eq[r[0]] === r[1], [rc, rl, col] = RARITY(n);
+    if (ready) return `<button class="tcard ready r-${rc} ${n === cl + 1 ? "cur" : ""}" style="--rc:${col}" data-act="claim" data-k="${n}"><span class="tn">TIER ${n} · CLAIM!</span><img alt="" src="${rewardIcon(r[0], r[1])}"><span class="tt">${COS[r[0]][r[1]].name}</span><span class="rar">${rl}</span></button>`;
+    return `<button class="tcard ${un ? "" : "lock"} r-${rc} ${!pend && n === t + 1 ? "cur" : ""} ${eq ? "eq" : ""}" style="--rc:${col}" data-act="equip" data-k="${r[0]}:${r[1]}"><span class="tn">TIER ${n}${un ? "" : " · LOCKED"}</span><img alt="" src="${rewardIcon(r[0], r[1])}"><span class="tt">${COS[r[0]][r[1]].name}</span><span class="ty">${eq ? "Equipped" : un ? COS_LABEL[r[0]] + " · equip" : COS_LABEL[r[0]]}</span></button>`; }).join("");
   const row = (C, it) => `<div class="crow ${it.done ? "done" : ""}"><span class="ct">${C.txt}</span><span class="cx">${it.done ? "DONE" : "+" + C.xp + " XP"}</span><div class="cb"><i style="width:${Math.min(100, it.prog / C.n * 100)}%"></i></div><span class="lbl">${Math.floor(it.prog)} / ${C.n}</span></div>`;
   $("sDaily").innerHTML = p.daily.list.map(it => row(CH_DAILY[it.i], it)).join("");
   $("sWeekly").innerHTML = p.weekly.list.map(it => row(CH_WEEKLY[it.i], it)).join("");
@@ -5747,7 +5907,7 @@ function renderLocker() {
   requestAnimationFrame(() => { $("locker").scrollTop = ly; });
   $("lkCats").innerHTML = Object.keys(COS).map(k => `<button class="cat ${ui.cat === k ? "on" : ""}" data-cat="${k}">${COS_LABEL[k]}</button>`).join("");
   $("lkItems").innerHTML = Object.keys(COS[ui.cat]).map(id => { const t = tierFor(ui.cat, id), un = owns(p, ui.cat, id), eq = p.eq[ui.cat] === id;
-    return `<button class="tcard ${un ? "" : "lock"} ${eq ? "eq" : ""}" data-act="equip" data-k="${ui.cat}:${id}"><img alt="" src="${rewardIcon(ui.cat, id)}"><span class="tt">${COS[ui.cat][id].name}</span><span class="ty">${eq ? "Equipped" : un ? "Owned" : "Tier " + t}</span></button>`; }).join("");
+    return `<button class="tcard ${un ? "" : "lock"} ${eq ? "eq" : ""}" data-act="equip" data-k="${ui.cat}:${id}"><img alt="" src="${rewardIcon(ui.cat, id)}"><span class="tt">${COS[ui.cat][id].name}</span><span class="ty">${eq ? "Equipped" : un ? "Owned" : t > 0 && tierOf(p) >= t ? "Claim in season pass" : "Tier " + t}</span></button>`; }).join("");
   for (const d of display.list) { styleAvatar(d.a, PROF[d.slot], d.slot); d.slot = ui.slot; }
   if (display.list[0]) { display.list[0].slot = ui.slot; styleAvatar(display.list[0].a, p, ui.slot); display.list[0].a.label = "P" + ui.slot; display.list[0].a.color = ui.slot === 2 ? "#ff9f2e" : "#4fd2ff"; display.list[0].a.tagKey = "x"; }
 }
@@ -5766,7 +5926,10 @@ function startLockerView() {
 function refreshTitleProg() {
   const p = PROF[1]; if (!p) return; refreshChallenges(p); refreshTitleGate();
   const t = tierOf(p), into = t >= SEASON.tiers ? SEASON.xpPer : p.xp - t * SEASON.xpPer;
-  $("seasonSub").textContent = `Tier ${t} / ${SEASON.tiers}`; $("labSub").textContent = `${p.intel} intel · ${Object.keys(p.research).length}/${RESEARCH.length} researched`;
+  const pend = claimPending(p), todo = p.daily.list.some(it => !it.done) || p.weekly.list.some(it => !it.done), sb = $("seasonBtn");
+  $("seasonSub").textContent = pend ? (pend === 1 ? "1 reward to claim!" : `${pend} rewards to claim!`) : todo ? `Tier ${t} · challenges to do` : `Tier ${t} / ${SEASON.tiers}`;
+  sb.classList.toggle("claim", pend > 0); sb.classList.toggle("todo", !pend && todo);
+  $("spTier").textContent = t; $("spRing").style.strokeDashoffset = (119.4 * (1 - into / SEASON.xpPer)).toFixed(1); $("labSub").textContent = `${p.intel} intel · ${Object.keys(p.research).length}/${RESEARCH.length} researched`;
   $("opTier").textContent = t; $("opBar").style.width = (into / SEASON.xpPer * 100) + "%";
   $("opXp").textContent = t >= SEASON.tiers ? "Season complete" : `${into.toLocaleString()} / ${SEASON.xpPer.toLocaleString()} XP`;
   $("opIntel").textContent = `${p.intel} intel`;
@@ -5799,7 +5962,7 @@ function startTitleHero() {
 }
 // little painted previews for the map cards
 function drawMapThumbs() {
-  for (const b of document.querySelectorAll(".tright .mapbtn")) {
+  for (const b of document.querySelectorAll(".tbr .mapbtn")) {
     const cv = b.querySelector("canvas"), g = cv.getContext("2d"), A = ATMOS[b.dataset.map], W2 = cv.width, H2 = cv.height;
     const hex = c => `rgb(${c.map(v => Math.round(Math.min(1, Math.pow(Math.max(0, v), 1 / 2.2)) * 255)).join(",")})`;
     const gr = g.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, hex(A.zenith)); gr.addColorStop(0.55, hex(A.mid)); gr.addColorStop(0.78, hex(A.horizon)); gr.addColorStop(1, hex(A.ground)); g.fillStyle = gr; g.fillRect(0, 0, W2, H2);
@@ -5829,6 +5992,7 @@ function onScreenClick(e) {
   if (b.dataset.slot) { ui.slot = +b.dataset.slot; renderTabs(); ({ season: renderSeason, lab: renderLab, locker: renderLocker })[ui.screen](); if (ui.screen === "locker") startLockerView(); return; }
   if (b.dataset.cat) { ui.cat = b.dataset.cat; renderLocker(); return; }
   if (b.dataset.act === "lbranch") { ui.labBranch = b.dataset.k; SFX.click(0, 1500, 0.2); renderLab(); return; }
+  if (b.dataset.act === "claim") { claimTiers(+b.dataset.k); return; }
   if (b.dataset.act === "equip") { const [t, id] = b.dataset.k.split(":"); equipCos(t, id); ui.screen === "season" ? renderSeason(true) : renderLocker(); return; }
   if (b.dataset.act === "research") { const p = PROF[ui.slot], r = RESEARCH.find(x => x.key === b.dataset.k); if (!r || p.intel < r.cost || p.research[r.key]) return SFX.deny(); p.intel -= r.cost; p.research[r.key] = true; saveProf(p); SFX.buy(); SFX.streak(); renderLab(); refreshTitleProg(); }
 }
@@ -6780,7 +6944,7 @@ function pvpSend() {
   const patch = { s, ev: PVP.ev, fx: PVP.fx };
   if (!PVP.pfSent) { patch.pf = pvpProfile(); PVP.pfSent = true; PVP.pfLen = JSON.stringify(patch.pf).length; }
   if (PVP.isHost && PVP.hostState) patch.gs = PVP.hostState; else patch.gs = null;
-  if (COOP.on) coopPatch(patch);
+  if (COOP.on) { s.sh = game.state === "shop" ? 1 : 0; coopPatch(patch); }
   voicePack();
   if (VOICE.out.length) { patch.vo = { c: VOICE.out }; if (JSON.stringify(patch).length + (PVP.pfLen || 0) > 3900) patch.vo = null; }
   else if (VOICE.sentVo) patch.vo = null;
@@ -6851,13 +7015,30 @@ const COOP_T = ["scout", "kamikaze", "brute", "crawler", "goliath", "spotter", "
 const COOP = { on: false, host: false, ghosts: new Map(), ghostList: [], nid: 0, byId: new Map(), puppets: new Map(), mis: new Map(),
   sh: [], shSeq: 0, k: [], kSeq: 0, hu: [], huSeq: 0, ce: [], ceSeq: 0, seen: {}, hostGone: 0, w: 0, b: 0, over: false, liveT: 0, started: false, kills: 0 };
 const pvpCoopMode = () => !!(PVP.m && modeOf(PVP.m.n)[4] === "coop");
+COOP.shopping = []; COOP.holdT = 0; COOP.held = false; COOP.lblKey = "";
+const COOP_HOLD_MAX = 120; // seconds the break can stay paused for the armory
+// who is in the armory right now (host only): their peer ids
+function coopShoppers(peers) {
+  const out = [];
+  if (game.state === "shop") out.push(NET.myPeer);
+  for (const p of peers) { if (p.sameTab || !PVP.m.mem.includes(p.peer)) continue; const st = p.presence && p.presence.s; if (st && st.sh && !(PVP.remotes.get(p.peer) || {}).gone) out.push(p.peer); }
+  return out;
+}
+function coopBreakLabel(list) {
+  const me = NET.myPeer, others = list.filter(m => m !== me).map(m => peerName(m));
+  const key = list.join(",");
+  if (key === COOP.lblKey) return; COOP.lblKey = key;
+  const txt = !list.length ? "Next wave" : others.length === 0 ? "Paused · you're in the armory" : others.length === 1 && list.length === 1 ? `Paused · ${others[0]} is in the armory` : `Paused · ${list.length} in the armory`;
+  forHuds(() => { H("breakLbl").textContent = txt; H("breakbar").classList.toggle("held", list.length > 0); });
+  if (game.state === "shop") $("shopKicker").textContent = list.length ? `Wave ${game.wave} cleared · timer paused while anyone's in here` : `Wave ${game.wave} cleared`;
+}
 function coopTargets() { return COOP.on && COOP.host && COOP.ghostList.length ? activeCtxs().concat(COOP.ghostList) : activeCtxs(); }
 const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
 function coopReset() {
   for (const p of COOP.puppets.values()) coopDropPuppet(p, false);
   for (const m of COOP.mis.values()) coopDropFx(m);
   COOP.ghosts.clear(); COOP.ghostList = []; COOP.byId.clear(); COOP.puppets.clear(); COOP.mis.clear();
-  Object.assign(COOP, { on: false, host: false, nid: 0, sh: [], shSeq: 0, k: [], kSeq: 0, hu: [], huSeq: 0, ce: [], ceSeq: 0, seen: {}, hostGone: 0, w: 0, b: 0, over: false, liveT: 0, started: false, kills: 0 });
+  Object.assign(COOP, { shopping: [], holdT: 0, held: false, lblKey: "", on: false, host: false, nid: 0, sh: [], shSeq: 0, k: [], kSeq: 0, hu: [], huSeq: 0, ce: [], ceSeq: 0, seen: {}, hostGone: 0, w: 0, b: 0, over: false, liveT: 0, started: false, kills: 0 });
 }
 function coopDropFx(m) { scene.remove(m.obj); if (m.marker) { scene.remove(m.marker); m.marker.material.dispose(); } if (m.disc) { m.obj.material.dispose(); m.disc.material.dispose(); } }
 function coopSeen(peer, ch, list, fn) { // run fn on ring entries newer than the last one seen
@@ -7102,7 +7283,7 @@ function coopClientWaves(co) {
     coopWaveCleared(bonus);
   }
   game.breakT = Math.max(0, +co.bt || 0);
-  if (game.inBreak) { const bt = Math.ceil(game.breakT); forHuds(() => { H("breakT").textContent = bt; }); }
+  if (game.inBreak) { const bt = Math.ceil(game.breakT); forHuds(() => { H("breakT").textContent = bt; }); coopBreakLabel(Array.isArray(co.sp) ? co.sp.filter(x => typeof x === "string").slice(0, 4) : []); }
   // objective
   const ob = co.ob;
   if (ob && typeof ob === "object" && OBJ_INFO[ob.t]) {
@@ -7198,6 +7379,7 @@ function coopUpdate(dt) {
   for (const p of peers) if (!p.sameTab && p.kind !== "agent" && PVP.m.mem.includes(p.peer) && !PVP.remotes.has(p.peer)) pvpRemote(p).onPresence(p.presence || {}, now);
   for (const rp of PVP.remotes.values()) { const i = enemies.indexOf(rp); if (i >= 0) enemies.splice(i, 1); rp.tick(dt, now); }
   if (COOP.host) {
+    COOP.shopping = coopShoppers(peers);
     coopHostTick(peers);
     coopSyncGhosts();
     for (const p of peers) if (!p.sameTab && p.presence) coopHostEvents(p.peer, p.presence);
@@ -7216,7 +7398,7 @@ function coopUpdate(dt) {
 }
 function coopPatch(patch) {
   if (COOP.ce.length) patch.ce = COOP.ce;
-  if (COOP.host) patch.co = { w: game.wave, b: game.inBreak ? 1 : 0, bt: r1(Math.max(0, game.breakT)), q: game.queue.length, sc: game.score, e: coopSnap(), sh: COOP.sh, k: COOP.k, h: COOP.hu, ob: coopObSnap() };
+  if (COOP.host) patch.co = { w: game.wave, b: game.inBreak ? 1 : 0, bt: r1(Math.max(0, game.breakT)), sp: game.inBreak && COOP.holdT < COOP_HOLD_MAX ? COOP.shopping : [], q: game.queue.length, sc: game.score, e: coopSnap(), sh: COOP.sh, k: COOP.k, h: COOP.hu, ob: coopObSnap() };
   if (patch.co && JSON.stringify(patch.co).length > 3000) { // stay inside the room's presence size limit
     patch.co.sh = COOP.sh.slice(-6); patch.co.e = patch.co.e.filter(r => r[1] !== -1).map(r => r.slice(0, 7));
   }
@@ -7810,7 +7992,7 @@ function refreshTitleGate() {
   const lock = !p.tutDone;
   for (const id of GATED) $(id).hidden = lock;
   $("startBtn").querySelector("small").textContent = lock ? "Start here · your first mission" : "Solo · keyboard, mouse or controller";
-  $("tutNote").hidden = !lock; $("controlsBtn").querySelector("em").textContent = lock ? "02" : "08"; if (!lock) refreshDailyBtn();
+  $("tutNote").hidden = !lock; if (!lock) refreshDailyBtn();
   for (const id of ["mpBtn", "seasonBtn", "labBtn", "lockerBtn"]) $(id).classList.toggle("new", !lock && !!p.newStuff && !(p.seenNew || {})[id]);
 }
 function tutSeen(id) { const p = PROF[1]; if (!p || !p.newStuff) return; p.seenNew = Object.assign({}, p.seenNew, { [id]: true }); saveProf(p); refreshTitleGate(); }
