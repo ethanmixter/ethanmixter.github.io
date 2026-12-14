@@ -72,6 +72,70 @@ body { font-family: var(--hudfont); user-select: none; -webkit-user-select: none
 #ks .ksi i { display: block; height: 5px; background: rgba(238,240,234,.14); position: relative; overflow: hidden; }
 #ks .ksi i::after { content: ""; position: absolute; inset: 0; background: var(--hud); transform-origin: left; transform: scaleX(var(--f, 0)); }
 #ks .ksi.ready { color: var(--amber); }
+#ks .ksi.big { width: 84px; color: rgba(79,210,255,.7); } #ks .ksi.big i::after { background: var(--cyan); } #ks .ksi.big.ready { color: var(--cyan); } #ks .ksi.big.ready i::after { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+
+/* Goliath cockpit (first-person view inside the walker) */
+#cockpit { position: absolute; inset: 0; overflow: hidden; text-shadow: none; --ck: #4fd2ff; }
+#cockpit .ck-glass { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, transparent 46%, rgba(10,30,40,.35) 80%), linear-gradient(115deg, transparent 30%, rgba(160,220,255,.05) 34%, transparent 38%, transparent 62%, rgba(160,220,255,.04) 65%, transparent 68%), repeating-linear-gradient(0deg, rgba(79,210,255,.025) 0 1px, transparent 1px 4px); }
+#cockpit .ck-warnflash { position: absolute; inset: 0; box-shadow: inset 0 0 120px rgba(255,40,30,.0); transition: box-shadow .2s; }
+#cockpit.crit .ck-warnflash { animation: ckalarm 0.9s infinite; }
+@keyframes ckalarm { 50% { box-shadow: inset 0 0 140px rgba(255,40,30,.55); } }
+#cockpit .ck-top { position: absolute; left: 0; right: 0; top: 0; height: 7%; min-height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 9% 0 4%; background: linear-gradient(180deg, #2b323a, #161a1f); clip-path: polygon(0 0, 100% 0, 100% 40%, 88% 100%, 12% 100%, 0 40%); border-bottom: 2px solid #3d4752; }
+#cockpit .ck-top b { font: 700 12px var(--mono); letter-spacing: .28em; text-transform: uppercase; color: var(--ck); margin-left: 6%; }
+#cockpit .ck-tape { flex: 1; height: 8px; max-width: 30%; margin-left: auto; background: repeating-linear-gradient(-45deg, #f2a33b 0 8px, #15181c 8px 16px); opacity: .7; }
+#cockpit .ck-led { width: 9px; height: 9px; border-radius: 50%; background: #333; box-shadow: inset 0 -2px 2px rgba(0,0,0,.6); }
+#cockpit .ck-led.r { background: #ff4a3a; box-shadow: 0 0 8px #ff4a3a; animation: ckblink 1.3s steps(1) infinite; } #cockpit .ck-led.a { background: #f2a33b; box-shadow: 0 0 6px #f2a33b; }
+#cockpit .ck-led.g { background: #4be38a; box-shadow: 0 0 6px #4be38a; } #cockpit .ck-led.b { background: var(--ck); box-shadow: 0 0 6px var(--ck); animation: ckblink 2.1s .4s steps(1) infinite; }
+@keyframes ckblink { 50% { opacity: .25; } }
+#cockpit .ck-pillar { position: absolute; top: 0; bottom: 0; width: 9%; background: linear-gradient(90deg, #12161a, #2b333c 60%, #1b2026); display: flex; flex-direction: column; justify-content: center; gap: 10%; align-items: center; }
+#cockpit .ck-pillar.l { left: 0; clip-path: polygon(0 0, 100% 0, 45% 100%, 0 100%); } #cockpit .ck-pillar.r { right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 55% 100%); background: linear-gradient(270deg, #12161a, #2b333c 60%, #1b2026); }
+#cockpit .ck-pillar i { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8b96a3, #2a3037); }
+#cockpit .ck-pillar.l i { margin-right: 30%; } #cockpit .ck-pillar.r i { margin-left: 30%; }
+#cockpit .ck-dash { position: absolute; left: 0; right: 0; bottom: 0; height: 27%; min-height: 150px; display: grid; grid-template-columns: 1fr 1.25fr 1fr 1.1fr 1fr 1.25fr 1fr; align-items: end; gap: 1%; padding: 2.2% 15% 1.6%; background: linear-gradient(180deg, #2e363f 0, #1a1f25 14%, #11151a 100%); clip-path: polygon(0 34%, 16% 0, 84% 0, 100% 34%, 100% 100%, 0 100%); border-top: 2px solid #46515d; }
+#cockpit .ck-scr { position: relative; align-self: stretch; display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; background: linear-gradient(180deg, #031018, #06202c); border: 2px solid #3b4651; box-shadow: inset 0 0 18px rgba(79,210,255,.22), 0 0 12px rgba(79,210,255,.15); color: var(--ck); font-family: var(--mono); overflow: hidden; }
+#cockpit .ck-scr::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); pointer-events: none; }
+#cockpit .s1 { grid-column: 2; } #cockpit .s2 { grid-column: 4; align-items: center; justify-content: center; } #cockpit .s3 { grid-column: 6; }
+#cockpit .ck-h { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+#cockpit .ck-scr b { font: 400 clamp(18px, 2.4vw, 30px) var(--display); line-height: 1; color: #bff0ff; text-shadow: 0 0 8px rgba(79,210,255,.8); }
+#cockpit .ck-bar { display: block; height: 7px; background: rgba(79,210,255,.15); } #cockpit .ck-bar u { display: block; height: 100%; background: var(--ck); box-shadow: 0 0 8px var(--ck); transform-origin: left; }
+#cockpit .ck-bar.t u { background: #f2a33b; box-shadow: 0 0 8px #f2a33b; }
+#cockpit .ck-warn { display: none; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #ff5a4a; animation: ckblink .6s steps(1) infinite; }
+#cockpit.crit .ck-warn { display: block; } #cockpit.crit .s1 b { color: #ffb0a8; text-shadow: 0 0 8px #ff4a3a; } #cockpit.crit .s1 .ck-bar:not(.t) u { background: #ff4a3a; box-shadow: 0 0 8px #ff4a3a; }
+#cockpit canvas { width: 100%; max-width: 150px; aspect-ratio: 1; }
+#cockpit .ck-wp { display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; align-items: center; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+#cockpit .ck-wp i { grid-column: 1; height: 5px; background: rgba(79,210,255,.15); } #cockpit .ck-wp i u { display: block; height: 100%; background: var(--ck); transform-origin: left; }
+#cockpit .ck-wp kbd { grid-row: 1 / span 2; grid-column: 2; font: 600 9px var(--mono); padding: 2px 5px; border: 1px solid currentColor; }
+#cockpit .ck-wp.cool { color: #f2a33b; } #cockpit .ck-wp.cool i u { background: #f2a33b; }
+#cockpit .ck-foot { margin-top: auto; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; } #cockpit .ck-foot kbd { font: 600 9px var(--mono); padding: 1px 4px; border: 1px solid currentColor; }
+#cockpit .ck-panel { align-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-content: center; padding: 6px; }
+#cockpit .ck-panel.l { grid-column: 1; grid-row: 1; } #cockpit .ck-panel.r { grid-column: 7; grid-row: 1; }
+#cockpit .ck-panel i { aspect-ratio: 1; border-radius: 3px; background: #2a323b; box-shadow: inset 0 -3px 0 rgba(0,0,0,.4); }
+#cockpit .ck-panel i:nth-child(2) { background: #f2a33b; box-shadow: 0 0 8px #f2a33b; } #cockpit .ck-panel i:nth-child(5) { background: var(--ck); box-shadow: 0 0 8px var(--ck); animation: ckblink 1.7s steps(1) infinite; }
+#cockpit .ck-panel.r i:nth-child(1) { background: #4be38a; box-shadow: 0 0 8px #4be38a; } #cockpit .ck-panel.r i:nth-child(6) { background: #ff4a3a; box-shadow: 0 0 8px #ff4a3a; animation: ckblink .9s steps(1) infinite; }
+#cockpit .ck-panel b { grid-column: span 3; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #4be38a var(--p, 60%), #1a1f25 0); }
+#cockpit .ck-panel b + b { --p: 35%; background: linear-gradient(90deg, #f2a33b var(--p), #1a1f25 0); }
+#cockpit .ck-stick { position: absolute; bottom: -2%; width: 11%; min-width: 90px; }
+#cockpit .ck-stick.l { left: 9%; } #cockpit .ck-stick.r { right: 9%; }
+#cockpit .ck-stick .grip { transform-origin: 80px 190px; transform: rotate(var(--tilt, 0deg)) translateY(var(--push, 0px)); transition: transform .12s; }
+#cockpit .ck-dot.a { fill: #f2a33b; } #cockpit .ck-dot.g { fill: #4be38a; } #cockpit .ck-dot.b { fill: var(--ck); }
+#cockpit .ck-fire { fill: #7a1d16; } #cockpit .ck-fire2 { fill: #3a2a12; }
+#cockpit .ck-stick.on .ck-fire { fill: #ff4a3a; filter: drop-shadow(0 0 6px #ff4a3a); } #cockpit .ck-stick.on2 .ck-fire2 { fill: #f2a33b; filter: drop-shadow(0 0 6px #f2a33b); }
+.cockpitview #mechHud, .cockpitview #ks { display: none !important; }
+body.split #cockpit .ck-stick, body.split #cockpit .ck-panel { display: none; } body.split #cockpit .ck-dash { grid-template-columns: 1fr 1fr 1fr; padding: 2% 6% 1.4%; } body.split #cockpit .s1 { grid-column: 1; } body.split #cockpit .s2 { grid-column: 2; } body.split #cockpit .s3 { grid-column: 3; }
+@media (max-width: 760px) { #cockpit .ck-panel, #cockpit .ck-stick { display: none; } #cockpit .ck-dash { grid-template-columns: 1fr 1fr 1fr; padding: 2% 4% 1.4%; } #cockpit .s1 { grid-column: 1; } #cockpit .s2 { grid-column: 2; } #cockpit .s3 { grid-column: 3; } }
+@media (prefers-reduced-motion: reduce) { #cockpit * { animation: none !important; } }
+#mechHud { position: absolute; left: max(26px, env(safe-area-inset-left, 0px)); bottom: max(26px, calc(env(safe-area-inset-bottom, 0px) + 26px)); width: min(450px, 62vw); padding: 10px 14px 12px; background: rgba(6,14,20,.72); border: 1px solid rgba(79,210,255,.45); border-top: 3px solid var(--cyan); font-family: var(--mono); backdrop-filter: blur(3px); }
+#mechHud .mhtop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+#mechHud .mhtop b { font: 700 22px var(--hudfont); letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); }
+#mechHud .mhtop span { font: 600 14px var(--mono); color: var(--hud); }
+#mechHud .mhbar { height: 9px; background: rgba(238,240,234,.12); margin-bottom: 5px; overflow: hidden; } #mechHud .mhbar i { display: block; height: 100%; background: linear-gradient(90deg, #2fa8ff, var(--cyan)); transform-origin: left; }
+#mechHud .mhbar.t { height: 4px; } #mechHud .mhbar.t i { background: rgba(238,240,234,.6); }
+#mechHud .mhrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#mechHud .mhab { position: relative; z-index: 0; display: flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(238,240,234,.5); border: 1px solid rgba(238,240,234,.16); overflow: hidden; }
+#mechHud .mhab::before { content: ""; position: absolute; inset: 0; background: rgba(79,210,255,.18); transform-origin: left; transform: scaleX(calc(1 - var(--cd, 0))); z-index: -1; }
+#mechHud .mhab.ok { color: var(--hud); border-color: rgba(79,210,255,.6); }
+#mechHud kbd { font: 600 9px var(--mono); padding: 1px 5px; border: 1px solid currentColor; }
+.mechmode #ammo, .mechmode #vitals, .mechmode #ks, .mechmode #slots, .mechmode #gren, .mechmode #scope, .mechmode #acog { display: none !important; }
 #ks .ksi.ready i::after { background: var(--amber); box-shadow: 0 0 10px var(--amber); animation: pulse .9s infinite; }
 #ks kbd { font: 600 10px var(--mono); padding: 3px 6px; border: 1px solid rgba(238,240,234,.35); color: var(--hud); opacity: .35; }
 #ks.has kbd { opacity: 1; border-color: var(--amber); color: var(--amber); }
@@ -787,6 +851,26 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
 <div id="flashScr"></div>
 
 <div id="hud" class="p1" hidden>
+  <div id="cockpit" hidden>
+    <div class="ck-glass"></div><div class="ck-warnflash"></div>
+    <div class="ck-top"><span class="ck-led r"></span><span class="ck-led a"></span><b>Goliath · MK II</b><span class="ck-tape"></span><span class="ck-led g"></span><span class="ck-led b"></span></div>
+    <div class="ck-pillar l"><i></i><i></i><i></i></div><div class="ck-pillar r"><i></i><i></i><i></i></div>
+    <div class="ck-dash">
+      <div class="ck-scr s1"><span class="ck-h">Armor</span><b id="ckArmor">100%</b><i class="ck-bar"><u id="ckArmorBar"></u></i><span class="ck-h">Reactor</span><b id="ckTime">45 s</b><i class="ck-bar t"><u id="ckTimeBar"></u></i><span class="ck-warn" id="ckWarn">Armor critical</span></div>
+      <div class="ck-scr s2"><canvas id="ckRadar" width="220" height="220"></canvas><span class="ck-h" id="ckTargets">0 hostiles</span></div>
+      <div class="ck-scr s3"><div class="ck-wp" id="ckGun"><span>Chainguns</span><i><u id="ckHeat"></u></i><kbd id="ckK0">LMB</kbd></div><div class="ck-wp" id="ckMis"><span>Missiles ×8</span><i><u id="ckMisBar"></u></i><kbd id="ckK1">RMB</kbd></div><div class="ck-wp" id="ckStomp"><span>Stomp</span><i><u id="ckStompBar"></u></i><kbd id="ckK2">Space</kbd></div><div class="ck-foot"><kbd id="ckK3">E</kbd> eject · <kbd id="ckK4">V</kbd> view</div></div>
+      <div class="ck-panel l"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div><div class="ck-panel r"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div>
+    </div>
+    <svg class="ck-stick l" viewBox="0 0 160 240" aria-hidden="true"><defs><linearGradient id="ckml" x1="0" x2="1"><stop offset="0" stop-color="#3a424c"/><stop offset=".5" stop-color="#5b6672"/><stop offset="1" stop-color="#262c33"/></linearGradient></defs>
+  <path d="M14 240 L26 190 H134 L146 240Z" fill="#1a1f25" stroke="#3c4550" stroke-width="2"/><rect x="40" y="196" width="80" height="10" rx="3" fill="#0c1014"/><circle cx="52" cy="222" r="4" class="ck-dot a"/><circle cx="68" cy="222" r="4" class="ck-dot g"/><circle cx="108" cy="222" r="4" class="ck-dot b"/>
+  <g class="grip"><rect x="70" y="92" width="20" height="104" rx="7" fill="url(#ckml)"/><rect x="66" y="176" width="28" height="18" rx="4" fill="#20262d"/>
+  <path d="M50 26 h60 a14 14 0 0 1 14 14 v46 a18 18 0 0 1 -18 18 h-52 a18 18 0 0 1 -18 -18 v-46 a14 14 0 0 1 14 -14z" fill="#262d35" stroke="#4a5562" stroke-width="2"/>
+  <path d="M46 60 h68 M46 72 h68 M46 84 h68" stroke="#1a1f25" stroke-width="4"/><circle cx="80" cy="42" r="9" class="ck-fire"/><rect x="100" y="34" width="14" height="10" rx="3" class="ck-fire2"/></g></svg><svg class="ck-stick r" viewBox="0 0 160 240" aria-hidden="true"><defs><linearGradient id="ckmr" x1="0" x2="1"><stop offset="0" stop-color="#3a424c"/><stop offset=".5" stop-color="#5b6672"/><stop offset="1" stop-color="#262c33"/></linearGradient></defs>
+  <path d="M14 240 L26 190 H134 L146 240Z" fill="#1a1f25" stroke="#3c4550" stroke-width="2"/><rect x="40" y="196" width="80" height="10" rx="3" fill="#0c1014"/><circle cx="52" cy="222" r="4" class="ck-dot a"/><circle cx="68" cy="222" r="4" class="ck-dot g"/><circle cx="108" cy="222" r="4" class="ck-dot b"/>
+  <g class="grip"><rect x="70" y="92" width="20" height="104" rx="7" fill="url(#ckmr)"/><rect x="66" y="176" width="28" height="18" rx="4" fill="#20262d"/>
+  <path d="M50 26 h60 a14 14 0 0 1 14 14 v46 a18 18 0 0 1 -18 18 h-52 a18 18 0 0 1 -18 -18 v-46 a14 14 0 0 1 14 -14z" fill="#262d35" stroke="#4a5562" stroke-width="2"/>
+  <path d="M46 60 h68 M46 72 h68 M46 84 h68" stroke="#1a1f25" stroke-width="4"/><circle cx="80" cy="42" r="9" class="ck-fire"/><rect x="100" y="34" width="14" height="10" rx="3" class="ck-fire2"/></g></svg>
+  </div>
   <div id="plabel" hidden>P1</div>
   <div id="downmsg" hidden><b>DOWN</b><small id="downsub">Your partner can revive you by holding □ next to you</small></div>
   <div id="scope"><div class="glass"></div><div class="h"></div><div class="v"></div><div class="ticks" id="ticks"></div><div class="dot"></div><div class="mask"></div><div class="breath" id="breath">SHIFT · HOLD BREATH</div></div>
@@ -810,7 +894,9 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
   <div id="voiceInd" hidden><i></i><span>Hold T to talk</span></div>
   <div id="pvpMsg"></div>
   <div id="feed"></div>
-  <div id="ks"><div class="ksi" data-k="sentry"><span>Sentry</span><i></i></div><div class="ksi" data-k="drone"><span>Drone</span><i></i></div><div class="ksi" data-k="air"><span>Airstrike</span><i></i></div><kbd id="ksKey">E</kbd><b id="ksCount">0</b></div>
+  <div id="ks"><div class="ksi" data-k="sentry"><span>Sentry</span><i></i></div><div class="ksi" data-k="drone"><span>Drone</span><i></i></div><div class="ksi" data-k="air"><span>Airstrike</span><i></i></div><div class="ksi big" data-k="mech"><span>Goliath</span><i></i></div><kbd id="ksKey">E</kbd><b id="ksCount">0</b></div>
+  <div id="mechHud" hidden><div class="mhtop"><b>Goliath</b><span id="mhTime">45 s</span></div><div class="mhbar"><i id="mhArmor"></i></div><div class="mhbar t"><i id="mhTimeBar"></i></div>
+    <div class="mhrow"><span class="mhab ok"><kbd id="mhK0">LMB</kbd>Chainguns</span><span class="mhab" id="mhMis"><kbd id="mhK1">RMB</kbd>Missiles</span><span class="mhab" id="mhStomp"><kbd id="mhK2">Space</kbd>Stomp</span><span class="mhab ok"><kbd id="mhK3">E</kbd>Eject</span></div></div>
   <div id="vitals"><span class="lbl">Vitals</span><div class="row"><span id="hpNum" class="num">100</span><div class="bars"><div id="armorBar"></div><div id="hpBar"><i></i></div></div></div></div>
   <div id="ammo">
     <div id="wname">K-7 Carbine</div>
@@ -893,7 +979,7 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
       <button class="play" id="startBtn" disabled><b>Deploy</b><small>Solo · keyboard, mouse or controller</small></button>
     </div>
   </div>
-  <div class="ticker"><div class="tk"><span><i>//</i>Bulwark shields block frontal fire: flank them or use the Lance</span><span><i>//</i>Flak shells burst next to drones, so you don't need a direct hit</span><span><i>//</i>Hold □ next to a downed partner to revive them</span><span><i>//</i>7 kills calls a sentry, 14 an attack drone, 24 an airstrike</span><span><i>//</i>Sniper drones glow red before they fire: break line of sight</span><span><i>//</i>Purple intel drives unlock prototype weapons in the Research Lab</span><span><i>//</i>The Hush EMP drops fliers out of the sky; don't let it overheat</span><span><i>//</i>Climb the derrick on the Oil Rig for the high ground</span><span><i>//</i>Crits on glowing weak points earn bonus season XP</span><span><i>//</i>Daily challenges refresh at midnight, weekly ones every Monday</span><span><i>//</i>Bulwark shields block frontal fire: flank them or use the Lance</span><span><i>//</i>Flak shells burst next to drones, so you don't need a direct hit</span><span><i>//</i>Hold □ next to a downed partner to revive them</span><span><i>//</i>7 kills calls a sentry, 14 an attack drone, 24 an airstrike</span><span><i>//</i>Sniper drones glow red before they fire: break line of sight</span><span><i>//</i>Purple intel drives unlock prototype weapons in the Research Lab</span><span><i>//</i>The Hush EMP drops fliers out of the sky; don't let it overheat</span><span><i>//</i>Climb the derrick on the Oil Rig for the high ground</span><span><i>//</i>Crits on glowing weak points earn bonus season XP</span><span><i>//</i>Daily challenges refresh at midnight, weekly ones every Monday</span></div></div>
+  <div class="ticker"><div class="tk"><span><i>//</i>Bulwark shields block frontal fire: flank them or use the Lance</span><span><i>//</i>40 kills in a row calls in your own Goliath walker: press E to climb in</span><span><i>//</i>Flak shells burst next to drones, so you don't need a direct hit</span><span><i>//</i>Hold □ next to a downed partner to revive them</span><span><i>//</i>7 kills calls a sentry, 14 an attack drone, 24 an airstrike</span><span><i>//</i>Sniper drones glow red before they fire: break line of sight</span><span><i>//</i>Purple intel drives unlock prototype weapons in the Research Lab</span><span><i>//</i>The Hush EMP drops fliers out of the sky; don't let it overheat</span><span><i>//</i>Climb the derrick on the Oil Rig for the high ground</span><span><i>//</i>Crits on glowing weak points earn bonus season XP</span><span><i>//</i>Daily challenges refresh at midnight, weekly ones every Monday</span><span><i>//</i>Bulwark shields block frontal fire: flank them or use the Lance</span><span><i>//</i>40 kills in a row calls in your own Goliath walker: press E to climb in</span><span><i>//</i>Flak shells burst next to drones, so you don't need a direct hit</span><span><i>//</i>Hold □ next to a downed partner to revive them</span><span><i>//</i>7 kills calls a sentry, 14 an attack drone, 24 an airstrike</span><span><i>//</i>Sniper drones glow red before they fire: break line of sight</span><span><i>//</i>Purple intel drives unlock prototype weapons in the Research Lab</span><span><i>//</i>The Hush EMP drops fliers out of the sky; don't let it overheat</span><span><i>//</i>Climb the derrick on the Oil Rig for the high ground</span><span><i>//</i>Crits on glowing weak points earn bonus season XP</span><span><i>//</i>Daily challenges refresh at midnight, weekly ones every Monday</span></div></div>
 </div>
 
 <div id="controls" class="overlay screen" hidden>
@@ -911,7 +997,7 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
       <kbd>V</kbd><span>Knife</span>
       <kbd>1 – 0</kbd><span>Weapons · wheel cycles</span>
       <kbd>B</kbd><span>Armory between waves</span>
-      <kbd>E</kbd><span>Call in killstreak</span>
+      <kbd>E</kbd><span>Call in killstreak · in the Goliath: eject</span>
     </div>
     <div class="keys" id="keysPad" hidden>
       <kbd>L stick</kbd><span>Move · click L3 to sprint</span>
@@ -2202,6 +2288,8 @@ let dmgArcs = [];
 function hurtPlayer(dmg, from) {
   if (curCtx && curCtx.ghost) { if (!(curEnemy && (curEnemy.jamT > 0 || curEnemy.frozenT > 0))) coopHurtGhost(curCtx, dmg, from); return; }
   if (!player.alive || player.down || game.state !== "playing") return;
+  if (player.mech) { mechHurt(dmg, from); return; }
+  if (player.mechSafe && game.time < player.mechSafe) return;
   if (game.mode === "pvp" && PVP.phase !== "live") return;
   if (curEnemy && (curEnemy.jamT > 0 || curEnemy.frozenT > 0)) return; // jammed or frozen robots can't hurt you
   rumble(0.7, 0.9, 180);
@@ -2229,7 +2317,7 @@ function updatePlayer(dt) {
   const k = input.keys;
   const dn = player.down;
   const fwd = dn ? 0 : clamp((k.KeyW ? 1 : 0) - (k.KeyS ? 1 : 0) - pad.ly, -1, 1), str = dn ? 0 : clamp((k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0) + pad.lx, -1, 1);
-  const wantCrouch = !dn && !!(k.KeyC || k.ControlLeft || pad.crouch);
+  const wantCrouch = !dn && !player.mech && !!(k.KeyC || k.ControlLeft || pad.crouch);
   const shift = !!(k.ShiftLeft || k.ShiftRight);
   const scoped = W.cur && W.cur.def.scope && W.adsT > 0.85;
   player.holding = scoped && (shift || pad.hold) && player.breath > 0.02;
@@ -2242,7 +2330,7 @@ function updatePlayer(dt) {
   }
   player.crouch = wantCrouch;
   const heavy = W.cur && W.cur.def.heavy && W.cur.spin > 0.05 ? W.cur.def.heavy : W.cur && W.cur.def.lmg && (input.fire || input.ads) ? 0.8 : 1;
-  const speed = (player.crouch ? 2.6 : input.ads ? 3.2 : player.sprinting ? 8.2 : 5.4) * heavy;
+  const speed = player.mech ? (player.mech.state === "drop" ? 0 : player.sprinting ? 6.8 : 4.6) : (player.crouch ? 2.6 : input.ads ? 3.2 : player.sprinting ? 8.2 : 5.4) * heavy;
   const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw);
   let wx = -sy * fwd + cy * str, wz = -cy * fwd - sy * str;
   const wl = Math.hypot(wx, wz); if (wl > 0) { const mg = Math.min(1, wl); wx = wx / wl * mg; wz = wz / wl * mg; }
@@ -2255,13 +2343,15 @@ function updatePlayer(dt) {
     const accel = player.onGround ? 12 : 2.5;
     player.vel.x = damp(player.vel.x, wx * speed, accel, dt); player.vel.z = damp(player.vel.z, wz * speed, accel, dt);
   }
+  if (k.Space && player.mech) { player.mech.wantStomp = true; k.Space = false; }
   if (k.Space && player.onGround && !dn) { player.vel.y = 7.2; player.onGround = false; k.Space = false; player.slideT = 0; }
   player.vel.y -= 22 * dt;
   const p = player.pos;
   const height = player.crouch ? 1.15 : 1.75;
   p.x += player.vel.x * dt; p.z += player.vel.z * dt;
-  collideCircle(p, RADIUS, p.y, p.y + height);
-  p.x = clamp(p.x, -ARENA + RADIUS, ARENA - RADIUS); p.z = clamp(p.z, -ARENA + RADIUS, ARENA - RADIUS);
+  const RR = player.mech ? 1.5 : RADIUS;
+  collideCircle(p, RR, p.y, p.y + height);
+  p.x = clamp(p.x, -ARENA + RR, ARENA - RR); p.z = clamp(p.z, -ARENA + RR, ARENA - RR);
   const prevVy = player.vel.y;
   p.y += player.vel.y * dt;
   // ceilings (tower decks)
@@ -2275,10 +2365,10 @@ function updatePlayer(dt) {
   if (player.onGround && hs > 0.5 && player.slideT <= 0) {
     const prev = player.stepPhase;
     player.stepPhase += dt * hs * (player.sprinting ? 1.45 : 1.75);
-    if (Math.floor(prev / Math.PI) !== Math.floor(player.stepPhase / Math.PI)) SFX.step(player.sprinting);
+    if (Math.floor(prev / Math.PI) !== Math.floor(player.stepPhase / Math.PI) && !player.mech) SFX.step(player.sprinting);
   }
   player.landDip = damp(player.landDip, 0, 7, dt);
-  player.eye = damp(player.eye, dn ? 0.45 : player.slideT > 0 ? 0.85 : player.crouch ? 1.05 : 1.62, dn ? 5 : 12, dt);
+  player.eye = damp(player.eye, player.mech ? 4.6 : dn ? 0.45 : player.slideT > 0 ? 0.85 : player.crouch ? 1.05 : 1.62, dn ? 5 : 12, dt);
   const target = p.y + player.eye;
   player.camY = target < player.camY - 0.6 || target > player.camY + 1.5 ? target : damp(player.camY, target, 18, dt);
   if (player.alive && !dn && game.time - player.lastHurt > 4 && player.hp < player.maxHp) player.hp = Math.min(player.maxHp, player.hp + 14 * dt);
@@ -2300,6 +2390,7 @@ function updateCamera(dt, t) {
   W.slideRoll = damp(W.slideRoll || 0, slideRoll, 10, dt);
   camera.rotation.set(player.pitch + recoilCam.p + sh * 0.06 * n1 + Math.sin(t * 1.1) * swayA, player.yaw + recoilCam.y + sh * 0.06 * n2 + Math.sin(t * 0.7 + 1) * swayA * 1.4,
     sh * 0.05 * n3 + Math.cos(player.stepPhase) * 0.004 * bobAmt + W.slideRoll);
+  if (player.mech) mechCam(dt);
   const ads = W.cur ? W.adsT : 0;
   const adsFov = W.cur ? adsFovFor(W.cur) * (BASE_FOV / 75) : BASE_FOV;
   const targetFov = (W.cur ? BASE_FOV + (adsFov - BASE_FOV) * smooth(ads) : BASE_FOV) + (player.sprinting ? 6 : 0) + (player.slideT > 0 ? 8 : 0);
@@ -2546,6 +2637,7 @@ function stopActs(w) { for (const n in w.acts) w.acts[n].stop(); }
 function clearTimeouts(w) { w.timers.forEach(clearTimeout); w.timers = []; }
 function later(w, ms, fn) { w.timers.push(setTimeout(fn, ms)); }
 function equip(key, instant = false) {
+  if (player.mech) return;
   const tw = W.list[key]; if (!tw || !tw.owned) return;
   if (W.curKey === key && !W.switching) return;
   if (W.cur) cancelReload(W.cur);
@@ -2554,6 +2646,7 @@ function equip(key, instant = false) {
 }
 function cancelReload(w) { w.reloading = false; w.shellLoading = 0; stopActs(w); if (w.shell) w.shell.visible = false; if (w.loaded) w.loaded.visible = w.ammo > 0; if (w.disc) w.disc.visible = w.ammo > 0; if (w.locks) w.locks.length = 0; if (w.bolt) { w.bolt.visible = w.ammo > 0; w.strDrawn.visible = w.ammo > 0; w.strRest.visible = w.ammo <= 0; } clearTimeouts(w); w.bolting = 0; w.pumping = 0; if (w.charging) { w.charging = false; w.chargeT = 0; } }
 function startReload() {
+  if (player.mech) return;
   TUT.flags.reload = true;
   const w = W.cur; if (!w || w.reloading || W.switching || W.overlay || w.ammo >= magFor(w) || w.pumping > 0 || w.bolting > 0) return;
   if (w.def.energy) return;
@@ -2727,6 +2820,7 @@ function viewToWorld(p) {
 }
 // grenades & knife play as overlays over the current weapon
 function startOverlay(kind) {
+  if (player.mech) return;
   if (W.overlay || W.switching || game.state !== "playing" || player.down) return;
   if (kind === "grenade" && player.grenades <= 0) { SFX.deny(); flashPrompt("NO GRENADES"); return; }
   const o = W.ov[kind]; cancelReload(W.cur); W.inspect = -1;
@@ -3308,6 +3402,7 @@ function jamTick(w) {
 const AX_X = new V3(1, 0, 0), AX_Y = new V3(0, 1, 0), AX_Z = new V3(0, 0, 1);
 function spinPart(o, axis, ang) { o.quaternion.setFromAxisAngle(axis, ang).multiply(o.userData.q0); }
 function updateWeapons(dt) {
+  if (player.mech) { mechUpdate(dt); return; }
   const w = W.cur; if (!w) return;
   const t = game.time;
   if (W.switching > 0) {
@@ -3448,22 +3543,25 @@ function updateWeapons(dt) {
 // Killstreaks: sentry turret, attack drone, airstrike
 // =====================================================================
 const KS = [
+  { id: "mech", n: 40, name: "Goliath", desc: "Your own Goliath walker drops in and you climb aboard for 45 s: chainguns, missile salvos and a ground stomp." },
   { id: "air", n: 24, name: "Airstrike", desc: "A jet carpet-bombs the spot under your crosshair." },
   { id: "drone", n: 14, name: "Attack drone", desc: "A gun drone follows you and shoots nearby robots for 40 s." },
   { id: "sentry", n: 7, name: "Sentry turret", desc: "An auto-turret deploys in front of you for 45 s." },
 ];
 const allies = [];
 function ksOnKill(weapon) {
-  if (!player || ["sentry", "drone", "air"].includes(weapon)) return;
+  if (!player || ["sentry", "drone", "air", "mech"].includes(weapon)) return;
   player.ks = (player.ks || 0) + 1; player.ksReady = player.ksReady || {};
   for (const k of KS) if (player.ks === k.n && !player.ksReady[k.id]) { player.ksReady[k.id] = true; showStreak(k.name.toUpperCase() + " READY"); addFeed(k.name, input.lastPad ? "D-pad →" : "press E", "good"); SFX.streak(); challengeEvent("ks_earn", 1); }
-  if (player.ks >= 24) player.ks = 0;
+  if (player.ks >= 40) player.ks = 0;
 }
 function callKillstreak() {
   if (game.state !== "playing" || player.down || !player.ksReady) return;
+  if (player.mech) { if (player.mech.state === "on") ejectMech(false); return; }
   const k = KS.find(k => player.ksReady[k.id]); if (!k) { flashPrompt(`KILLSTREAK · ${player.ks || 0} KILLS`); SFX.deny(); return; }
+  if (k.id === "mech" && !deployGoliath()) { SFX.deny(); return; }
   player.ksReady[k.id] = false;
-  ({ sentry: deploySentry, drone: deployDrone, air: callAirstrike })[k.id](curCtx);
+  if (k.id !== "mech") ({ sentry: deploySentry, drone: deployDrone, air: callAirstrike })[k.id](curCtx);
   addFeed(k.name, "inbound", "good"); SFX.beep(); SFX.beep(); challengeEvent("ks_call", 1);
 }
 function ksHUD() {
@@ -3471,6 +3569,234 @@ function ksHUD() {
   let any = false;
   for (const c of el.querySelectorAll(".ksi")) { const k = KS.find(x => x.id === c.dataset.k); const ready = !!r[k.id]; any = any || ready; c.classList.toggle("ready", ready); c.style.setProperty("--f", ready ? 1 : Math.min(1, n / k.n)); }
   el.classList.toggle("has", any); H("ksKey").textContent = input.lastPad ? "→" : "E"; H("ksCount").textContent = n;
+}
+// ---------- the Goliath killstreak: climb into your own walker ----------
+const MECH = { T: 45, hp: 3000, gunDmg: 34, misCD: 6, stompCD: 5, view: "cockpit" };
+try { const v = localStorage.getItem("dronefall.mechView"); if (v === "third" || v === "cockpit") MECH.view = v; } catch (e) {}
+function mechSetView(m) {
+  const cp = m.view === "cockpit" && m.state === "on";
+  H("cockpit").hidden = !cp; hudRoot.classList.toggle("cockpitview", cp);
+  m.g.root.traverse(o => { if (o.isMesh && o.userData.ckHide) o.visible = !cp; });
+}
+function mechToggleView() {
+  const m = player.mech; if (!m) return;
+  m.view = m.view === "cockpit" ? "third" : "cockpit"; MECH.view = m.view;
+  try { localStorage.setItem("dronefall.mechView", m.view); } catch (e) {}
+  mechSetView(m); SFX.click(0, 1400, 0.2);
+}
+const mechMissiles = [];
+function deployGoliath() {
+  if (player.mech || game.mode === "pvp") return false;
+  const p = player.pos.clone();
+  const g = new Goliath(p.clone().add(new V3(0, 38, 0)));
+  for (const m of g.coreMats) { if (m.emissive) m.emissive.setRGB(0.3, 1.6, 3); }
+  if (g.mats.MechLight) for (const m of g.mats.MechLight) if (m.emissive) m.emissive.setRGB(0.4, 1.8, 3);
+  g.root.updateMatrixWorld(true); const tw = g.torso.getWorldPosition(new V3());
+  const headY = tw.y - g.root.position.y + 0.55;
+  g.state = "mech"; g.root.rotation.y = player.yaw + Math.PI;
+  const armSet = new Set(); for (const a of [g.armL, g.armR]) a.traverse(o => armSet.add(o));
+  g.torso.traverse(o => { if (o.isMesh && !armSet.has(o)) o.userData.ckHide = true; });
+  player.mech = { headY, view: MECH.view, heat: 0, g, hp: MECH.hp, maxHp: MECH.hp, t: MECH.T, state: "drop", y: 38, vy: -8, legYaw: player.yaw + Math.PI, misCD: 0, stompCD: 0, stompT: 0, gunT: 0, side: 1, ads0: false, salvo: 0, salvoT: 0, targets: [], wantStomp: false, step: 0 };
+  input.fire = input.ads = false; pad.fire = pad.ads = false; W.adsT = 0;
+  if (W.cur) { cancelReload(W.cur); W.cur.obj.visible = false; }
+  hudRoot.classList.add("mechmode"); H("mechHud").hidden = false; mechSetView(player.mech);
+  showStreak("GOLIATH INBOUND"); SFX.charge(p); SFX.alarm();
+  return true;
+}
+function ejectMech(destroyed) {
+  const m = player.mech; if (!m) return;
+  player.mech = null;
+  const g = m.g, at = g.center(new V3());
+  if (destroyed) { explosion(at, 2.0); SFX.boom(at, 1.5); addTrauma(0.7); showStreak("GOLIATH DESTROYED"); }
+  else { for (let i = 0; i < 6; i++) spawnSprite({ pos: at.clone().add(_v1.set(rand(-1, 1), rand(-1, 1), rand(-1, 1))), tex: smokeTex, color: [0.6, 0.6, 0.6], size: 1.4, grow: 3, life: 1.6, opacity: 0.6, rise: 2 }); spawnRing(player.pos, 8, [0.5, 2, 3], 0.6); SFX.vent(); showStreak("GOLIATH OFFLINE"); }
+  g.cleanup(); scene.remove(g.root);
+  // step out beside where it stood
+  const side = _v1.set(Math.cos(player.yaw), 0, -Math.sin(player.yaw)).multiplyScalar(2);
+  player.pos.add(side); player.vel.set(0, 0, 0); player.lastHurt = game.time; player.mechSafe = game.time + 1.5;
+  hudRoot.classList.remove("mechmode", "cockpitview"); H("mechHud").hidden = true; H("cockpit").hidden = true;
+  if (W.cur) W.cur.obj.visible = true;
+}
+function mechHurt(dmg, from) {
+  const m = player.mech; if (!m || m.state === "drop") return;
+  m.hp -= dmg * 0.6; m.g.flash = 1; addTrauma(Math.min(0.3, dmg * 0.01)); m.hurtT = game.time;
+  if (m.hp <= 0) ejectMech(true);
+}
+function mechFire(m) {
+  const g = m.g; m.side *= -1;
+  g.root.updateMatrixWorld(true);
+  const from = g.muzzleWorld(m.side);
+  const dir = _v1.set(0, 0, -1).applyQuaternion(camera.quaternion).add(_v2.set(rand(-1, 1), rand(-1, 1), rand(-1, 1)).multiplyScalar(0.012)).normalize().clone();
+  const res = castRay(camera.position, dir, 260);
+  let to = res.world.point, normal = res.world.normal;
+  const h = res.hits[0];
+  if (h) {
+    to = h.point; normal = null;
+    if (h.missile) h.missile.hp = 0;
+    else if (h.enemy) { const e = h.enemy; e.lastHitPoint = h.point.clone(); const dmg = MECH.gunDmg * (h.crit ? 1.5 : 1); e.damage(dmg, dir, { crit: h.crit, weapon: "mech" }); showHitmarker(e.dead ? "kill" : h.crit ? "crit" : "hit"); }
+  }
+  spawnTracer(from, to, 3.4, 420, "gold", 1.8);
+  spawnSparks(to, normal, 8, 8, [6, 3.2, 1.2], 0.3);
+  spawnSprite({ pos: from, tex: starTex, color: [3, 1.6, 0.6], size: 1.1, grow: 0.6, life: 0.06, additive: true });
+  SFX.cannon(from); addTrauma(0.05);
+}
+function mechLaunch(m) {
+  const g = m.g; g.root.updateMatrixWorld(true);
+  const from = g.torso.localToWorld(new V3(m.side * 0.7, 1.9, -0.2)); m.side *= -1;
+  const tgt = m.targets.length ? m.targets[m.salvo % m.targets.length] : null;
+  const obj = ASSETS.Missile_Proj.clone(true); obj.position.copy(from); scene.add(obj);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new THREE.Color(0.4, 1.4, 3), blending: THREE.AdditiveBlending, depthWrite: false })); glow.scale.setScalar(0.6); glow.position.set(0, 0, -0.35); obj.add(glow);
+  const fwd = _v1.set(0, 0, -1).applyQuaternion(camera.quaternion);
+  const vel = new V3(fwd.x * 6 + rand(-3, 3), 9 + rand(0, 3), fwd.z * 6 + rand(-3, 3));
+  mechMissiles.push({ obj, pos: from.clone(), vel, tgt, aim: m.aim.clone().add(new V3(rand(-2, 2), 0, rand(-2, 2))), life: 0, ctx: curCtx });
+  SFX.missile(from); spawnSprite({ pos: from, tex: smokeTex, color: [0.55, 0.55, 0.55], size: 0.9, grow: 3, life: 1.4, opacity: 0.6, rise: 0.5 });
+}
+function updateMechMissiles(dt) {
+  for (let i = mechMissiles.length - 1; i >= 0; i--) {
+    const q = mechMissiles[i]; q.life += dt;
+    const tp = q.tgt && !q.tgt.dead ? q.tgt.center(new V3()) : q.aim;
+    let boom = q.life > 5;
+    if (q.life > 0.25) {
+      const want = _v2.copy(tp).sub(q.pos).normalize(), cur = _v3.copy(q.vel).normalize();
+      cur.lerp(want, 1 - Math.exp(-6 * dt)).normalize();
+      q.vel.copy(cur).multiplyScalar(Math.min(38, q.vel.length() + dt * 40));
+    } else q.vel.y -= 6 * dt;
+    q.pos.addScaledVector(q.vel, dt); q.obj.position.copy(q.pos); q.obj.lookAt(_v1.copy(q.pos).add(q.vel));
+    spawnSprite({ pos: q.pos, tex: smokeTex, color: [0.5, 0.5, 0.52], size: 0.3, grow: 4, life: 1.2, opacity: 0.5, rise: 0.2 });
+    if (q.pos.distanceTo(tp) < 1.4 || q.pos.y < 0.1) boom = true;
+    if (!boom && q.life > 0.3) for (const b of boxes) if (b.box.containsPoint(q.pos)) { boom = true; break; }
+    if (boom) {
+      const at = q.pos.clone(); scene.remove(q.obj); mechMissiles.splice(i, 1);
+      withCtx(q.ctx && activeCtxs().includes(q.ctx) ? q.ctx : C1, () => { explosion(at, 0.9); radiusDamage(at, 4.5, 150, 0, null, "mech"); });
+    }
+  }
+}
+function mechStomp(m) {
+  const g = m.g; g.root.updateMatrixWorld(true);
+  const fp = g.footL.getWorldPosition(new V3()); fp.y = player.pos.y + 0.1;
+  radiusDamage(fp, 9, 260, 0, null, "mech");
+  spawnRing(fp, 22, [0.6, 2.2, 3], 0.7); spawnScorch(fp, 6); addTrauma(0.8); SFX.stomp(fp, 1.6); SFX.boom(fp, 1.2);
+}
+// per frame, in place of the normal gun
+function mechUpdate(dt) {
+  const m = player.mech, g = m.g, t = game.time;
+  const ground = player.pos.y;
+  if (m.state === "drop") {
+    m.vy -= 40 * dt; m.y = Math.max(0, m.y + m.vy * dt);
+    g.pos.copy(player.pos); g.root.position.set(player.pos.x, ground + m.y, player.pos.z);
+    if (Math.random() < 0.7) spawnSprite({ pos: g.root.position.clone().add(_v1.set(rand(-1, 1), 1, rand(-1, 1))), tex: fireTex, color: [3, 1.4, 0.5], size: 1.2, grow: 2, life: 0.3, additive: true });
+    if (m.y <= 0) {
+      m.state = "on"; const p = player.pos.clone();
+      radiusDamage(p.clone().add(_v1.set(0, 1, 0)), 8, 300, 0, null, "mech");
+      spawnRing(p, 18, [0.6, 2.2, 3], 0.8); spawnScorch(p, 7); addTrauma(1); SFX.stomp(p, 1.8); SFX.boom(p, 1.4);
+      showStreak(`GOLIATH ONLINE · ${MECH.T} S`); mechSetView(m);
+    }
+    g.mixer.update(dt); mechHud(); return;
+  }
+  m.t -= dt; m.misCD -= dt; m.stompCD -= dt; m.gunT -= dt;
+  if (m.t <= 0) { ejectMech(false); return; }
+  // legs follow your aim, the torso aims exactly
+  const aimYaw = player.yaw + Math.PI;
+  m.legYaw = angLerp(m.legYaw, aimYaw, 1 - Math.exp(-3 * dt));
+  g.pos.copy(player.pos); g.root.position.copy(player.pos); g.root.rotation.y = m.legYaw;
+  let d = aimYaw - m.legYaw; d = Math.atan2(Math.sin(d), Math.cos(d)); g.torso.rotation.y = d;
+  const hs = Math.hypot(player.vel.x, player.vel.z);
+  g.setWalk(hs > 0.4 ? 1 : 0, dt); for (const a of g.walk) a.timeScale = 0.5 + hs / 2.2;
+  if (g.walk[0] && g.walkW > 0.5) { const ph = Math.floor(g.walk[0].time / 0.8); if (ph !== m.step) { m.step = ph; SFX.stomp(player.pos, 0.5); addTrauma(0.12); } }
+  g.flash = Math.max(0, (g.flash || 0) - dt * 3);
+  for (const mt of g.coreMats) mt.emissiveIntensity = g.coreBase * (1.5 + g.flash * 2 + Math.sin(t * 5) * 0.3);
+  // where the crosshair points
+  const fwd = _v1.set(0, 0, -1).applyQuaternion(camera.quaternion).clone();
+  const look = castRay(camera.position, fwd, 260); m.aim = look.hits[0] ? look.hits[0].point : look.world.point;
+  // chainguns
+  const fireOn = input.fire || pad.fire, adsOn = input.ads || pad.ads;
+  if (fireOn && m.gunT <= 0 && m.stompT <= 0) { m.gunT = 0.1; mechFire(m); }
+  // missile salvo: locks onto robots in front of you
+  if (adsOn && !m.ads0) {
+    if (m.misCD > 0) { SFX.deny(); }
+    else {
+      m.misCD = MECH.misCD; m.salvo = 8; m.salvoT = 0;
+      const camP = camera.position;
+      m.targets = enemies.filter(e => !e.dead && !e.isPlayer).map(e => { const c = e.center(new V3()), v = c.clone().sub(camP), dist = v.length(); return { e, dist, dot: v.normalize().dot(fwd) }; })
+        .filter(o => o.dist < 90 && o.dot > 0.75).sort((a, b) => b.dot - a.dot).slice(0, 8).map(o => o.e);
+      SFX.charge(player.pos);
+    }
+  }
+  m.ads0 = adsOn;
+  if (m.salvo > 0) { m.salvoT -= dt; if (m.salvoT <= 0) { m.salvoT = 0.08; mechLaunch(m); m.salvo--; } }
+  // stomp
+  if (m.wantStomp) { m.wantStomp = false; if (m.stompCD > 0) SFX.deny(); else { m.stompCD = MECH.stompCD; m.stompT = 0.75; for (const a of g.stompA) { a.reset(); a.play(); } } }
+  if (m.stompT > 0) { m.stompT -= dt; if (m.stompT <= 0) { mechStomp(m); for (const a of g.stompA) a.stop(); } }
+  g.mixer.update(dt);
+  mechHud();
+}
+function mechCam(dt) {
+  const m = player.mech;
+  if (m.view === "cockpit" && m.state === "on") {
+    const g = m.g, cp = Math.cos(player.pitch), fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw);
+    const bob = g.walkW > 0.3 && g.walk[0] ? Math.abs(Math.sin(g.walk[0].time / 0.8 * Math.PI)) * 0.12 * g.walkW : 0;
+    camera.position.set(player.pos.x + fx * 1.45, player.pos.y + (m.headY || 5.2) - bob, player.pos.z + fz * 1.45);
+    camera.fov = damp(camera.fov, BASE_FOV + 10, 8, dt); camera.updateProjectionMatrix();
+    return;
+  }
+  const cp = Math.cos(player.pitch), dir = _v2.set(-Math.sin(player.yaw) * cp, Math.sin(player.pitch), -Math.cos(player.yaw) * cp);
+  const piv = _v3.set(player.pos.x, player.pos.y + 6.6, player.pos.z);
+  const want = piv.clone().addScaledVector(dir, -10.5).add(_v1.set(Math.cos(player.yaw) * 3.1, 1.5, -Math.sin(player.yaw) * 3.1));
+  const v = want.clone().sub(piv), len = v.length(); v.divideScalar(len);
+  const hit = castRay(piv, v, len, { noEnemies: true });
+  const dist = Math.max(2, Math.min(len, hit.world.dist - 0.4));
+  camera.position.copy(piv).addScaledVector(v, dist);
+  const gy = groundAt(camera.position.x, camera.position.z, 0.2, camera.position.y) + 0.6; if (camera.position.y < gy) camera.position.y = gy;
+}
+function mechCockpit(m) {
+  const ck = H("cockpit"); if (ck.hidden) return;
+  const f = clamp(m.hp / m.maxHp, 0, 1);
+  H("ckArmor").textContent = Math.ceil(f * 100) + "%"; H("ckArmorBar").style.transform = `scaleX(${f})`;
+  H("ckTime").textContent = m.state === "drop" ? "Inbound" : Math.ceil(m.t) + " s"; H("ckTimeBar").style.transform = `scaleX(${clamp(m.t / MECH.T, 0, 1)})`;
+  ck.classList.toggle("crit", f < 0.3 && m.state === "on");
+  const firing = (input.fire || pad.fire) && m.state === "on";
+  m.heat = clamp(m.heat + (firing ? 0.9 : -0.6) * (1 / 60), 0, 1);
+  H("ckHeat").style.transform = `scaleX(${m.heat})`;
+  H("ckMisBar").style.transform = `scaleX(${1 - clamp(m.misCD / MECH.misCD, 0, 1)})`; H("ckMis").classList.toggle("cool", m.misCD > 0);
+  H("ckStompBar").style.transform = `scaleX(${1 - clamp(m.stompCD / MECH.stompCD, 0, 1)})`; H("ckStomp").classList.toggle("cool", m.stompCD > 0);
+  const keys = input.lastPad ? ["R2", "L2", "✕", "→", "△"] : ["LMB", "RMB", "Space", "E", "V"];
+  if (H("ckK0").textContent !== keys[0]) keys.forEach((k, i) => { H("ckK" + i).textContent = k; });
+  // joysticks lean with what you're doing
+  const k = input.keys, mv = clamp((k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0) + pad.lx, -1, 1), fw = clamp((k.KeyW ? 1 : 0) - (k.KeyS ? 1 : 0) - pad.ly, -1, 1);
+  const sl = ck.querySelector(".ck-stick.l"), sr = ck.querySelector(".ck-stick.r");
+  sl.style.setProperty("--tilt", (mv * 12).toFixed(1) + "deg"); sl.style.setProperty("--push", (-fw * 6).toFixed(1) + "px");
+  m.lookV = damp(m.lookV || 0, clamp((player.yaw - (m.lastYaw ?? player.yaw)) * -40, -1, 1), 10, 1 / 60); m.lastYaw = player.yaw;
+  sr.style.setProperty("--tilt", (m.lookV * 14).toFixed(1) + "deg");
+  sr.classList.toggle("on", firing); sl.classList.toggle("on2", m.salvo > 0 || m.stompT > 0); sr.classList.toggle("on2", m.salvo > 0);
+  // radar
+  const cv = H("ckRadar"), g = cv.getContext("2d"), W2 = cv.width, R2 = W2 / 2, range = 60, t = game.time;
+  g.clearRect(0, 0, W2, W2);
+  g.strokeStyle = "rgba(79,210,255,.35)"; g.lineWidth = 1.5;
+  for (const r of [0.33, 0.66, 0.98]) { g.beginPath(); g.arc(R2, R2, R2 * r, 0, 7); g.stroke(); }
+  g.beginPath(); g.moveTo(R2, 4); g.lineTo(R2, W2 - 4); g.moveTo(4, R2); g.lineTo(W2 - 4, R2); g.stroke();
+  const sw = (t * 2.2) % (Math.PI * 2); const gr = g.createConicGradient ? g.createConicGradient(sw - Math.PI / 2, R2, R2) : null;
+  if (gr) { gr.addColorStop(0, "rgba(79,210,255,.45)"); gr.addColorStop(0.12, "rgba(79,210,255,0)"); gr.addColorStop(1, "rgba(79,210,255,0)"); g.fillStyle = gr; g.beginPath(); g.arc(R2, R2, R2 * 0.98, 0, 7); g.fill(); }
+  const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw); let n = 0;
+  for (const e of enemies) {
+    if (e.dead || e.isPlayer) continue; n++;
+    const dx = e.pos.x - player.pos.x, dz = e.pos.z - player.pos.z;
+    const rx = dx * cy - dz * sy, rz = dx * sy + dz * cy; // rotate into the walker's view
+    const d = Math.hypot(rx, rz), k2 = Math.min(1, d / range) * R2 * 0.94 / Math.max(d, 0.001);
+    g.fillStyle = e.isBoss ? "#ffb02e" : "#ff4a3a"; g.beginPath(); g.arc(R2 + rx * k2, R2 + rz * k2, e.isBoss ? 6 : 4, 0, 7); g.fill();
+  }
+  g.fillStyle = "#bff0ff"; g.beginPath(); g.moveTo(R2, R2 - 8); g.lineTo(R2 + 6, R2 + 6); g.lineTo(R2 - 6, R2 + 6); g.closePath(); g.fill();
+  H("ckTargets").textContent = n === 1 ? "1 hostile" : n + " hostiles";
+}
+function mechHud() {
+  const m = player.mech; if (!m) return;
+  mechCockpit(m);
+  const pad_ = input.lastPad;
+  H("mhTime").textContent = m.state === "drop" ? "INBOUND" : Math.ceil(m.t) + " s";
+  H("mhArmor").style.transform = `scaleX(${clamp(m.hp / m.maxHp, 0, 1)})`;
+  H("mhTimeBar").style.transform = `scaleX(${clamp(m.t / MECH.T, 0, 1)})`;
+  H("mhMis").style.setProperty("--cd", clamp(m.misCD / MECH.misCD, 0, 1)); H("mhMis").classList.toggle("ok", m.misCD <= 0);
+  H("mhStomp").style.setProperty("--cd", clamp(m.stompCD / MECH.stompCD, 0, 1)); H("mhStomp").classList.toggle("ok", m.stompCD <= 0);
+  const keys = pad_ ? ["R2", "L2", "✕", "→"] : ["LMB", "RMB", "Space", "E"];
+  if (H("mhK0").textContent !== keys[0]) keys.forEach((k, i) => { H("mhK" + i).textContent = k; });
 }
 function nearestTarget(from, range) {
   let best = null, bd = range;
@@ -4696,6 +5022,7 @@ let navT = 0;
 function updateGame(dt) {
   if (game.state !== "playing" && !(COOP.on && game.state === "shop")) return;
   if (game.mode === "pvp") { pvpUpdate(dt); music.target = 0.4; return; }
+  updateMechMissiles(dt);
   if (COOP.on) { coopUpdate(dt); if (!COOP.on || !COOP.host) { music.target = game.boss ? 1 : game.inBreak ? 0.3 : 0.6; return; } }
   if (TUT.on) tutTick(dt);
   { const ws = wstat(W.curKey); if (ws) ws.t += dt; }
@@ -4744,6 +5071,8 @@ function updateGame(dt) {
   music.target = game.boss ? 1 : game.inBreak ? 0.3 : alive ? 0.55 + 0.3 * Math.min(1, alive / 8) : 0.4;
 }
 function resetGame() {
+  for (const c of [C1, C2]) if (c && c.player.mech) { const g = c.player.mech.g; g.cleanup(); scene.remove(g.root); c.player.mech = null; c.hudRoot.classList.remove("mechmode", "cockpitview"); const mh = c.hudRoot.querySelector("#mechHud"); if (mh) mh.hidden = true; const ck = c.hudRoot.querySelector("#cockpit"); if (ck) ck.hidden = true; }
+  for (const q of mechMissiles) scene.remove(q.obj); mechMissiles.length = 0;
   for (const d of enemies) { scene.remove(d.root); if (d.iceFX) scene.remove(d.iceFX); if (d.cleanup) d.cleanup(); } enemies.length = 0;
   for (const m of mortars) { scene.remove(m.obj); scene.remove(m.marker); } mortars.length = 0; applyThermal(false);
   for (const s of shots) scene.remove(s.m); shots.length = 0;
@@ -5228,7 +5557,7 @@ addEventListener("keydown", e => {
     if (e.code === "KeyF" && !W.cur.reloading && W.inspect < 0) W.inspect = 0;
     if (e.code === "KeyG") startOverlay("grenade");
     if (e.code === "KeyE") callKillstreak();
-    if (e.code === "KeyV") startOverlay("knife");
+    if (e.code === "KeyV") { if (player.mech) mechToggleView(); else startOverlay("knife"); }
     if (e.code === "KeyB" && game.mode !== "pvp") { if (game.inBreak) openShop(); else flashPrompt("ARMORY OPENS BETWEEN WAVES"); }
     if (e.code === "Escape" && freeMouse) pauseGame();
   } else if (game.state === "paused" && e.code === "Escape" && freeMouse) resumeGame();
@@ -5466,7 +5795,7 @@ function pollPad(dt) {
   pad.hold = now[PS.L3];
   if (pressed(PS.R3) || pressed(PS.O)) pad.crouch = !pad.crouch;
   if (pressed(PS.SQ) && !nearDowned) startReload();
-  if (pressed(PS.TRI)) startOverlay("knife");
+  if (pressed(PS.TRI)) { if (player.mech) mechToggleView(); else startOverlay("knife"); }
   if (pressed(PS.L1)) cycleWeapon(-1);
   if (pressed(PS.R1)) cycleWeapon(1);
   if (pressed(PS.DOWN)) startOverlay("grenade");
@@ -6374,7 +6703,7 @@ function tick(dt, realDt) {
     for (const c of act) {
       useCtx(c); if (solo || player.alive) updateWeapons(dt);
       thermalWant = game.state === "playing" && W.curKey === "sniper" && has(W.cur, "thermal") && W.adsT > 0.85;
-      if (W.cur) W.cur.obj.visible = (game.state === "playing" || game.slow > 0.5) && !player.down && (solo || player.alive);
+      if (W.cur) W.cur.obj.visible = (game.state === "playing" || game.slow > 0.5) && !player.down && !player.mech && (solo || player.alive);
       updateAvatar(c, dt);
     }
     useCtx(act[0]);
@@ -7582,7 +7911,7 @@ function touchAction(t, b) {
     case "reload": startReload(); break;
     case "swap": cycleWeapon(1); break;
     case "grenade": startOverlay("grenade"); break;
-    case "knife": startOverlay("knife"); break;
+    case "knife": if (player.mech) mechToggleView(); else startOverlay("knife"); break;
     case "ks": callKillstreak(); break;
     case "shop": if (game.inBreak && game.mode !== "pvp") { touchRelease(); openShop(); } break;
     case "pause": touchRelease(); pauseGame(); break;
@@ -8296,7 +8625,7 @@ const onGLTF = gltf => {
   game.state = "title";
   $("loadwrap").style.display = "none";
   $("startBtn").disabled = false; $("mpBtn").disabled = false; $("startBtn").focus(); refreshCoop(); drawMapThumbs(); startTitleHero();
-  window.DF = { COOP, hurtGhost: g => withCtx(g, () => hurtPlayer(30, null)), OBJ, objStart, dailyToday, startDaily, TUT, PR, VOICE, TOUCH, PVP, NET, pvpCands: () => pvpSpawnCands(), los: (a, b) => lineOfSight(new V3(a.x, 1.5, a.z), new V3(b.x, 1.5, b.z)), boxes, game, player, W, enemies, startGame, spawnEnemy, equip, explosion, input, camera, perf, quality, hurt: hurtPlayer, openShop, closeShop, startOverlay, pickups, spawnPickup,
+  window.DF = { deployGoliath, ejectMech, mechMissiles, COOP, hurtGhost: g => withCtx(g, () => hurtPlayer(30, null)), OBJ, objStart, dailyToday, startDaily, TUT, PR, VOICE, TOUCH, PVP, NET, pvpCands: () => pvpSpawnCands(), los: (a, b) => lineOfSight(new V3(a.x, 1.5, a.z), new V3(b.x, 1.5, b.z)), boxes, game, player, W, enemies, startGame, spawnEnemy, equip, explosion, input, camera, perf, quality, hurt: hurtPlayer, openShop, closeShop, startOverlay, pickups, spawnPickup,
     pause(v) { loopPaused = v; clock.getDelta(); }, advance(sec, step = 1 / 60) { for (let t = 0; t < sec - 1e-6; t += step) tick(step, step); renderAll(step); }, sim(sec, step = 1 / 30) { for (let t = 0; t < sec - 1e-6; t += step) tick(step, step); },
     renderer, setMap, get mapId() { return mapId; }, PROF, grantXP, saveAll, screenOpen, screenClose, goTitle, challengeEvent, callKillstreak, allies, tierOf, mapFX, get C1() { return C1; }, get C2() { return C2; }, useCtx, withCtx, get split() { return splitMode; }, connectedPads,
     giveAll(atts) { for (const k of ORDER) { const w = W.list[k]; w.owned = true; if (atts) { for (const a of ATT[k]) { w.attOwned[a.id] = w.attOn[a.id] = true; } applyAttachments(w); } } game.credits = 5000; refreshHUDWeapon(); }, ATT, has, applyThermal, rewardIcon, weaponIcon, COS, get PRISTINE() { return PRISTINE; }, get v6() { return { bouncers, discs, seekers, vortexes, frostBeams, mines, swarmDrones, quakeShells }; } };
