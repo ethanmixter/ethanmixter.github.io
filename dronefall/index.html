@@ -345,7 +345,7 @@ input[type=range] { accent-color: var(--amber); width: 100%; pointer-events: aut
 .play:active:not(:disabled) { transform: scale(.98); }
 .play:disabled { background: #4a4a4a; color: #999; cursor: default; } .play:disabled::after { display: none; }
 @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
-#title .new b::after { content: "NEW"; margin-left: 8px; padding: 2px 5px; font: 700 9px var(--mono); letter-spacing: .14em; color: #0b0d10; background: var(--amber); vertical-align: middle; }
+#title .new > b::after, #title .new .tx > b::after, #title .new .spt > b::after, #title .new .lt > b::after { content: "NEW"; margin-left: 8px; padding: 2px 5px; font: 700 9px var(--mono); letter-spacing: .14em; color: #0b0d10; background: var(--amber); vertical-align: middle; }
 #title .play, #title .daily, #title .mode, #title .tnb, #title .spass { animation: fadein .45s .25s both; }
 #title .spass.claim { animation: fadein .45s .25s both, spshake 2.8s 1s ease-in-out infinite; }
 @media (max-height: 820px) { .tleft .odaily { display: none; } }
@@ -356,7 +356,8 @@ input[type=range] { accent-color: var(--amber); width: 100%; pointer-events: aut
 @media (max-width: 860px), (max-height: 520px) {
   #title { overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 14px 0 48px; }
   #title .ttop, #title .tleft, #title .tbl, #title .tbr { position: relative; inset: auto; width: auto; margin: 0 16px; }
-  #title .ttop { order: 1; flex-wrap: wrap; } #title .tleft { order: 2; gap: 10px; } #title .tbr { order: 3; } #title .tbl { order: 4; }
+  #title .ttop { order: 1; flex-wrap: wrap; } #title .tleft { display: contents; } #title .tbr { order: 3; } #title .tbl { order: 5; }
+  #title .logo, #title #loadwrap { order: 2; margin: 0 16px; } #title .labcard { order: 4; margin: 0 16px; max-width: none; } #title #touchnote { order: 6; margin: 0 16px; }
   .tbrand { display: none; } .tnav { margin-left: 0; flex-wrap: wrap; } .spass { margin-left: auto; }
   .tleft .opcard, .tbr .tmaps, .tagline { display: none; } .ticker { position: fixed; }
   .logotype { font-size: 48px; } .emblem { width: 48px; height: 48px; }
@@ -390,6 +391,36 @@ input[type=range] { accent-color: var(--amber); width: 100%; pointer-events: aut
 @keyframes rvflash { 0% { opacity: .5; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #reveal .rays, #reveal .rvcard, #reveal .flash, .tcard.ready, .claimbar b::before { animation: none !important; } }
 
+
+/* research lab: big card on the title screen */
+.labcard { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 12px; background: linear-gradient(150deg, rgba(48,20,80,.92), rgba(12,10,20,.88) 60%); border: 1px solid rgba(185,140,255,.45); border-left: 3px solid #b98cff; color: var(--hud); cursor: pointer; font: inherit; text-align: left; isolation: isolate; backdrop-filter: blur(4px); transition: transform .15s, border-color .15s; animation: fadein .45s .3s both; }
+.labcard::before { content: ""; position: absolute; inset: -1px; z-index: -1; opacity: 0; box-shadow: 0 0 26px 4px rgba(178,107,255,.55), inset 0 0 22px rgba(178,107,255,.3); pointer-events: none; }
+.labcard:hover, .labcard.padfocus { transform: translateY(-2px); border-color: #c9a6ff; outline: none; }
+.labcard:hover::before, .labcard.padfocus::before { opacity: .6; }
+.labcard .lhead { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; }
+.labcard svg { width: 40px; height: 40px; fill: none; stroke: #c9a6ff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(178,107,255,.6)); }
+.labcard .lt { display: flex; flex-direction: column; gap: 4px; }
+.labcard .lt b { font: 700 28px var(--hudfont); letter-spacing: .12em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+.labcard .lt small { font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(238,240,234,.6); }
+.labcard .lbody { display: grid; grid-template-columns: 46% 1fr; gap: 12px; align-items: center; }
+.labcard .lpic img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid rgba(185,140,255,.35); }
+.labcard .linfo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.labcard .lintel { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #b98cff; }
+.labcard .lintel em { font: 400 34px var(--display); font-style: normal; color: #d7bfff; vertical-align: -4px; margin-right: 4px; }
+.labcard .lnext { font-size: 13px; line-height: 1.25; color: rgba(238,240,234,.85); } .labcard .lnext b { color: #fff; }
+.labcard .lbar { height: 5px; background: rgba(238,240,234,.14); } .labcard .lbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8f5bff, #d7bfff); }
+.labcard .linfo small { font: 500 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--hud-dim); }
+.labcard .lcta { align-self: flex-start; font: 700 12px var(--hudfont); letter-spacing: .16em; text-transform: uppercase; color: #c9a6ff; }
+.labcard .bang { display: none; position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 50%; background: #b26bff; color: #fff; font: 900 15px/24px system-ui, sans-serif; font-style: normal; text-align: center; box-shadow: 0 0 0 2px #0b0d10, 0 0 14px rgba(178,107,255,.9); }
+.labcard.ready { border-color: #c9a6ff; } .labcard.ready::before { animation: spglow 1.8s ease-in-out infinite; }
+.labcard.ready .bang { display: block; animation: bangpop 1.4s ease-in-out infinite; }
+.labcard.ready .lcta { padding: 6px 12px; color: #12081f; background: #c9a6ff; }
+@media (max-height: 1200px) { .tleft .opcard { display: none; } }
+.tleft { width: min(660px, 48vw); } .tleft .labcard, .tleft .opcard { max-width: 500px; }
+@media (min-height: 900px) and (min-width: 1500px) { .labcard .lt b { font-size: 34px; } .labcard { padding: 18px 20px 16px; gap: 14px; } .labcard .lintel em { font-size: 44px; } .labcard .lnext { font-size: 15px; } }
+@media (max-height: 760px) { .labcard .lt small, .labcard .linfo small { display: none; } .labcard { gap: 8px; padding: 10px 14px; } .labcard .lt b { font-size: 24px; } .labcard .lbody { grid-template-columns: 38% 1fr; } }
+@media (max-height: 620px) and (min-width: 861px) { .labcard .lbody { display: none; } }
+@media (prefers-reduced-motion: reduce) { .labcard::before, .labcard .bang { animation: none !important; } }
 #controls .keys { max-width: 760px; }
 @media (max-height: 760px) { .tleft { gap: 14px; top: 54px; bottom: 36px; } .logotype { font-size: clamp(48px, 6vw, 80px); } .emblem { width: 58px; height: 58px; } .mi { padding-top: 6px; padding-bottom: 6px; } .mi b { font-size: 19px; } .mi.primary b { font-size: 27px; } .mi small { font-size: 9px; } .odaily { display: none; } .tright { bottom: 40px; } }
 @media (max-width: 1100px) { .tright { width: 270px; right: 24px; } .odaily { display: none; } }
@@ -820,7 +851,6 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
   <div class="ttop">
     <div class="tbrand"><span class="live"></span><span>Season 1 · Iron Rain</span><span class="sep">/</span><span id="titleMapName">Freight Yard</span><span class="sep ksep">/</span><span class="kicker" id="titleKicker">Freight Yard 7 · 19:42 local</span><span id="padhint" hidden>Controller connected</span></div>
     <nav class="tnav">
-      <button class="tnb" id="labBtn"><b>Research lab</b><small id="labSub">0 intel</small></button>
       <button class="tnb" id="lockerBtn"><b>Locker</b><small>Camos · outfits · poses</small></button>
       <button class="tnb" id="controlsBtn"><b>Controls</b><small>Keyboard &amp; PS5</small></button>
     </nav>
@@ -833,6 +863,11 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
       <div class="tagline">Hold the line or go online · <b>3 maps</b> · <b>58 guns</b> · <b>9 robot types</b></div>
     </div>
     <div id="loadwrap"><span class="lbl" id="loadtxt">Loading Blender assets</span><div id="loadbar"><i></i></div></div>
+    <button class="labcard" id="labBtn">
+      <span class="lhead"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 5h10M17 5v10L8 31a3 3 0 0 0 2.6 4.5h18.8A3 3 0 0 0 32 31l-9-16V5"/><path d="M12 25h16"/><circle cx="18" cy="30" r="1.6"/><circle cx="24" cy="28" r="1.2"/></svg><span class="lt"><b>Research lab</b><small>Unlock new guns with recovered intel</small></span><i class="bang" aria-hidden="true">!</i></span>
+      <span class="lbody"><span class="lpic" id="labPic"></span><span class="linfo"><span class="lintel"><em id="labIntelT">0</em> intel</span><span class="lnext" id="labNext">Next up</span><span class="lbar"><i id="labBarT"></i></span><small id="labSub">0 / 53 researched</small></span></span>
+      <span class="lcta" id="labCta">Open the lab</span>
+    </button>
     <aside class="opcard">
       <div class="ohead"><div><span class="lbl">Operator</span><b id="opName">Vanguard</b></div><div class="otier"><em id="opTier">0</em><small>Tier</small></div></div>
       <div class="xpbar"><i id="opBar"></i></div>
@@ -5923,13 +5958,24 @@ function startLockerView() {
   display.light.position.set(base.x - 0.6, base.y + 2.4, base.z + 2.4); display.light.intensity = 4.5;
   attract.focus = (cam) => { const a = attract.t * 0.25; cam.position.set(base.x - 1.9 + Math.sin(a) * 0.2, base.y + 1.35, base.z + 3.4); cam.lookAt(base.x - 2.9, base.y + 1.0, base.z); };
 }
+// the big research lab card on the title screen
+function refreshLabCard(p) {
+  const done = RESEARCH.filter(r => p.research[r.key]).length, open = RESEARCH.filter(r => !p.research[r.key] && (!r.req || p.research[r.req]));
+  const afford = open.filter(r => p.intel >= r.cost).sort((a, b) => b.cost - a.cost), next = afford[0] || open.slice().sort((a, b) => a.cost - b.cost)[0];
+  const card = $("labBtn"); card.classList.toggle("ready", afford.length > 0); card.classList.toggle("done", !next);
+  $("labIntelT").textContent = p.intel; $("labBarT").style.width = (done / RESEARCH.length * 100).toFixed(1) + "%";
+  const key = next ? next.key : "railgun";
+  if ($("labPic").dataset.k !== key) { $("labPic").dataset.k = key; $("labPic").innerHTML = weaponImg(key); }
+  $("labNext").innerHTML = !next ? "Every gun researched" : `${afford.length ? "Ready" : "Next up"} · <b>${esc(WDEF[next.key].label)}</b> · ${next.cost} intel`;
+  $("labCta").textContent = !next ? "Open the lab" : afford.length ? (afford.length === 1 ? "1 gun ready to research ›" : `${afford.length} guns ready to research ›`) : `Need ${next.cost - p.intel} more intel ›`;
+}
 function refreshTitleProg() {
   const p = PROF[1]; if (!p) return; refreshChallenges(p); refreshTitleGate();
   const t = tierOf(p), into = t >= SEASON.tiers ? SEASON.xpPer : p.xp - t * SEASON.xpPer;
   const pend = claimPending(p), todo = p.daily.list.some(it => !it.done) || p.weekly.list.some(it => !it.done), sb = $("seasonBtn");
   $("seasonSub").textContent = pend ? (pend === 1 ? "1 reward to claim!" : `${pend} rewards to claim!`) : todo ? `Tier ${t} · challenges to do` : `Tier ${t} / ${SEASON.tiers}`;
   sb.classList.toggle("claim", pend > 0); sb.classList.toggle("todo", !pend && todo);
-  $("spTier").textContent = t; $("spRing").style.strokeDashoffset = (119.4 * (1 - into / SEASON.xpPer)).toFixed(1); $("labSub").textContent = `${p.intel} intel · ${Object.keys(p.research).length}/${RESEARCH.length} researched`;
+  $("spTier").textContent = t; $("spRing").style.strokeDashoffset = (119.4 * (1 - into / SEASON.xpPer)).toFixed(1); refreshLabCard(p); $("labSub").textContent = `${RESEARCH.filter(r => p.research[r.key]).length} / ${RESEARCH.length} guns researched`;
   $("opTier").textContent = t; $("opBar").style.width = (into / SEASON.xpPer * 100) + "%";
   $("opXp").textContent = t >= SEASON.tiers ? "Season complete" : `${into.toLocaleString()} / ${SEASON.xpPer.toLocaleString()} XP`;
   $("opIntel").textContent = `${p.intel} intel`;
