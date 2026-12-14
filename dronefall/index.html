@@ -8366,7 +8366,7 @@ function refreshTitleGate() {
   const p = PROF[1]; if (!p) return;
   const lock = !p.tutDone;
   for (const id of GATED) $(id).hidden = lock;
-  $("startBtn").querySelector("small").textContent = lock ? "Start here · your first mission" : "Solo · keyboard, mouse or controller";
+  $("startBtn").querySelector("small").textContent = lock ? "Start here · your first mission" : game.bestWave > 0 ? `Your best · wave ${game.bestWave}` + (game.best > 0 ? ` · ${game.best.toLocaleString()} pts` : "") : "Solo · keyboard, mouse or controller";
   $("tutNote").hidden = !lock; if (!lock) refreshDailyBtn();
   for (const id of ["mpBtn", "seasonBtn", "labBtn", "lockerBtn"]) $(id).classList.toggle("new", !lock && !!p.newStuff && !(p.seenNew || {})[id]);
 }
