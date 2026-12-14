@@ -4,6 +4,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
+.gimg { position: relative; display: block; } .gimg img { display: block; width: 100%; }
+.gimg svg { position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px; padding: 6px; fill: none; stroke: #bff0ff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; background: rgba(6,20,28,.8); border: 1px solid rgba(79,210,255,.6); border-radius: 50%; filter: drop-shadow(0 0 6px rgba(79,210,255,.6)); }
+.labcard .lpic .gimg svg { width: 30px; height: 30px; padding: 4px; }
 /* Layout: full-bleed WebGL canvas, HUD pinned to the corners, overlays slide in from the left over the live scene. Single dark look by design (a game at dusk). */
 :root {
   --ink: #0b0d10;
@@ -313,7 +316,7 @@ input[type=range] { accent-color: var(--amber); width: 100%; pointer-events: aut
 .mi.primary:disabled { background: #4a4a4a; color: #999; }
 .tright { position: absolute; z-index: 2; right: 40px; bottom: 50px; width: 330px; display: flex; flex-direction: column; gap: 12px; }
 .tmaps .lbl { display: block; margin-bottom: 6px; }
-.mcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.mcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .tright .mapbtn { display: flex; flex-direction: column; gap: 2px; padding: 0 0 7px; background: rgba(10,12,14,.75); border: 1px solid rgba(238,240,234,.16); color: var(--hud); cursor: pointer; text-align: left; font: inherit; text-transform: none; letter-spacing: 0; overflow: hidden; transition: border-color .15s, transform .15s; }
 .tright .mapbtn canvas { width: 100%; aspect-ratio: 2.3; display: block; margin-bottom: 4px; filter: saturate(.8) brightness(.8); transition: filter .2s; }
 .tright .mapbtn b { font: 700 14px var(--hudfont); letter-spacing: .08em; text-transform: uppercase; padding: 0 8px; }
@@ -386,12 +389,12 @@ input[type=range] { accent-color: var(--amber); width: 100%; pointer-events: aut
 .mode:hover:not(:disabled)::after, .mode.padfocus::after { opacity: 1; transform: translateX(4px); }
 .mode:disabled { opacity: .5; cursor: default; }
 .tbr { position: absolute; z-index: 2; right: clamp(24px, 4vw, 56px); bottom: 50px; width: min(440px, 44vw); display: flex; flex-direction: column; gap: 10px; }
-.tbr .tmaps .mapbtn { display: flex; flex-direction: column; gap: 2px; padding: 0 0 7px; background: rgba(10,12,14,.75); border: 1px solid rgba(238,240,234,.16); color: var(--hud); cursor: pointer; text-align: left; font: inherit; transition: transform .15s, border-color .15s; }
+.tbr .tmaps .mapbtn { display: flex; flex-direction: column; gap: 2px; padding: 0 0 7px; background: rgba(10,12,14,.9); border: 1px solid rgba(238,240,234,.16); color: var(--hud); cursor: pointer; text-align: left; font: inherit; transition: transform .15s, border-color .15s; }
 .tbr .mapbtn canvas { width: 100%; aspect-ratio: 2.3; display: block; margin-bottom: 4px; filter: saturate(.8) brightness(.8); transition: filter .2s; }
 .tbr .mapbtn b { font: 700 13px var(--hudfont); letter-spacing: .08em; text-transform: uppercase; padding: 0 8px; }
 .tbr .mapbtn small { font: 500 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--hud-dim); padding: 0 8px; }
 .tbr .mapbtn:hover, .tbr .mapbtn.padfocus { border-color: rgba(242,169,59,.6); transform: translateY(-2px); }
-.tbr .mapbtn.on { border-color: var(--amber); background: rgba(242,169,59,.14); box-shadow: inset 0 -3px 0 var(--amber); }
+.tbr .mapbtn.on { border-color: var(--amber); background: linear-gradient(rgba(242,169,59,.16), rgba(242,169,59,.16)), #0b0d10; box-shadow: inset 0 -3px 0 var(--amber); }
 .tbr .mapbtn.on canvas { filter: none; } .tbr .mapbtn.on small { color: var(--amber); }
 .tbr #tutNote { margin: 0; padding: 10px 12px; background: rgba(10,12,14,.8); border-left: 3px solid var(--amber); font-size: 13px; line-height: 1.35; color: rgba(238,240,234,.85); }
 .playrow { display: flex; gap: 8px; align-items: stretch; }
@@ -485,6 +488,22 @@ input[type=range] { accent-color: var(--amber); width: 100%; pointer-events: aut
 @media (max-height: 760px) { .labcard .lt small, .labcard .linfo small { display: none; } .labcard { gap: 8px; padding: 10px 14px; } .labcard .lt b { font-size: 24px; } .labcard .lbody { grid-template-columns: 38% 1fr; } }
 @media (max-height: 620px) and (min-width: 861px) { .labcard .lbody { display: none; } }
 @media (prefers-reduced-motion: reduce) { .labcard::before, .labcard .bang { animation: none !important; } }
+
+/* leaderboard */
+#lb .lbstat { margin: 4px 0 0; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--hud-dim); }
+.lbrows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lbrows li { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-left: 3px solid transparent; }
+.lbrows .rk { font: 400 26px var(--display); color: var(--hud-dim); text-align: center; }
+.lbrows .nm { font: 700 18px var(--hudfont); letter-spacing: .08em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lbrows .nm em { font: 700 9px var(--mono); font-style: normal; letter-spacing: .14em; padding: 2px 6px; margin-left: 6px; color: #0b0d10; background: var(--cyan); vertical-align: 3px; }
+.lbrows .nm i.on { display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: var(--heal); box-shadow: 0 0 8px var(--heal); vertical-align: 2px; }
+.lbrows .vl { display: flex; flex-direction: column; align-items: flex-end; } .lbrows .vl b { font: 400 26px var(--display); line-height: 1; color: var(--amber); } .lbrows .vl small { font: 500 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--hud-dim); }
+.lbrows li.m1 { border-left-color: #ffcf4a; background: linear-gradient(90deg, rgba(255,207,74,.16), rgba(255,255,255,.03)); } .lbrows li.m1 .rk { color: #ffcf4a; }
+.lbrows li.m2 { border-left-color: #cfd8e3; } .lbrows li.m2 .rk { color: #cfd8e3; } .lbrows li.m3 { border-left-color: #d08a52; } .lbrows li.m3 .rk { color: #d08a52; }
+.lbrows li.me { outline: 1px solid rgba(79,210,255,.6); }
+.lbrows li.empty { display: block; text-align: center; color: var(--hud-dim); padding: 24px; }
+.lbname { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .lbname label { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--hud-dim); }
+.lbname input { font: 600 16px var(--hudfont); letter-spacing: .06em; padding: 8px 12px; background: rgba(0,0,0,.4); color: var(--hud); border: 1px solid rgba(255,255,255,.2); min-width: 0; width: 220px; }
 #controls .keys { max-width: 760px; }
 @media (max-height: 760px) { .tleft { gap: 14px; top: 54px; bottom: 36px; } .logotype { font-size: clamp(48px, 6vw, 80px); } .emblem { width: 58px; height: 58px; } .mi { padding-top: 6px; padding-bottom: 6px; } .mi b { font-size: 19px; } .mi.primary b { font-size: 27px; } .mi small { font-size: 9px; } .odaily { display: none; } .tright { bottom: 40px; } }
 @media (max-width: 1100px) { .tright { width: 270px; right: 24px; } .odaily { display: none; } }
@@ -858,7 +877,7 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
     <div class="ck-dash">
       <div class="ck-scr s1"><span class="ck-h">Armor</span><b id="ckArmor">100%</b><i class="ck-bar"><u id="ckArmorBar"></u></i><span class="ck-h">Reactor</span><b id="ckTime">45 s</b><i class="ck-bar t"><u id="ckTimeBar"></u></i><span class="ck-warn" id="ckWarn">Armor critical</span></div>
       <div class="ck-scr s2"><canvas id="ckRadar" width="220" height="220"></canvas><span class="ck-h" id="ckTargets">0 hostiles</span></div>
-      <div class="ck-scr s3"><div class="ck-wp" id="ckGun"><span>Chainguns</span><i><u id="ckHeat"></u></i><kbd id="ckK0">LMB</kbd></div><div class="ck-wp" id="ckMis"><span>Missiles ×8</span><i><u id="ckMisBar"></u></i><kbd id="ckK1">RMB</kbd></div><div class="ck-wp" id="ckStomp"><span>Stomp</span><i><u id="ckStompBar"></u></i><kbd id="ckK2">Space</kbd></div><div class="ck-foot"><kbd id="ckK3">E</kbd> eject · <kbd id="ckK4">V</kbd> view</div></div>
+      <div class="ck-scr s3"><div class="ck-wp" id="ckGun"><span>Chainguns</span><i><u id="ckHeat"></u></i><kbd id="ckK0">LMB</kbd></div><div class="ck-wp" id="ckMis"><span id="ckMisN">Missiles ×8</span><i><u id="ckMisBar"></u></i><kbd id="ckK1">RMB</kbd></div><div class="ck-wp" id="ckStomp"><span>Stomp</span><i><u id="ckStompBar"></u></i><kbd id="ckK2">Space</kbd></div><div class="ck-foot"><kbd id="ckK3">E</kbd> eject · <kbd id="ckK4">V</kbd> view</div></div>
       <div class="ck-panel l"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div><div class="ck-panel r"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div>
     </div>
     <svg class="ck-stick l" viewBox="0 0 160 240" aria-hidden="true"><defs><linearGradient id="ckml" x1="0" x2="1"><stop offset="0" stop-color="#3a424c"/><stop offset=".5" stop-color="#5b6672"/><stop offset="1" stop-color="#262c33"/></linearGradient></defs>
@@ -886,7 +905,7 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
     <i class="divider"></i>
     <div><span class="lbl">Hostiles</span><span id="enemyNum" class="num">0</span></div>
   </div>
-  <div id="boss" hidden><div class="name"><span>GOLIATH WALKER</span><span id="bossPct">100%</span></div><div id="bossBar"><i></i><b></b></div></div>
+  <div id="boss" hidden><div class="name"><span id="bossName">GOLIATH WALKER</span><span id="bossPct">100%</span></div><div id="bossBar"><i></i><b></b></div></div>
   <div id="breakbar" hidden><span id="breakLbl">Next wave</span><span class="t" id="breakT">20</span><kbd id="breakKey">B</kbd>Armory</div>
   <div id="score"><span class="lbl">Score</span><span id="scoreNum" class="num">0</span><span id="mult">×1.0</span><span id="credits"><small>CR</small><span id="credNum" class="num">0</span></span></div>
   <div id="pvpBoard"></div>
@@ -937,6 +956,7 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
   <div class="ttop">
     <div class="tbrand"><span class="live"></span><span>Season 1 · Iron Rain</span><span class="sep">/</span><span id="titleMapName">Freight Yard</span><span class="sep ksep">/</span><span class="kicker" id="titleKicker">Freight Yard 7 · 19:42 local</span><span id="padhint" hidden>Controller connected</span></div>
     <nav class="tnav">
+      <button class="tnb" id="lbBtn"><b>Leaderboard</b><small>Best waves &amp; scores</small></button>
       <button class="tnb" id="lockerBtn"><b>Locker</b><small>Camos · outfits · poses</small></button>
       <button class="tnb" id="controlsBtn"><b>Controls</b><small>Keyboard &amp; PS5</small></button>
     </nav>
@@ -946,7 +966,7 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
     <div class="logo">
       <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g class="ring"><circle cx="50" cy="50" r="44" /><path d="M50 2v10M50 88v10M2 50h10M88 50h10" /></g><g class="drone"><rect x="40" y="42" width="20" height="16" rx="3"/><path d="M40 46L26 34M60 46L74 34M40 54L26 66M60 54L74 66"/><circle cx="24" cy="32" r="7"/><circle cx="76" cy="32" r="7"/><circle cx="24" cy="68" r="7"/><circle cx="76" cy="68" r="7"/><circle class="eye" cx="50" cy="50" r="3"/></g></svg>
       <h1 class="logotype"><span class="l1">Drone</span><span class="l2" data-t="fall">fall</span></h1>
-      <div class="tagline">Hold the line or go online · <b>3 maps</b> · <b>58 guns</b> · <b>9 robot types</b></div>
+      <div class="tagline">Hold the line or go online · <b>4 maps</b> · <b>58 guns</b> · <b>9 robot types</b></div>
     </div>
     <div id="loadwrap"><span class="lbl" id="loadtxt">Loading Blender assets</span><div id="loadbar"><i></i></div></div>
     <button class="labcard" id="labBtn">
@@ -972,6 +992,7 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
       <button class="mapbtn on" data-map="yard"><canvas width="220" height="96"></canvas><b>Freight Yard</b><small>Sunset</small></button>
       <button class="mapbtn" data-map="roof"><canvas width="220" height="96"></canvas><b>Rooftop</b><small>Night · neon</small></button>
       <button class="mapbtn" data-map="rig"><canvas width="220" height="96"></canvas><b>Oil Rig</b><small>Storm</small></button>
+      <button class="mapbtn" data-map="glacier"><canvas width="220" height="96"></canvas><b>Glacier</b><small>Snow · dawn</small></button>
     </div></div>
     <p id="tutNote" hidden>Play your first mission to unlock the daily run, online multiplayer, the research lab, the season pass and the locker.</p>
     <div class="playrow">
@@ -1062,6 +1083,17 @@ body.split #objective { top: 112px; width: 170px; padding: 5px 9px 7px; } body.s
     <div class="chalwrap"><div><h3 id="sDailyH">Daily challenges</h3><div class="chal" id="sDaily"></div></div><div><h3 id="sWeeklyH">Weekly challenges</h3><div class="chal" id="sWeekly"></div></div></div>
     <p class="fine">Earn XP from every kill (+5 for crits), clearing waves, reviving your partner, beating bosses and finishing challenges. All 50 tiers are free: when you reach one, claim its reward here, then select it to equip it.</p>
     <div id="reveal" hidden><div class="rays"></div><div class="flash"></div><div class="rvcard"><span class="rvk" id="rvKick">Tier 1 unlocked</span><img id="rvImg" alt=""><span class="rvr" id="rvRar">Common</span><b id="rvName"></b><span class="rvt" id="rvType"></span><div class="rvbtns"><button class="btn alt" id="rvEquip">Equip</button><button class="btn" id="rvNext">Nice</button></div></div></div>
+    <footer><button class="btn" data-back>Back</button></footer>
+  </div>
+</div>
+<div id="lb" class="overlay screen" hidden>
+  <div class="wrap narrow">
+    <header><div><div class="kicker">Hall of fame</div><h2>Leaderboard</h2></div></header>
+    <nav class="tabs" id="lbTabs"><button class="tabbtn on" data-lbt="w">Best wave</button><button class="tabbtn" data-lbt="s">Best score</button><button class="tabbtn" data-lbt="d">Today's daily run</button></nav>
+    <p class="lbstat" id="lbStat">Connecting…</p>
+    <ol class="lbrows" id="lbRows"></ol>
+    <div class="lbname"><label for="lbNick">Your name on the board</label><input id="lbNick" maxlength="16" placeholder="Operator" autocomplete="nickname"></div>
+    <p class="fine">Records are swapped with everyone who's online at the same time as you and saved on this device, so the board fills up as more of your friends play.</p>
     <footer><button class="btn" data-back>Back</button></footer>
   </div>
 </div>
@@ -1769,6 +1801,8 @@ const ATMOS = {
           sun: [-0.86, 0.24, -0.42], sunCol: 0xffb27a, sunI: 2.6, hemiSky: 0x8a7fb0, hemiGround: 0x3a2418, hemiI: 0.55, fog: [0.36, 0.17, 0.1], fogD: 0.0105, exposure: 0.92, vSunCol: 0xffb27a, vSunI: 2.2 },
   roof: { zenith: [0.003, 0.006, 0.02], mid: [0.016, 0.022, 0.06], horizon: [0.16, 0.07, 0.16], ground: [0.06, 0.03, 0.05], sunGlow: [0.12, 0.16, 0.26], sunDisc: [3.2, 3.4, 3.8], discSize: 0.99955, stars: 4, band: 0.2, overcast: 0,
           sun: [0.45, 0.42, -0.6], sunCol: 0x9fb6ff, sunI: 0.8, hemiSky: 0x34467a, hemiGround: 0x2a1424, hemiI: 0.62, fog: [0.05, 0.04, 0.085], fogD: 0.0075, exposure: 1.12, vSunCol: 0xa8bcff, vSunI: 1.3 },
+  glacier: { zenith: [0.05, 0.08, 0.2], mid: [0.2, 0.25, 0.38], horizon: [0.7, 0.48, 0.45], ground: [0.22, 0.24, 0.28], sunGlow: [0.9, 0.5, 0.32], sunDisc: [8, 5, 3.4], discSize: 0.9994, stars: 0.2, band: 0.15, overcast: 0.2,
+          sun: [0.62, 0.16, -0.55], sunCol: 0xffcfb0, sunI: 1.5, hemiSky: 0x9fb6e0, hemiGround: 0x5a606a, hemiI: 0.55, fog: [0.42, 0.47, 0.58], fogD: 0.0095, exposure: 0.6, vSunCol: 0xffd8c0, vSunI: 1.5 },
   rig: { zenith: [0.025, 0.03, 0.04], mid: [0.05, 0.06, 0.07], horizon: [0.11, 0.12, 0.13], ground: [0.015, 0.025, 0.03], sunGlow: [0, 0, 0], sunDisc: [0, 0, 0], discSize: 0.9995, stars: 0, band: 0, overcast: 1,
          sun: [0.3, 0.85, 0.4], sunCol: 0xb4bed2, sunI: 1.0, hemiSky: 0x7a8899, hemiGround: 0x1c2024, hemiI: 0.75, fog: [0.085, 0.095, 0.11], fogD: 0.016, exposure: 1.05, vSunCol: 0xc0c8d8, vSunI: 1.5 },
 };
@@ -1808,6 +1842,8 @@ rain.frustumCulled = false; rain.visible = false; scene.add(rain);
 const lightningL = new THREE.DirectionalLight(0xcfd8ff, 0); lightningL.position.set(20, 60, -30); scene.add(lightningL);
 function updateEmbers(dt, t) {
   embers.visible = mapId === "yard"; rain.visible = mapFX.rain;
+  if (typeof updateSnow === "function") updateSnow(dt, t);
+  if (mapFX.dish) mapFX.dish.parent.rotation.y = t * 0.15;
   const cx = camera.position.x, cz = camera.position.z;
   if (embers.visible) {
     for (let i = 0; i < EMBERS; i++) {
@@ -2078,10 +2114,104 @@ function buildRig() {
   for (const [x, z] of [[-36, -36], [36, 36], [-36, 14], [36, -12]]) lamp(x, z, 0xdde6ff, 1.9);
   return { crawlers: [[0, 3.4, -4.5, 0.8], [-26, 2.8, 8, -1.2], [24, 2.8, -14, 2.4]], cam: [8, 4.2, 12, -2, 4.5, -10] };
 }
+// ---------------------------------------------------------------- MAP 4: Glacier Station (arctic dawn, snow)
+const snowTex = canvasTex(512, 512, (g, w, h) => {
+  noiseFill(g, w, h, [226, 232, 240], 14);
+  blotches(g, w, h, 40, "170,185,205", 110, 0.35); blotches(g, w, h, 30, "255,255,255", 90, 0.5);
+  g.strokeStyle = "rgba(150,165,185,0.35)"; g.lineWidth = 3;
+  for (let i = 0; i < 14; i++) { const x = rand(0, w); g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + rand(-40, 40), h * 0.3, x + rand(-40, 40), h * 0.7, x + rand(-20, 20), h); g.stroke(); } // tire tracks
+}, { repeat: [18, 18] });
+const iceTex = canvasTex(512, 512, (g, w, h) => {
+  noiseFill(g, w, h, [150, 196, 220], 18);
+  g.strokeStyle = "rgba(235,248,255,0.55)"; g.lineWidth = 1.5;
+  for (let i = 0; i < 40; i++) { let x = rand(0, w), y = rand(0, h); g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += rand(-50, 50); y += rand(-50, 50); g.lineTo(x, y); } g.stroke(); }
+}, { repeat: [3, 3] });
+const snowMat = new THREE.MeshStandardMaterial({ map: snowTex, roughness: 0.9, metalness: 0, color: 0xb4c0cf });
+const SNOW = 1400;
+const snowGeo = new THREE.BufferGeometry(), snowPos = new Float32Array(SNOW * 3);
+for (let i = 0; i < SNOW; i++) snowPos.set([rand(-30, 30), rand(0, 22), rand(-30, 30)], i * 3);
+snowGeo.setAttribute("position", new THREE.BufferAttribute(snowPos, 3).setUsage(THREE.DynamicDrawUsage));
+const snowPts = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: new THREE.Color(1.6, 1.7, 1.9), size: 0.09, map: glowTex, transparent: true, depthWrite: false, sizeAttenuation: true }));
+snowPts.frustumCulled = false; snowPts.visible = false; scene.add(snowPts);
+function updateSnow(dt, t) {
+  snowPts.visible = mapId === "glacier"; if (!snowPts.visible) return;
+  const cx = camera.position.x, cz = camera.position.z, cy = camera.position.y;
+  for (let i = 0; i < SNOW; i++) {
+    const o = i * 3;
+    snowPos[o] += (1.1 + Math.sin(t * 0.5 + i) * 0.6) * dt; snowPos[o + 1] -= (1.3 + (i % 7) * 0.12) * dt; snowPos[o + 2] += Math.cos(t * 0.4 + i * 0.7) * 0.5 * dt;
+    if (snowPos[o + 1] < cy - 8 || snowPos[o + 1] < -1) { snowPos[o + 1] += 24; snowPos[o] = cx + rand(-30, 30); snowPos[o + 2] = cz + rand(-30, 30); }
+    if (snowPos[o] - cx > 30) snowPos[o] -= 60; else if (snowPos[o] - cx < -30) snowPos[o] += 60;
+    if (snowPos[o + 2] - cz > 30) snowPos[o + 2] -= 60; else if (snowPos[o + 2] - cz < -30) snowPos[o + 2] += 60;
+  }
+  snowGeo.attributes.position.needsUpdate = true;
+}
+function buildGlacier() {
+  floorBound = Infinity;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(ARENA * 2 + 300, ARENA * 2 + 300), snowMat);
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; LV.add(floor);
+  // frozen pond in the south-west
+  const ice = new THREE.Mesh(new THREE.CircleGeometry(9, 40), new THREE.MeshStandardMaterial({ map: iceTex, color: 0xbfe2f5, roughness: 0.08, metalness: 0.25, envMapIntensity: 1.4, polygonOffset: true, polygonOffsetFactor: -2 }));
+  ice.rotation.x = -Math.PI / 2; ice.position.set(-16, 0.015, 14); ice.receiveShadow = true; LV.add(ice);
+  // perimeter: blast walls with snow drifts on top
+  const wallM = new THREE.MeshStandardMaterial({ color: 0x8a96a6, roughness: 0.8, metalness: 0.2 }), capM = new THREE.MeshStandardMaterial({ map: snowTex, color: 0xffffff, roughness: 0.9 });
+  const stripe = new THREE.MeshStandardMaterial({ color: 0xd8501e, roughness: 0.6 });
+  const wall = (x, z, w, d) => {
+    const h = 6.5, m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallM); m.position.set(x, h / 2, z); m.castShadow = m.receiveShadow = true; LV.add(m);
+    const c = new THREE.Mesh(new THREE.BoxGeometry(w + 0.6, 0.7, d + 0.6), capM); c.position.set(x, h + 0.2, z); c.scale.y = 1; LV.add(c);
+    const s = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.5, d + 0.02), stripe); s.position.set(x, 4.6, z); LV.add(s);
+    addBox(x - w / 2, 0, z - d / 2, x + w / 2, h, z + d / 2, "wall");
+  };
+  wall(0, -ARENA - 1, ARENA * 2 + 4, 2); wall(0, ARENA + 1, ARENA * 2 + 4, 2); wall(-ARENA - 1, 0, 2, ARENA * 2); wall(ARENA + 1, 0, 2, ARENA * 2);
+  // mountains all around
+  const mtM = new THREE.MeshStandardMaterial({ color: 0x5d6878, roughness: 0.95, flatShading: true }), mtSnow = new THREE.MeshStandardMaterial({ color: 0xf2f6fb, roughness: 0.85, flatShading: true });
+  for (let i = 0; i < 26; i++) {
+    const a = i / 26 * Math.PI * 2 + rand(-0.1, 0.1), r = rand(150, 230), hgt = rand(45, 110), rad = rand(40, 70);
+    const base = new THREE.Mesh(new THREE.ConeGeometry(rad, hgt, 7, 1), mtM); base.position.set(Math.cos(a) * r, hgt / 2 - 4, Math.sin(a) * r); base.rotation.y = rand(0, 6); LV.add(base);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(rad * 0.42, hgt * 0.42, 7, 1), mtSnow); cap.position.set(base.position.x, hgt - hgt * 0.21 - 4 + 0.3, base.position.z); cap.rotation.y = base.rotation.y; LV.add(cap);
+  }
+  // research domes (cover you can hide behind)
+  const domeM = new THREE.MeshStandardMaterial({ color: 0xe8ecf0, roughness: 0.5, metalness: 0.15 }), ringM = new THREE.MeshStandardMaterial({ color: 0x2a3138, roughness: 0.6, metalness: 0.5 });
+  const winM = new THREE.MeshStandardMaterial({ color: 0x1a2430, emissive: new THREE.Color(1, 0.78, 0.45), emissiveIntensity: 1.4 });
+  for (const [x, z, r] of [[14, -12, 4.2], [-20, -18, 3.6], [22, 18, 3.2]]) {
+    const d = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), domeM); d.position.set(x, 0, z); d.castShadow = d.receiveShadow = true; LV.add(d);
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.15, r + 0.15, 0.6, 28), ringM); ring.position.set(x, 0.3, z); LV.add(ring);
+    for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; const w = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.5, 0.1), winM); w.position.set(x + Math.cos(a) * r * 0.86, r * 0.42, z + Math.sin(a) * r * 0.86); w.lookAt(x, r * 0.42, z); LV.add(w); }
+    const door = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.2, 1.2), ringM); door.position.set(x, 1.1, z + r - 0.2); LV.add(door);
+    const k = r * 0.72; addBox(x - k, 0, z - k, x + k, r * 0.8, z + k); addBox(x - r * 0.95, 0, z - r * 0.4, x + r * 0.95, r * 0.45, z + r * 0.4); addBox(x - r * 0.4, 0, z - r * 0.95, x + r * 0.4, r * 0.45, z + r * 0.95);
+    addLight(0xffc88a, 0.9, 9, x, 2.2, z + r + 1);
+  }
+  // radar dish on a lattice tower
+  { const g = new THREE.Group(), dm = new THREE.MeshStandardMaterial({ color: 0xdfe3e8, roughness: 0.45, metalness: 0.3, side: THREE.DoubleSide });
+    const leg = new THREE.MeshStandardMaterial({ color: 0x3a434e, roughness: 0.6, metalness: 0.6 });
+    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.3, 9, 0.3), leg); l.position.set(sx * 1.1, 4.5, sz * 1.1); l.rotation.set(sz * 0.06, 0, -sx * 0.06); g.add(l); }
+    const piv = new THREE.Group(); g.add(piv);
+    const dish = new THREE.Mesh(new THREE.SphereGeometry(4.2, 28, 10, 0, Math.PI * 2, 0, 0.75), dm); dish.position.set(0, 13.8, 0); dish.rotation.x = Math.PI * 0.72; piv.add(dish); mapFX.dish = dish;
+    const feed = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.2, 6), leg); feed.position.set(0, 10.4, -1.6); feed.rotation.x = 0.55; piv.add(feed);
+    g.traverse(o => { if (o.isMesh) o.castShadow = true; }); g.position.set(28, 0, -28); LV.add(g);
+    addBox(26.6, 0, -29.4, 29.4, 9, -26.6);
+    const bcn = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), beaconMat); bcn.position.set(28, 18.2, -28); LV.add(bcn); blinkers.push({ o: bcn, ph: 0.7 }); }
+  // fuel depot, cabins (containers), pipe racks
+  for (const [x, z, r] of [[-28, 4, 0], [6, 28, Math.PI / 2]]) { placeProp("Prop_Tank", x, 0, z, r); footprint(x, z, 8.6, 2.6, r, 0, 2.8); }
+  placeProp("Prop_PipeRack", -4, 0, -26, 0); footprint(-4, -26, 8.4, 2.0, 0, 0, 2.7);
+  container(0, -30, -26, false); container(1, -30, -26, false, 1); container(1, 2, -10, true); container(0, 30, 6, false); container(1, -6, 22, true); container(0, 18, 30, true);
+  placeProp("Prop_Antenna", -33, 0, -33, 0); addBox(-33.6, 0, -33.6, -32.4, 16, -32.4);
+  placeProp("Prop_StairHut", -8, 0, 6, Math.PI / 2); footprint(-8, 6, 4.0, 3.0, Math.PI / 2, 0, 3.2);
+  // snowmobile-sized crates and barrels for cover
+  crate(-2, 4); crate(-3, 4); crate(-2, 4, 1); crate(10, 6); crate(11, 6); crate(-26, -8); crate(-26, -9); crate(-26, -8, 1);
+  crate(30, -14); crate(16, 2); crate(-12, -6); crate(-13, -6); crate(4, -20); crate(26, 26); crate(-34, 22); crate(-30, 30);
+  [[-10, 12], [8, -4], [-22, 26], [20, -2], [0, 14], [-32, -14], [32, 20], [12, -30], [-4, -14]].forEach(p => barrel(p[0], p[1]));
+  tower(-24, 28, 0xcfe0ff); tower(20, -22, 0xcfe0ff);
+  for (const [x, z] of [[-36, -36], [36, -36], [-36, 36], [36, 36], [0, -37], [-37, 0]]) lamp(x, z, 0xffd8b0, 1.8);
+  // snow drifts against cover
+  const driftM = new THREE.MeshStandardMaterial({ map: snowTex, color: 0xffffff, roughness: 0.92 });
+  for (const [x, z, s] of [[-3, 5.6, 1.4], [11, 7.4, 1.2], [-26, -6.6, 1.3], [3, -8.4, 1.6], [-29, -23.6, 1.5], [17, -9, 1.8]]) { const d = new THREE.Mesh(new THREE.SphereGeometry(s, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), driftM); d.scale.set(1.6, 0.35, 0.8); d.position.set(x, 0, z); d.receiveShadow = true; LV.add(d); }
+  return { crawlers: [[2, 2.6, -10, 1.2], [-30, 5.2, -26, 0.3], [30, 2.6, 6, -1.8]], cam: [5, 3.4, 8, -3, 3.0, -8] };
+}
 const MAPS = {
   yard: { name: "Freight Yard", kicker: "Freight Yard 7 · 19:42 local", sub: "Sunset over the container stacks", build: buildYard },
   roof: { name: "Rooftop", kicker: "Helios Tower · 23:10 local", sub: "Neon city at night, 300 m up", build: buildRoof },
   rig: { name: "Oil Rig", kicker: "Platform Kestrel · 03:25 local", sub: "North Sea storm: rain, lightning, flare stack", build: buildRig },
+  glacier: { name: "Glacier Station", kicker: "Station Borealis · 06:50 local", sub: "Arctic research base at dawn, falling snow", build: buildGlacier },
 };
 let mapInfo = null;
 function setMap(id) {
@@ -2089,7 +2219,7 @@ function setMap(id) {
   mapId = id; try { store.set("map", id); } catch (e) {}
   for (const o of [...LV.children]) LV.remove(o);
   boxes.length = 0; props.barrels.length = 0; blinkers.length = 0;
-  mapFX.rain = false; mapFX.ocean = null; mapFX.flare = null; mapFX.neon = []; mapFX.flash = 0;
+  mapFX.rain = false; mapFX.ocean = null; mapFX.flare = null; mapFX.neon = []; mapFX.flash = 0; mapFX.dish = null;
   for (const d of FX.debris) if (d.obj.parent) d.obj.parent.remove(d.obj); FX.debris.length = 0;
   for (const m of FX.decals) m.visible = false; for (const m of FX.scorches) m.visible = false;
   applyAtmos(ATMOS[id]);
@@ -3552,8 +3682,8 @@ const allies = [];
 function ksOnKill(weapon) {
   if (!player || ["sentry", "drone", "air", "mech"].includes(weapon)) return;
   player.ks = (player.ks || 0) + 1; player.ksReady = player.ksReady || {};
-  for (const k of KS) if (player.ks === k.n && !player.ksReady[k.id]) { player.ksReady[k.id] = true; showStreak(k.name.toUpperCase() + " READY"); addFeed(k.name, input.lastPad ? "D-pad →" : "press E", "good"); SFX.streak(); challengeEvent("ks_earn", 1); }
-  if (player.ks >= 40) player.ks = 0;
+  for (const k of KS) if (player.ks === ksNeed(k) && !player.ksReady[k.id]) { player.ksReady[k.id] = true; showStreak(k.name.toUpperCase() + " READY"); addFeed(k.name, input.lastPad ? "D-pad →" : "press E", "good"); SFX.streak(); challengeEvent("ks_earn", 1); }
+  if (player.ks >= ksNeed(KS[0])) player.ks = 0;
 }
 function callKillstreak() {
   if (game.state !== "playing" || player.down || !player.ksReady) return;
@@ -3567,7 +3697,7 @@ function callKillstreak() {
 function ksHUD() {
   const el = H("ks"); if (!el) return; const r = player.ksReady || {}, n = player.ks || 0;
   let any = false;
-  for (const c of el.querySelectorAll(".ksi")) { const k = KS.find(x => x.id === c.dataset.k); const ready = !!r[k.id]; any = any || ready; c.classList.toggle("ready", ready); c.style.setProperty("--f", ready ? 1 : Math.min(1, n / k.n)); }
+  for (const c of el.querySelectorAll(".ksi")) { const k = KS.find(x => x.id === c.dataset.k); const ready = !!r[k.id]; any = any || ready; c.classList.toggle("ready", ready); c.style.setProperty("--f", ready ? 1 : Math.min(1, n / ksNeed(k))); }
   el.classList.toggle("has", any); H("ksKey").textContent = input.lastPad ? "→" : "E"; H("ksCount").textContent = n;
 }
 // ---------- the Goliath killstreak: climb into your own walker ----------
@@ -3585,6 +3715,12 @@ function mechToggleView() {
   mechSetView(m); SFX.click(0, 1400, 0.2);
 }
 const mechMissiles = [];
+function mechStats(p) {
+  const has = k => !!(p && p.research && p.research[k]);
+  return { hp: has("g_plate") ? 4500 : 3000, T: has("g_reactor") ? 65 : 45, salvo: has("g_pods") ? 12 : 8, misCD: has("g_pods") ? 4.5 : 6,
+    gunRate: has("g_guns") ? 0.066 : 0.1, gunDmg: has("g_guns") ? 40 : 34, stompR: has("g_quake") ? 13 : 9, stompDmg: has("g_quake") ? 400 : 260, stompCD: has("g_quake") ? 3.5 : 5, need: has("g_beacon") ? 30 : 40 };
+}
+const ksNeed = k => k.id === "mech" ? mechStats(profOf(curCtx)).need : k.n;
 function deployGoliath() {
   if (player.mech || game.mode === "pvp") return false;
   const p = player.pos.clone();
@@ -3596,7 +3732,8 @@ function deployGoliath() {
   g.state = "mech"; g.root.rotation.y = player.yaw + Math.PI;
   const armSet = new Set(); for (const a of [g.armL, g.armR]) a.traverse(o => armSet.add(o));
   g.torso.traverse(o => { if (o.isMesh && !armSet.has(o)) o.userData.ckHide = true; });
-  player.mech = { headY, view: MECH.view, heat: 0, g, hp: MECH.hp, maxHp: MECH.hp, t: MECH.T, state: "drop", y: 38, vy: -8, legYaw: player.yaw + Math.PI, misCD: 0, stompCD: 0, stompT: 0, gunT: 0, side: 1, ads0: false, salvo: 0, salvoT: 0, targets: [], wantStomp: false, step: 0 };
+  const st = mechStats(profOf(curCtx));
+  player.mech = { st, headY, view: MECH.view, heat: 0, g, hp: st.hp, maxHp: st.hp, t: st.T, state: "drop", y: 38, vy: -8, legYaw: player.yaw + Math.PI, misCD: 0, stompCD: 0, stompT: 0, gunT: 0, side: 1, ads0: false, salvo: 0, salvoT: 0, targets: [], wantStomp: false, step: 0 };
   input.fire = input.ads = false; pad.fire = pad.ads = false; W.adsT = 0;
   if (W.cur) { cancelReload(W.cur); W.cur.obj.visible = false; }
   hudRoot.classList.add("mechmode"); H("mechHud").hidden = false; mechSetView(player.mech);
@@ -3632,7 +3769,7 @@ function mechFire(m) {
   if (h) {
     to = h.point; normal = null;
     if (h.missile) h.missile.hp = 0;
-    else if (h.enemy) { const e = h.enemy; e.lastHitPoint = h.point.clone(); const dmg = MECH.gunDmg * (h.crit ? 1.5 : 1); e.damage(dmg, dir, { crit: h.crit, weapon: "mech" }); showHitmarker(e.dead ? "kill" : h.crit ? "crit" : "hit"); }
+    else if (h.enemy) { const e = h.enemy; e.lastHitPoint = h.point.clone(); const dmg = m.st.gunDmg * (h.crit ? 1.5 : 1); e.damage(dmg, dir, { crit: h.crit, weapon: "mech" }); showHitmarker(e.dead ? "kill" : h.crit ? "crit" : "hit"); }
   }
   spawnTracer(from, to, 3.4, 420, "gold", 1.8);
   spawnSparks(to, normal, 8, 8, [6, 3.2, 1.2], 0.3);
@@ -3673,8 +3810,8 @@ function updateMechMissiles(dt) {
 function mechStomp(m) {
   const g = m.g; g.root.updateMatrixWorld(true);
   const fp = g.footL.getWorldPosition(new V3()); fp.y = player.pos.y + 0.1;
-  radiusDamage(fp, 9, 260, 0, null, "mech");
-  spawnRing(fp, 22, [0.6, 2.2, 3], 0.7); spawnScorch(fp, 6); addTrauma(0.8); SFX.stomp(fp, 1.6); SFX.boom(fp, 1.2);
+  radiusDamage(fp, m.st.stompR, m.st.stompDmg, 0, null, "mech");
+  spawnRing(fp, m.st.stompR * 2.4, [0.6, 2.2, 3], 0.7); spawnScorch(fp, 6); addTrauma(0.8); SFX.stomp(fp, 1.6); SFX.boom(fp, 1.2);
 }
 // per frame, in place of the normal gun
 function mechUpdate(dt) {
@@ -3688,7 +3825,7 @@ function mechUpdate(dt) {
       m.state = "on"; const p = player.pos.clone();
       radiusDamage(p.clone().add(_v1.set(0, 1, 0)), 8, 300, 0, null, "mech");
       spawnRing(p, 18, [0.6, 2.2, 3], 0.8); spawnScorch(p, 7); addTrauma(1); SFX.stomp(p, 1.8); SFX.boom(p, 1.4);
-      showStreak(`GOLIATH ONLINE · ${MECH.T} S`); mechSetView(m);
+      showStreak(`GOLIATH ONLINE · ${m.st.T} S`); mechSetView(m);
     }
     g.mixer.update(dt); mechHud(); return;
   }
@@ -3709,22 +3846,22 @@ function mechUpdate(dt) {
   const look = castRay(camera.position, fwd, 260); m.aim = look.hits[0] ? look.hits[0].point : look.world.point;
   // chainguns
   const fireOn = input.fire || pad.fire, adsOn = input.ads || pad.ads;
-  if (fireOn && m.gunT <= 0 && m.stompT <= 0) { m.gunT = 0.1; mechFire(m); }
+  if (fireOn && m.gunT <= 0 && m.stompT <= 0) { m.gunT = m.st.gunRate; mechFire(m); }
   // missile salvo: locks onto robots in front of you
   if (adsOn && !m.ads0) {
     if (m.misCD > 0) { SFX.deny(); }
     else {
-      m.misCD = MECH.misCD; m.salvo = 8; m.salvoT = 0;
+      m.misCD = m.st.misCD; m.salvo = m.st.salvo; m.salvoT = 0;
       const camP = camera.position;
       m.targets = enemies.filter(e => !e.dead && !e.isPlayer).map(e => { const c = e.center(new V3()), v = c.clone().sub(camP), dist = v.length(); return { e, dist, dot: v.normalize().dot(fwd) }; })
-        .filter(o => o.dist < 90 && o.dot > 0.75).sort((a, b) => b.dot - a.dot).slice(0, 8).map(o => o.e);
+        .filter(o => o.dist < 90 && o.dot > 0.75).sort((a, b) => b.dot - a.dot).slice(0, m.st.salvo).map(o => o.e);
       SFX.charge(player.pos);
     }
   }
   m.ads0 = adsOn;
   if (m.salvo > 0) { m.salvoT -= dt; if (m.salvoT <= 0) { m.salvoT = 0.08; mechLaunch(m); m.salvo--; } }
   // stomp
-  if (m.wantStomp) { m.wantStomp = false; if (m.stompCD > 0) SFX.deny(); else { m.stompCD = MECH.stompCD; m.stompT = 0.75; for (const a of g.stompA) { a.reset(); a.play(); } } }
+  if (m.wantStomp) { m.wantStomp = false; if (m.stompCD > 0) SFX.deny(); else { m.stompCD = m.st.stompCD; m.stompT = 0.75; for (const a of g.stompA) { a.reset(); a.play(); } } }
   if (m.stompT > 0) { m.stompT -= dt; if (m.stompT <= 0) { mechStomp(m); for (const a of g.stompA) a.stop(); } }
   g.mixer.update(dt);
   mechHud();
@@ -3751,13 +3888,13 @@ function mechCockpit(m) {
   const ck = H("cockpit"); if (ck.hidden) return;
   const f = clamp(m.hp / m.maxHp, 0, 1);
   H("ckArmor").textContent = Math.ceil(f * 100) + "%"; H("ckArmorBar").style.transform = `scaleX(${f})`;
-  H("ckTime").textContent = m.state === "drop" ? "Inbound" : Math.ceil(m.t) + " s"; H("ckTimeBar").style.transform = `scaleX(${clamp(m.t / MECH.T, 0, 1)})`;
+  H("ckTime").textContent = m.state === "drop" ? "Inbound" : Math.ceil(m.t) + " s"; H("ckTimeBar").style.transform = `scaleX(${clamp(m.t / m.st.T, 0, 1)})`;
   ck.classList.toggle("crit", f < 0.3 && m.state === "on");
   const firing = (input.fire || pad.fire) && m.state === "on";
   m.heat = clamp(m.heat + (firing ? 0.9 : -0.6) * (1 / 60), 0, 1);
   H("ckHeat").style.transform = `scaleX(${m.heat})`;
-  H("ckMisBar").style.transform = `scaleX(${1 - clamp(m.misCD / MECH.misCD, 0, 1)})`; H("ckMis").classList.toggle("cool", m.misCD > 0);
-  H("ckStompBar").style.transform = `scaleX(${1 - clamp(m.stompCD / MECH.stompCD, 0, 1)})`; H("ckStomp").classList.toggle("cool", m.stompCD > 0);
+  H("ckMisN").textContent = "Missiles ×" + m.st.salvo; H("ckMisBar").style.transform = `scaleX(${1 - clamp(m.misCD / m.st.misCD, 0, 1)})`; H("ckMis").classList.toggle("cool", m.misCD > 0);
+  H("ckStompBar").style.transform = `scaleX(${1 - clamp(m.stompCD / m.st.stompCD, 0, 1)})`; H("ckStomp").classList.toggle("cool", m.stompCD > 0);
   const keys = input.lastPad ? ["R2", "L2", "✕", "→", "△"] : ["LMB", "RMB", "Space", "E", "V"];
   if (H("ckK0").textContent !== keys[0]) keys.forEach((k, i) => { H("ckK" + i).textContent = k; });
   // joysticks lean with what you're doing
@@ -3792,9 +3929,9 @@ function mechHud() {
   const pad_ = input.lastPad;
   H("mhTime").textContent = m.state === "drop" ? "INBOUND" : Math.ceil(m.t) + " s";
   H("mhArmor").style.transform = `scaleX(${clamp(m.hp / m.maxHp, 0, 1)})`;
-  H("mhTimeBar").style.transform = `scaleX(${clamp(m.t / MECH.T, 0, 1)})`;
-  H("mhMis").style.setProperty("--cd", clamp(m.misCD / MECH.misCD, 0, 1)); H("mhMis").classList.toggle("ok", m.misCD <= 0);
-  H("mhStomp").style.setProperty("--cd", clamp(m.stompCD / MECH.stompCD, 0, 1)); H("mhStomp").classList.toggle("ok", m.stompCD <= 0);
+  H("mhTimeBar").style.transform = `scaleX(${clamp(m.t / m.st.T, 0, 1)})`;
+  H("mhMis").style.setProperty("--cd", clamp(m.misCD / m.st.misCD, 0, 1)); H("mhMis").classList.toggle("ok", m.misCD <= 0);
+  H("mhStomp").style.setProperty("--cd", clamp(m.stompCD / m.st.stompCD, 0, 1)); H("mhStomp").classList.toggle("ok", m.stompCD <= 0);
   const keys = pad_ ? ["R2", "L2", "✕", "→"] : ["LMB", "RMB", "Space", "E"];
   if (H("mhK0").textContent !== keys[0]) keys.forEach((k, i) => { H("mhK" + i).textContent = k; });
 }
@@ -3984,6 +4121,7 @@ const ETYPES = {
   brute: { hp: 260, scale: 1.55, speed: 3.8, score: 400, credits: 90, label: "Warden", fire: [2.6, 3.6], burst: 3, dmg: 11, alt: [4.5, 8], range: [12, 22], radar: "#ff2a12" },
   crawler: { hp: 90, score: 120, credits: 30, label: "Crawler", radar: "#ff8a3a" },
   goliath: { hp: 2600, score: 3000, credits: 1200, label: "Goliath", radar: "#ff2a12" },
+  carrier: { hp: 3400, score: 4000, credits: 1500, label: "Carrier", radar: "#ff2a12" },
   spotter: { hp: 60, scale: 1, score: 180, credits: 40, label: "Spotter", radar: "#c77dff" },
   mender: { hp: 90, scale: 1, score: 200, credits: 45, label: "Mender", radar: "#4be38a" },
   hive: { hp: 420, scale: 1.8, score: 350, credits: 80, label: "Hive", radar: "#ffb03a" },
@@ -4228,6 +4366,213 @@ class Crawler {
   }
 }
 
+// ---------- second boss: the Carrier, a flying mothership with four engines to knock out ----------
+const CARRIER_MATS = {};
+function carrierMats() {
+  if (CARRIER_MATS.hull) return CARRIER_MATS;
+  Object.assign(CARRIER_MATS, {
+    hull: new THREE.MeshStandardMaterial({ color: 0x3b4149, roughness: 0.45, metalness: 0.7 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x1c2026, roughness: 0.6, metalness: 0.6 }),
+    trim: new THREE.MeshStandardMaterial({ color: 0xc8611c, roughness: 0.55, metalness: 0.4 }),
+    light: new THREE.MeshStandardMaterial({ color: 0x220404, emissive: new THREE.Color(1, 0.12, 0.06), emissiveIntensity: 4 }),
+  });
+  return CARRIER_MATS;
+}
+class Carrier {
+  constructor(pos) {
+    this.type = "carrier"; this.T = ETYPES.carrier; this.flying = true; this.isBoss = true; this.radius = 2.4;
+    const M = carrierMats(), root = new THREE.Group(); this.root = root;
+    const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0, parent = root) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; parent.add(m); return m; };
+    // hull: a long flattened fuselage with a spine, nose and tail fins
+    const body = add(new THREE.CylinderGeometry(1.7, 2.3, 9, 10), M.hull, 0, 0, 0, Math.PI / 2); body.scale.set(1, 1, 0.62);
+    add(new THREE.BoxGeometry(1.3, 0.9, 7), M.dark, 0, 1.05, 0.2);
+    add(new THREE.ConeGeometry(1.7, 2.6, 10), M.hull, 0, 0, -5.8, -Math.PI / 2).scale.set(1, 1, 0.62);
+    add(new THREE.BoxGeometry(0.25, 1.8, 2.2), M.trim, 0, 1.6, 3.6);
+    for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.2, 1.3, 1.8), M.trim, s * 1.2, 1.2, 3.8, 0, 0, s * 0.35);
+    // wings carrying the engines
+    add(new THREE.BoxGeometry(10, 0.35, 2.2), M.hull, 0, 0.1, -0.8);
+    add(new THREE.BoxGeometry(7, 0.3, 1.6), M.hull, 0, 0.1, 3.4);
+    for (const s of [-1, 1]) { add(new THREE.BoxGeometry(2.6, 0.12, 0.5), M.trim, s * 3.4, 0.32, -1.6); }
+    // belly: launch bay and the glowing red core
+    add(new THREE.BoxGeometry(2.8, 0.6, 3), M.dark, 0, -1.25, 0.6);
+    this.coreMat = new THREE.MeshStandardMaterial({ color: 0x300404, emissive: new THREE.Color(1, 0.1, 0.05), emissiveIntensity: 3 });
+    this.coreMesh = add(new THREE.SphereGeometry(0.7, 16, 10), this.coreMat, 0, -1.55, -1.6);
+    this.turret = add(new THREE.CylinderGeometry(0.45, 0.55, 0.6, 10), M.dark, 0, -1.4, 2.6);
+    add(new THREE.BoxGeometry(0.16, 0.16, 1.2), M.dark, 0, -1.5, 3.2, 0, 0, 0, this.turret).position.set(0, -0.1, 0.6);
+    this.lights = []; for (const [x, y, z] of [[0, 1.6, -3], [0, 2.5, 3.6], [-5, 0.2, -0.8], [5, 0.2, -0.8]]) this.lights.push(add(new THREE.SphereGeometry(0.18, 8, 6), M.light, x, y, z));
+    // four lift engines (weak points)
+    this.engines = [];
+    for (const [x, z] of [[-5, -0.8], [5, -0.8], [-3.6, 3.4], [3.6, 3.4]]) {
+      const g = new THREE.Group(); g.position.set(x, 0, z); root.add(g);
+      add(new THREE.CylinderGeometry(1.05, 1.05, 1.2, 16, 1, true), M.dark, 0, 0, 0, 0, 0, 0, g).material = M.dark;
+      add(new THREE.TorusGeometry(1.05, 0.12, 8, 20), M.trim, 0, 0.6, 0, Math.PI / 2, 0, 0, g);
+      const glowMat2 = new THREE.MeshStandardMaterial({ color: 0x101820, emissive: new THREE.Color(0.4, 1.4, 2.6), emissiveIntensity: 2.5 });
+      const disc = add(new THREE.CircleGeometry(0.95, 20), glowMat2, 0, -0.45, 0, Math.PI / 2, 0, 0, g);
+      const fan = add(new THREE.BoxGeometry(1.8, 0.06, 0.22), M.hull, 0, 0.1, 0, 0, 0, 0, g); const fan2 = fan.clone(); fan2.rotation.y = Math.PI / 2; g.add(fan2);
+      this.engines.push({ g, disc, mat: glowMat2, fan, fan2, hp: 450 * this.hpScale(), maxHp: 450 * this.hpScale(), alive: true, local: new V3(x, 0, z), p: new V3() });
+    }
+    this.pos = pos.clone(); this.vel = new V3(); this.yaw = 0; this.ang = Math.atan2(pos.z, pos.x);
+    this.hp = this.maxHp = this.T.hp * this.hpScale();
+    this.dead = false; this.flash = 0; this.state = "enter"; this.stateT = 0; this.atkT = 4; this.atk = null; this.marks = []; this.lastAtk = ""; this.spheres = []; this.dieT = 0;
+    this.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1, 8, 1, true).translate(0, 0.5, 0).rotateX(Math.PI / 2), glowMat([4, 0.4, 0.2], 0.9));
+    this.beam.visible = false; scene.add(this.beam);
+    this.beamDot = new THREE.Mesh(new THREE.CircleGeometry(1.5, 24).rotateX(-Math.PI / 2), glowMat([3, 0.5, 0.2], 0.7, THREE.DoubleSide)); this.beamDot.visible = false; scene.add(this.beamDot);
+    this.tele = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), glowMat([2.5, 0.3, 0.15], 0.45, THREE.DoubleSide)); this.tele.visible = false; scene.add(this.tele);
+    root.position.copy(this.pos); scene.add(root);
+    SFX.alarm();
+  }
+  hpScale() { const idx = Math.max(1, Math.floor(game.wave / 10)); return (1 + (idx - 1) * 0.5) * (game.daily && game.daily.mod === "tough" ? 1.4 : 1); }
+  enginesAlive() { return this.engines.filter(e => e.alive).length; }
+  center(out) { return out.copy(this.pos); }
+  refreshSpheres() {
+    this.root.updateMatrixWorld(true);
+    const S = this.spheres; S.length = 0;
+    for (const z of [-3.6, -1, 1.6, 4]) S.push({ p: this.root.localToWorld(new V3(0, 0, z)), r: 1.9, part: -1 });
+    this.engines.forEach((e, i) => { e.p.copy(this.root.localToWorld(e.local.clone())); if (e.alive) S.push({ p: e.p, r: 1.2, part: i }); });
+    this.corePos = this.coreMesh.getWorldPosition(new V3());
+    S.push({ p: this.corePos, r: 0.75, part: -2 });
+  }
+  hitTest(o, d) {
+    let best = -1, part = -1;
+    for (const s of this.spheres) { const dd = raySphere(o, d, s.p, s.r * 1.1); if (dd >= 0 && (best < 0 || dd < best - 0.05 || (s.part >= 0 && dd < best + 0.6))) { best = dd; part = s.part; } }
+    if (best < 0) return null;
+    this._part = part;
+    return { dist: best, crit: part === -2 };
+  }
+  damage(dmg, dir, opts = {}) {
+    if (this.dead || this.state === "dying" || !(dmg > 0)) return false;
+    if (this.frozenT > 0 && opts.weapon !== "frostbite") dmg *= 1.5;
+    const part = opts.splash ? -1 : this._part; this._part = -1;
+    const alive = this.enginesAlive(), armor = alive >= 3 ? 0.4 : alive >= 1 ? 0.7 : 1;
+    if (part >= 0 && this.engines[part] && this.engines[part].alive) {
+      const e = this.engines[part]; e.hp -= dmg; this.hp -= dmg * 0.25;
+      e.mat.emissive.setRGB(2, 1, 0.4); e.flash = 1;
+      if (e.hp <= 0) this.killEngine(part);
+    } else this.hp -= dmg * (part === -2 ? 2 : armor);
+    this.flash = Math.min(1, this.flash + 0.4);
+    if (this.lastHitPoint && !opts.splash && !opts.quiet) SFX.metal(this.lastHitPoint);
+    dmgNum(this, this.lastHitPoint || this.center(new V3()), dmg, opts);
+    if (!this.angry && this.hp < this.maxHp * 0.5) { this.angry = true; SFX.alarm(); forHuds(() => showStreak("CARRIER ENRAGED")); }
+    if (this.hp <= 0 && this.state !== "dying") { this.hp = 0; this.state = "dying"; this.stateT = 0; this.lastHitDir = dir; this.stopBeam(); return true; }
+    return false;
+  }
+  killEngine(i) {
+    const e = this.engines[i]; if (!e.alive) return; e.alive = false;
+    e.mat.emissive.setRGB(0, 0, 0); e.fan.visible = e.fan2.visible = false;
+    const p = e.p.clone(); explosion(p, 1.4); SFX.boom(p, 1.2); addTrauma(0.4);
+    const left = this.enginesAlive();
+    forHuds(() => showStreak(left ? `ENGINE DOWN · ${left} LEFT` : "ALL ENGINES DOWN · ARMOR BROKEN"));
+    if (left === 1 || left === 0) SFX.alarm();
+  }
+  stopBeam() { this.beam.visible = this.beamDot.visible = this.tele.visible = false; this.atk = null; }
+  cleanup() { for (const o of [this.beam, this.beamDot, this.tele]) scene.remove(o); Goliath.prototype.cleanup.call(this); }
+  update(dt) {
+    const t = game.time; this.stateT += dt;
+    this.refreshSpheres();
+    Goliath.prototype.tickMarks.call(this, dt);
+    for (const e of this.engines) {
+      if (e.alive) { e.fan.rotation.y += dt * 30; e.fan2.rotation.y = e.fan.rotation.y + Math.PI / 2; if (e.flash > 0) { e.flash -= dt * 3; if (e.flash <= 0) e.mat.emissive.setRGB(0.4, 1.4, 2.6); } }
+      else if (Math.random() < 0.5) spawnSprite({ pos: e.p.clone().add(_v1.set(rand(-0.4, 0.4), 0.3, rand(-0.4, 0.4))), tex: Math.random() < 0.4 ? fireTex : smokeTex, color: Math.random() < 0.4 ? [3, 1.2, 0.3] : [0.15, 0.15, 0.15], size: 0.9, grow: 2, life: 1.2, opacity: 0.7, rise: 2 });
+    }
+    for (const [i, l] of this.lights.entries()) l.visible = Math.sin(t * 3 + i) > -0.3;
+    this.coreMat.emissiveIntensity = 3 + Math.sin(t * 6) * 1 + this.flash * 4; this.flash = Math.max(0, this.flash - dt * 3);
+    if (this.state === "dying") {
+      this.vel.y -= 9 * dt; this.pos.addScaledVector(this.vel, dt); this.root.rotation.z += dt * 0.9; this.root.rotation.x += dt * 0.3;
+      this.dieT -= dt; if (this.dieT <= 0) { this.dieT = 0.18; const s = pick(this.spheres); explosion(s.p.clone(), 0.9); }
+      if (Math.random() < 0.8) spawnSprite({ pos: this.pos.clone(), tex: fireTex, color: [3, 1.3, 0.4], size: 2.5, grow: 2, life: 0.6, additive: true });
+      this.root.position.copy(this.pos);
+      if (this.pos.y < 1.5 || this.stateT > 4) this.finalDeath();
+      return;
+    }
+    // flight: circle the arena, lower and slower as engines die
+    const alive = this.enginesAlive(), hoverY = 12.5 - (4 - alive) * 1.3;
+    const speed = (this.atk && this.atk.kind === "sweep" ? 0.06 : 0.16) * (0.6 + alive * 0.1) * (this.angry ? 1.25 : 1);
+    this.ang += speed * dt;
+    const R = 19, tx = Math.cos(this.ang) * R, tz = Math.sin(this.ang) * R, ty = hoverY + Math.sin(t * 0.8) * 0.5;
+    if (this.state === "enter") { if (this.stateT > 3.5) this.state = "fight"; }
+    const k = 1 - Math.exp(-(this.state === "enter" ? 0.9 : 1.6) * dt);
+    const prev = this.pos.clone(); this.pos.x += (tx - this.pos.x) * k; this.pos.y += (ty - this.pos.y) * k; this.pos.z += (tz - this.pos.z) * k;
+    this.vel.copy(this.pos).sub(prev).divideScalar(Math.max(dt, 1e-3));
+    const want = Math.atan2(-Math.sin(this.ang + Math.PI / 2), -Math.cos(this.ang + Math.PI / 2));
+    this.yaw = angLerp(this.yaw, Math.atan2(this.vel.x, this.vel.z) + Math.PI, 1 - Math.exp(-2 * dt));
+    this.root.position.copy(this.pos); this.root.rotation.set(Math.sin(t * 0.7) * 0.03, this.yaw, (4 - alive) * 0.05 * Math.sin(t * 1.3) + (alive < 4 ? (this.engines[0].alive ? 0 : 0.08) - (this.engines[1].alive ? 0 : 0.08) : 0));
+    // aim the belly turret at the target
+    const head = _v2.set(player.pos.x, player.camY - 0.2, player.pos.z);
+    if (this.state !== "fight") return;
+    // attacks
+    const rate = this.angry ? 0.7 : 1;
+    if (!this.atk) { this.atkT -= dt; if (this.atkT <= 0) this.pickAttack(head); }
+    else this.runAttack(dt, head);
+  }
+  pickAttack(head) {
+    const opts = ["sweep", "flak", "bombs", "drones"].filter(k => k !== this.lastAtk);
+    const live = enemies.filter(e => !e.dead && !e.isBoss).length;
+    let kind = pick(opts); if (kind === "drones" && live > 10) kind = "flak";
+    this.lastAtk = kind; this.atkT = (kind === "drones" ? 4 : 3) * (this.angry ? 0.7 : 1);
+    if (kind === "sweep") {
+      const dir = _v1.set(head.x - this.pos.x, 0, head.z - this.pos.z).normalize(), perp = new V3(-dir.z, 0, dir.x);
+      const a = new V3(head.x, 0, head.z).addScaledVector(perp, -11), b = new V3(head.x, 0, head.z).addScaledVector(perp, 11);
+      for (const q of [a, b]) { q.x = clamp(q.x, -ARENA + 1, ARENA - 1); q.z = clamp(q.z, -ARENA + 1, ARENA - 1); q.y = groundAt(q.x, q.z, 0.3, player.pos.y + 0.5); }
+      this.atk = { kind, t: 0, a, b, tick: 0 };
+      const mid = a.clone().add(b).multiplyScalar(0.5); this.tele.position.set(mid.x, Math.max(a.y, b.y) + 0.06, mid.z); this.tele.scale.set(1.2, 1, a.distanceTo(b)); this.tele.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); this.tele.visible = true;
+      SFX.charge(this.pos);
+    } else if (kind === "flak") { this.atk = { kind, t: 0, n: this.angry ? 16 : 10, shotT: 0.5 }; SFX.charge(this.pos); }
+    else if (kind === "bombs") {
+      const dir = _v1.set(head.x - this.pos.x, 0, head.z - this.pos.z).normalize();
+      this.atk = { kind, t: 0, n: this.angry ? 8 : 6, bombT: 0.2, from: new V3(head.x, 0, head.z).addScaledVector(dir, -9), step: dir.clone().multiplyScalar(3) };
+    } else {
+      this.atk = { kind, t: 0 }; const types = this.angry ? ["kamikaze", "kamikaze", "scout", "brute"] : ["kamikaze", "scout", "scout"];
+      types.forEach((ty, i) => setTimeout(() => { if (this.dead || this.state === "dying" || !enemies.includes(this)) return; const p = this.root.localToWorld(new V3(rand(-1, 1), -1.8, 0.6)); enemies.push(new Drone(ty, p)); spawnSprite({ pos: p, tex: glowTex, color: [3, 0.6, 0.3], size: 2, grow: 1, life: 0.3, additive: true }); }, 250 * i));
+      SFX.vent(); forHuds(() => flashPrompt("CARRIER LAUNCHING DRONES"));
+      this.atk = null;
+    }
+  }
+  runAttack(dt, head) {
+    const A = this.atk; A.t += dt;
+    if (A.kind === "sweep") {
+      const warm = 0.9, dur = 2.6;
+      if (A.t < warm) { this.tele.material.opacity = 0.25 + 0.3 * Math.abs(Math.sin(A.t * 14)); return; }
+      const f = clamp((A.t - warm) / dur, 0, 1), gp = A.a.clone().lerp(A.b, f);
+      const from = this.coreMesh.getWorldPosition(new V3());
+      this.beam.visible = this.beamDot.visible = true; this.tele.visible = f < 1;
+      this.beam.position.copy(from); this.beam.lookAt(gp); this.beam.scale.set(1 + Math.sin(game.time * 40) * 0.15, 1 + Math.sin(game.time * 40) * 0.15, from.distanceTo(gp));
+      this.beamDot.position.set(gp.x, gp.y + 0.05, gp.z);
+      if (Math.random() < 0.7) spawnSprite({ pos: gp.clone().add(_v1.set(0, 0.3, 0)), tex: fireTex, color: [3, 1, 0.3], size: 1.2, grow: 1, life: 0.35, additive: true });
+      if (Math.random() < 0.15) spawnScorch(gp, 1.6);
+      A.tick -= dt;
+      if (A.tick <= 0) { A.tick = 0.2; for (const c of coopTargets()) { const q = c.player; if (q.alive && !q.down && Math.hypot(q.pos.x - gp.x, q.pos.z - gp.z) < 1.8 && Math.abs(q.pos.y - gp.y) < 3) withCtx(c, () => hurtPlayer(14, gp)); } }
+      if (f >= 1) this.stopBeam();
+    } else if (A.kind === "flak") {
+      A.shotT -= dt;
+      if (A.shotT <= 0) {
+        A.shotT = 0.12; A.n--;
+        const from = this.turret.getWorldPosition(new V3()); from.y -= 0.4;
+        const aim = head.clone().add(_v1.copy(player.vel).multiplyScalar(from.distanceTo(head) / 30 * rand(0.3, 0.9))).add(_v1.set(rand(-0.8, 0.8), rand(-0.5, 0.5), rand(-0.8, 0.8)));
+        spawnShot(from, aim.sub(from).normalize(), 30, 7, [10, 3, 0.6], 1.3);
+        spawnSprite({ pos: from, tex: starTex, color: [3, 1.6, 0.6], size: 0.75, grow: 0.5, life: 0.06, additive: true }); SFX.cannon(from);
+        if (A.n <= 0) this.atk = null;
+      }
+    } else if (A.kind === "bombs") {
+      A.bombT -= dt;
+      if (A.bombT <= 0) {
+        A.bombT = 0.25; A.n--;
+        const p = A.from.clone().addScaledVector(A.step, 6 - A.n); p.x = clamp(p.x + rand(-1, 1), -ARENA + 2, ARENA - 2); p.z = clamp(p.z + rand(-1, 1), -ARENA + 2, ARENA - 2);
+        p.y = groundAt(p.x, p.z, 0.3, player.pos.y + 0.5);
+        Goliath.prototype.addMark.call(this, p);
+        if (A.n <= 0) this.atk = null;
+      }
+    }
+  }
+  finalDeath() {
+    if (this.dead) return;
+    this.dead = true; this.cleanup(); onKill(this, {});
+    const c = this.pos.clone(); c.y = Math.max(1, c.y);
+    explosion(c, 2.8); explosion(c.clone().add(_v1.set(2, 1, 0)), 1.8); explosion(c.clone().add(_v1.set(-2, 0.5, 1)), 1.6);
+    spawnScorch(new V3(c.x, 0, c.z), 8); addTrauma(1); game.hitStop = 0.5;
+    scene.remove(this.root);
+    forHuds(() => { H("boss").hidden = true; });
+  }
+}
 const MORTAR_RING_GEO = new THREE.RingGeometry(3.1, 3.4, 40), MORTAR_DISC_GEO = new THREE.CircleGeometry(3.1, 40);
 class Goliath {
   constructor(pos) {
@@ -4768,6 +5113,7 @@ function applyThermal(on) {
   thermalWas = on;
 }
 const INTEL = {
+  carrier: ["Carrier", "Flying mothership. Shoot its 4 glowing engines to break its armor, and hit the red core underneath for double damage. Dodge the red laser line."],
   crawler: ["Crawler", "Spider-bot that leaps over cover and pounces. Its glowing back core takes extra damage."],
   kamikaze: ["Stinger", "Yellow drone that dives at you and explodes. Shoot it before it gets close."],
   brute: ["Warden", "Armored drone that fires three-shot bursts."],
@@ -4914,7 +5260,7 @@ function dropLoot(e) {
   const since = game.time - (game.intelAt || 0), INTEL_W = { scout: 0.6, kamikaze: 0.5, crawler: 0.5, swarm: 0.15, brute: 1 };
   const ic = e.isBoss ? 2 : Math.random() < clamp((since - 45) / 100, 0, 1) * (INTEL_W[e.type] || 1.5) ? 1 : 0;
   for (let i = 0; i < ic; i++) spawnPickup("intel", p);
-  if (e.type === "goliath") { for (let i = 0; i < 4; i++) spawnPickup("ammo", p); for (let i = 0; i < 2; i++) spawnPickup("health", p); spawnPickup("armor", p); spawnPickup("armor", p); return; }
+  if (e.type === "goliath" || e.type === "carrier") { for (let i = 0; i < 4; i++) spawnPickup("ammo", p); for (let i = 0; i < 2; i++) spawnPickup("health", p); spawnPickup("armor", p); spawnPickup("armor", p); return; }
   const r = Math.random();
   const hpBias = player.hp < player.maxHp * 0.5 ? 0.12 : 0;
   if (e.type === "swarm") { if (Math.random() < 0.05) spawnPickup("ammo", p); return; }
@@ -4964,7 +5310,7 @@ function waveList(n) {
   const ins = (type, count, lo = 0, hi = 1) => { for (let i = 0; i < count; i++) list.splice(Math.floor(list.length * rand(lo, hi)), 0, type); };
   ins("kamikaze", kam); ins("crawler", crawlers, 0.1, 1); ins("brute", brutes, 0.3, 0.9);
   ins("spotter", spotters, 0.1, 0.8); ins("thumper", thumpers, 0.1, 0.7); ins("bulwark", bulwarks, 0.15, 0.8); ins("hive", hives, 0.2, 0.7); ins("mender", menders, 0.3, 0.9);
-  if (boss) list.unshift("goliath");
+  if (boss) list.unshift(n % 10 === 0 ? "carrier" : "goliath");
   return list;
 }
 function startWave() {
@@ -4974,8 +5320,9 @@ function startWave() {
   const boss = game.wave % 5 === 0;
   forHuds(() => {
     H("breakbar").hidden = true;
-    H("bannerSub").textContent = boss ? "Heavy walker inbound" : game.wave === 1 ? "Drones inbound" : "Here they come";
-    H("bannerTxt").textContent = boss ? "Goliath" : "Wave " + game.wave;
+    const car = boss && game.wave % 10 === 0;
+    H("bannerSub").textContent = boss ? (car ? "Mothership inbound" : "Heavy walker inbound") : game.wave === 1 ? "Drones inbound" : "Here they come";
+    H("bannerTxt").textContent = boss ? (car ? "Carrier" : "Goliath") : "Wave " + game.wave;
     const b = H("banner"); b.classList.toggle("boss", boss); b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
   });
   if (!boss && objWanted(game.wave)) { const t = objStart(); forHuds(() => { H("bannerSub").textContent = t; }); }
@@ -5003,7 +5350,12 @@ function spawnEnemy(type) {
     let best = null;
     for (let k = 0; k < 10; k++) { const a = rand(0, Math.PI * 2), r = rand(18, 30); const p = new V3(clamp(Math.cos(a) * r, -ARENA + 4, ARENA - 4), 45, clamp(Math.sin(a) * r, -ARENA + 4, ARENA - 4)); const c = navCell(p.x, p.z); if (c < 0 || fieldBig.blocked[c]) continue; const d = Math.hypot(p.x - player.pos.x, p.z - player.pos.z); if (d > 14 && (!best || d > best.d)) best = { p, d }; }
     if (!best) best = { p: new V3(0, 45, -15) };
-    const g = new Goliath(best.p); enemies.push(g); game.boss = g; forHuds(() => { H("boss").hidden = false; });
+    const g = new Goliath(best.p); enemies.push(g); game.boss = g; forHuds(() => { H("boss").hidden = false; H("bossName").textContent = "GOLIATH WALKER"; });
+    return;
+  }
+  if (type === "carrier") {
+    const a = rand(0, Math.PI * 2), c = new Carrier(new V3(Math.cos(a) * 60, 40, Math.sin(a) * 60));
+    enemies.push(c); game.boss = c; forHuds(() => { H("boss").hidden = false; H("bossName").textContent = "CARRIER"; });
     return;
   }
   if (type === "crawler") {
@@ -5036,7 +5388,7 @@ function updateGame(dt) {
     spawnEnemy(game.queue.shift()); game.nextSpawn = game.time + Math.max(0.45, 1.5 - game.wave * 0.08) * (swarm ? 0.65 : 1);
   }
   objTick(dt);
-  if (!game.queue.length && alive === 0 && game.wave > 0 && !game.inBreak && objHold(dt)) {
+  if (!game.queue.length && !enemies.some(d => !d.dead) && game.wave > 0 && !game.inBreak && objHold(dt)) {
     game.inBreak = true; game.breakT = 20; dailyWaveEnd();
     const bonus = 100 * game.wave; game.credits += bonus;
     for (const c of activeCtxs()) { if (!c.player.alive) continue; grantXP(c, 50 + 15 * game.wave); challengeEvent("wave", game.wave, c); challengeEvent("wave_" + mapId, 1, c); }
@@ -5145,7 +5497,7 @@ function gameOver() {
     if (game.state !== "dead") return;
     $("oWave").textContent = game.wave; $("oKills").textContent = game.kills; $("oScore").textContent = game.score.toLocaleString(); $("oStreak").textContent = game.bestStreak;
     $("oBest").textContent = `Best on this browser: ${game.best.toLocaleString()} points · wave ${game.bestWave}`;
-    const dr = dailyOver(); $("dailyShare").hidden = !dr;
+    const dr = dailyOver(); $("dailyShare").hidden = !dr; if (NET.room) lobbySet();
     if (dr) { $("oBest").textContent = (dr.isBest ? "New best for today! " : "") + `Today's best: ${dr.best.score.toLocaleString()} points · wave ${dr.best.wave}`; $("dailyShare").textContent = "Copy result"; $("dailyShare").onclick = () => { try { navigator.clipboard.writeText(dr.text); $("dailyShare").textContent = "Copied"; } catch (e) {} }; }
     saveAll(); runSummary(); startShowcase();
     for (const c of [C1, C2]) if (c) c.hudRoot.hidden = true; $("over").hidden = false;
@@ -5910,7 +6262,18 @@ function dayKey(d = new Date()) { return d.getFullYear() + "-" + (d.getMonth() +
 function weekKey(d = new Date()) { const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)); return "w" + dayKey(t); }
 function pickChallenges(pool, key, n) { const r = seeded(key), idx = pool.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } return idx.slice(0, n).map(i => ({ i, prog: 0, done: false })); }
 // ---------- research ----------
+// Goliath killstreak upgrades live in the lab next to the guns
+const GUP = {
+  g_plate: { name: "Reinforced plating", desc: "Armor 3,000 → 4,500.", icon: "shield" },
+  g_reactor: { name: "Extended reactor", desc: "The walker runs 65 s instead of 45.", icon: "clock" },
+  g_pods: { name: "Rocket pods", desc: "12 missiles a salvo, and they reload in 4.5 s.", icon: "rocket" },
+  g_guns: { name: "Rotary cannons", desc: "Chainguns fire 50% faster and hit harder.", icon: "gun" },
+  g_quake: { name: "Quake stomp", desc: "Bigger, harder stomp that recharges in 3.5 s.", icon: "quake" },
+  g_beacon: { name: "Priority drop", desc: "The Goliath is ready at 30 kills instead of 40.", icon: "beacon" },
+};
 const RESEARCH = [
+  { key: "g_plate", cost: 6, req: null, branch: "Goliath", up: true }, { key: "g_reactor", cost: 8, req: "g_plate", branch: "Goliath", up: true }, { key: "g_pods", cost: 10, req: "g_reactor", branch: "Goliath", up: true },
+  { key: "g_guns", cost: 12, req: "g_pods", branch: "Goliath", up: true }, { key: "g_quake", cost: 14, req: "g_guns", branch: "Goliath", up: true }, { key: "g_beacon", cost: 18, req: "g_quake", branch: "Goliath", up: true },
   { key: "crossbow", cost: 4, req: null, branch: "Energy" }, { key: "arc", cost: 8, req: "crossbow", branch: "Energy" }, { key: "jammer", cost: 12, req: "arc", branch: "Energy" },
   { key: "flak", cost: 4, req: null, branch: "Ballistics" }, { key: "minigun", cost: 8, req: "flak", branch: "Ballistics" }, { key: "railgun", cost: 14, req: "minigun", branch: "Ballistics" },
   { key: "hornets", cost: 5, req: null, branch: "Assault" }, { key: "scorcher", cost: 9, req: "hornets", branch: "Assault" }, { key: "bouncer", cost: 13, req: "scorcher", branch: "Assault" },
@@ -6181,10 +6544,10 @@ function rewardIcon(type, id) {
 // ---------- screens ----------
 const ui = { slot: 1, cat: "camo" };
 function screenOpen(id) {
-  for (const s of ["season", "lab", "locker", "controls", "mp"]) $(s).hidden = s !== id;
+  for (const s of ["season", "lab", "locker", "controls", "mp", "lb"]) $(s).hidden = s !== id;
   $("title").hidden = true; ui.screen = id;
   if (!PROF[2]) loadProf(2);
-  renderTabs(); ({ season: renderSeason, lab: renderLab, locker: renderLocker, controls: () => {}, mp: () => { netInit(); renderMp(); voiceUI(); } })[id]();
+  renderTabs(); ({ season: renderSeason, lab: renderLab, locker: renderLocker, controls: () => {}, mp: () => { netInit(); renderMp(); voiceUI(); }, lb: () => { renderLb(); netInit().then(() => { lobbySet(); renderLb(); }); } })[id]();
   $(id).scrollTop = 0;
   if (id === "locker") startLockerView(); else clearDisplay();
   SFX.click(0, 1500, 0.2);
@@ -6244,8 +6607,36 @@ function renderSeason(keepScroll = false) {
   if (keepScroll) { row0.scrollLeft = sx; $("season").scrollTop = sy; }
   else { const cur = row0.querySelector(".cur"); row0.scrollLeft = cur ? Math.max(0, cur.offsetLeft - 140) : 0; }
 }
+const LAB_GROUPS_EXTRA = [["Killstreaks", ["Goliath"]]];
 const LAB_GROUPS = [["Standard issue", ["Rifles", "SMGs", "Sidearms", "Marksman", "Shotguns", "LMGs"]], ["Prototypes", ["Energy", "Ballistics", "Assault", "Experimental", "Elemental", "Tactical"]]];
-const BRANCH_BLURB = { SMGs: "Fast-firing, light and deadly up close.", LMGs: "Big magazines and sustained fire. Heavy to carry.", Rifles: "Full-auto and burst rifles for every range.", Sidearms: "Backup pistols that hit far above their size.", Marksman: "Scoped rifles for picking drones out of the sky.", Shotguns: "Close-range stopping power.",
+LAB_GROUPS.push(...LAB_GROUPS_EXTRA);
+const resName = r => r.up ? GUP[r.key].name : WDEF[r.key].label;
+const GUP_ICON = { shield: '<path d="M24 6l14 5v11c0 9-6 15-14 20-8-5-14-11-14-20V11z"/>', clock: '<circle cx="24" cy="25" r="15"/><path d="M24 16v10l7 4"/>', rocket: '<path d="M24 5c6 5 8 12 8 20l-4 8h-8l-4-8c0-8 2-15 8-20z"/><path d="M20 33l-5 8M28 33l5 8M24 34v9"/>', gun: '<rect x="6" y="19" width="26" height="10" rx="2"/><path d="M32 21h10M32 27h10M12 29v8"/>', quake: '<path d="M4 38h40M10 38l5-10 6 6 5-14 6 10 4-6 4 14"/>', beacon: '<path d="M24 40V18"/><circle cx="24" cy="14" r="4"/><path d="M15 9a13 13 0 0 0 0 10M33 9a13 13 0 0 1 0 10M10 5a20 20 0 0 0 0 18M38 5a20 20 0 0 1 0 18"/>' };
+function goliathImg(k) {
+  const ic = GUP[k] ? GUP_ICON[GUP[k].icon] : "";
+  return `<span class="gimg"><img alt="" src="${goliathIcon()}"><svg viewBox="0 0 48 48" aria-hidden="true">${ic}</svg></span>`;
+}
+let GOL_ICON = null;
+function goliathIcon() {
+  if (GOL_ICON) return GOL_ICON;
+  const c = document.createElement("canvas"); c.width = 384; c.height = 216; const g = c.getContext("2d");
+  const bg = g.createLinearGradient(0, 0, 0, 216); bg.addColorStop(0, "#142430"); bg.addColorStop(1, "#070b10"); g.fillStyle = bg; g.fillRect(0, 0, 384, 216);
+  try {
+    if (!ASSETS.Goliath) return c.toDataURL();
+    const R = iconRig(), o = cloneEnemy(ASSETS.Goliath).root;
+    o.position.set(0, 0, 0); o.rotation.set(0, 0.6, 0);
+    o.traverse(m => { if (m.isMesh && m.material && m.material.emissive && /Core|Light/i.test(m.material.name || "")) { m.material = m.material.clone(); m.material.emissive.setRGB(0.3, 1.6, 3); } });
+    R.a.g.visible = false; R.shadow.visible = false; R.scene.add(o); o.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(o), ctr = box.getCenter(new V3()), size = box.getSize(new V3()), cam = R.wcam;
+    const hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect), dim = Math.max(size.x, size.y * 1.8, size.z);
+    cam.position.copy(ctr).addScaledVector(new V3(0.35, 0.18, 1).normalize(), (dim / 2 * 1.15) / Math.tan(hf / 2)); cam.lookAt(ctr); cam.updateProjectionMatrix();
+    const img = iconRender(R.wrt, cam, R.wtmp);
+    R.scene.remove(o); R.a.g.visible = true; R.shadow.visible = true;
+    g.drawImage(img, 0, 0, img.width, img.height, 0, 0, 384, 216);
+  } catch (e) { console.warn("goliath icon failed", e); }
+  return (GOL_ICON = c.toDataURL());
+}
+const BRANCH_BLURB = { Goliath: "Upgrades for your Goliath walker killstreak.", SMGs: "Fast-firing, light and deadly up close.", LMGs: "Big magazines and sustained fire. Heavy to carry.", Rifles: "Full-auto and burst rifles for every range.", Sidearms: "Backup pistols that hit far above their size.", Marksman: "Scoped rifles for picking drones out of the sky.", Shotguns: "Close-range stopping power.",
   Energy: "Explosive bolts, chain lightning and EMP.", Ballistics: "Heavy kinetic hardware.", Assault: "Akimbo SMGs, fire and bouncing grenades.", Experimental: "Saw blades, smart missiles and a black hole.",
   Elemental: "Fire, ice and plasma.", Tactical: "Mines, mortars and drones that fight for you." };
 function renderLab() {
@@ -6258,6 +6649,11 @@ function renderLab() {
     return tabBtn("lbranch", br, br, ui.labBranch === br, `${rs.filter(r => p.research[r.key]).length}/${rs.length}`, rs.some(ready)); }).join("")).join("");
   const br = ui.labBranch, rs = RESEARCH.filter(r => r.branch === br);
   $("labTree").innerHTML = `<div class="branchhead"><div><b>${br}</b><p>${BRANCH_BLURB[br] || ""}</p></div><span class="lbl">${rs.reduce((n, r) => n + (p.research[r.key] ? 0 : r.cost), 0)} intel to finish</span></div><div class="chain">` + rs.map((r, i) => {
+    if (r.up) { const u = GUP[r.key], isDone = !!p.research[r.key], reqOk = !r.req || p.research[r.req];
+      const btn = isDone ? `<button class="buy" disabled><span>Researched</span><span>Active</span></button>` : !reqOk ? `<button class="buy" disabled><span>Requires ${resName(RESEARCH.find(x => x.key === r.req))}</span><span>${r.cost} intel</span></button>`
+        : `<button class="buy" data-act="research" data-k="${r.key}" ${p.intel < r.cost ? "disabled" : ""}><span>Research</span><span>${r.cost} intel</span></button>`;
+      const chip = isDone ? "Researched" : reqOk ? (p.intel >= r.cost ? "Ready" : `${r.cost - p.intel} more intel`) : "Locked";
+      return `<div class="card wcard lnode gup ${isDone ? "done" : reqOk ? "" : "locked"}"><div class="wimg">${goliathImg(r.key)}<span class="chip">${chip}</span></div><div class="body"><span class="tier">Tier ${i + 1} · Goliath upgrade</span><div class="top"><span class="nm">${u.name}</span></div><p>${u.desc}</p>${btn}</div></div>`; }
     const d = WDEF[r.key], isDone = !!p.research[r.key], reqOk = !r.req || p.research[r.req];
     const btn = isDone ? `<button class="buy" disabled><span>Researched</span><span>CR ${d.price}</span></button>`
       : !reqOk ? `<button class="buy" disabled><span>Requires ${WDEF[r.req].label}</span><span>${r.cost} intel</span></button>`
@@ -6294,9 +6690,9 @@ function refreshLabCard(p) {
   const card = $("labBtn"); card.classList.toggle("ready", afford.length > 0); card.classList.toggle("done", !next);
   $("labIntelT").textContent = p.intel; $("labBarT").style.width = (done / RESEARCH.length * 100).toFixed(1) + "%";
   const key = next ? next.key : "railgun";
-  if ($("labPic").dataset.k !== key) { $("labPic").dataset.k = key; $("labPic").innerHTML = weaponImg(key); }
-  $("labNext").innerHTML = !next ? "Every gun researched" : `${afford.length ? "Ready" : "Next up"} · <b>${esc(WDEF[next.key].label)}</b> · ${next.cost} intel`;
-  $("labCta").textContent = !next ? "Open the lab" : afford.length ? (afford.length === 1 ? "1 gun ready to research ›" : `${afford.length} guns ready to research ›`) : `Need ${next.cost - p.intel} more intel ›`;
+  if ($("labPic").dataset.k !== key || (next && next.up && !GOL_ICON)) { $("labPic").dataset.k = key; $("labPic").innerHTML = next && next.up ? goliathImg(key) : weaponImg(key); }
+  $("labNext").innerHTML = !next ? "Everything researched" : `${afford.length ? "Ready" : "Next up"} · <b>${esc(resName(next))}</b> · ${next.cost} intel`;
+  $("labCta").textContent = !next ? "Open the lab" : afford.length ? (afford.length === 1 ? "1 ready to research ›" : `${afford.length} ready to research ›`) : `Need ${next.cost - p.intel} more intel ›`;
 }
 function refreshTitleProg() {
   const p = PROF[1]; if (!p) return; refreshChallenges(p); refreshTitleGate();
@@ -6304,7 +6700,7 @@ function refreshTitleProg() {
   const pend = claimPending(p), todo = p.daily.list.some(it => !it.done) || p.weekly.list.some(it => !it.done), sb = $("seasonBtn");
   $("seasonSub").textContent = pend ? (pend === 1 ? "1 reward to claim!" : `${pend} rewards to claim!`) : todo ? `Tier ${t} · challenges to do` : `Tier ${t} / ${SEASON.tiers}`;
   sb.classList.toggle("claim", pend > 0); sb.classList.toggle("todo", !pend && todo);
-  $("spTier").textContent = t; $("spRing").style.strokeDashoffset = (119.4 * (1 - into / SEASON.xpPer)).toFixed(1); refreshLabCard(p); $("labSub").textContent = `${RESEARCH.filter(r => p.research[r.key]).length} / ${RESEARCH.length} guns researched`;
+  $("spTier").textContent = t; $("spRing").style.strokeDashoffset = (119.4 * (1 - into / SEASON.xpPer)).toFixed(1); refreshLabCard(p); $("labSub").textContent = `${RESEARCH.filter(r => !r.up && p.research[r.key]).length} / ${RESEARCH.filter(r => !r.up).length} guns · ${RESEARCH.filter(r => r.up && p.research[r.key]).length} / ${RESEARCH.filter(r => r.up).length} Goliath`;
   $("opTier").textContent = t; $("opBar").style.width = (into / SEASON.xpPer * 100) + "%";
   $("opXp").textContent = t >= SEASON.tiers ? "Season complete" : `${into.toLocaleString()} / ${SEASON.xpPer.toLocaleString()} XP`;
   $("opIntel").textContent = `${p.intel} intel`;
@@ -6352,6 +6748,12 @@ function drawMapThumbs() {
       g.fillStyle = "rgba(220,230,255,.9)"; g.beginPath(); g.arc(W2 * 0.8, H2 * 0.2, 7, 0, 7); g.fill();
       for (let i = 0; i < 12; i++) { const w = 12 + Math.random() * 14, h = 20 + Math.random() * 55, x = i * 19 + Math.random() * 6; g.fillStyle = "#08080e"; g.fillRect(x, H2 * 0.82 - h, w, h); for (let k = 0; k < 14; k++) { g.fillStyle = Math.random() < 0.5 ? "rgba(255,190,110,.8)" : "rgba(140,190,255,.6)"; g.fillRect(x + 2 + Math.random() * (w - 4), H2 * 0.82 - h + Math.random() * h, 2, 2); } }
       g.fillStyle = "#1a1a24"; g.fillRect(0, H2 * 0.82, W2, H2); g.fillStyle = "#ff4fc4"; g.fillRect(70, 30, 64, 20); g.fillStyle = "#2ae0ff"; g.fillRect(70, 50, 64, 3); g.fillStyle = "rgba(42,224,255,.9)"; g.fillRect(0, H2 * 0.82, W2, 2);
+    } else if (map === "glacier") {
+      g.fillStyle = "rgba(255,210,170,.9)"; g.beginPath(); g.arc(W2 * 0.82, H2 * 0.62, 8, 0, 7); g.fill();
+      for (let i = 0; i < 7; i++) { const x = i * 38 - 10, h = 26 + Math.random() * 30; g.fillStyle = "#5d6878"; g.beginPath(); g.moveTo(x, H2 * 0.78); g.lineTo(x + 24, H2 * 0.78 - h); g.lineTo(x + 50, H2 * 0.78); g.fill(); g.fillStyle = "#eef3f9"; g.beginPath(); g.moveTo(x + 15, H2 * 0.78 - h * 0.62); g.lineTo(x + 24, H2 * 0.78 - h); g.lineTo(x + 33, H2 * 0.78 - h * 0.62); g.fill(); }
+      g.fillStyle = "#dfe6ee"; g.fillRect(0, H2 * 0.78, W2, H2);
+      for (const [x, r] of [[60, 16], [150, 12]]) { g.fillStyle = "#f4f6f8"; g.beginPath(); g.arc(x, H2 * 0.8, r, Math.PI, 0); g.fill(); g.fillStyle = "rgba(255,200,120,.9)"; g.fillRect(x - 3, H2 * 0.8 - r * 0.5, 6, 3); }
+      g.fillStyle = "rgba(255,255,255,.85)"; for (let i = 0; i < 60; i++) g.fillRect(Math.random() * W2, Math.random() * H2, 1.5, 1.5);
     } else {
       g.fillStyle = "#0c1a20"; g.fillRect(0, H2 * 0.8, W2, H2);
       g.strokeStyle = "#a48018"; g.lineWidth = 2; g.beginPath(); g.moveTo(96, H2 * 0.78); g.lineTo(110, 8); g.lineTo(124, H2 * 0.78); g.moveTo(100, 50); g.lineTo(120, 50); g.moveTo(104, 30); g.lineTo(117, 30); g.stroke();
@@ -6371,7 +6773,10 @@ function onScreenClick(e) {
   if (b.dataset.act === "equip") { const [t, id] = b.dataset.k.split(":"); equipCos(t, id); ui.screen === "season" ? renderSeason(true) : renderLocker(); return; }
   if (b.dataset.act === "research") { const p = PROF[ui.slot], r = RESEARCH.find(x => x.key === b.dataset.k); if (!r || p.intel < r.cost || p.research[r.key]) return SFX.deny(); p.intel -= r.cost; p.research[r.key] = true; saveProf(p); SFX.buy(); SFX.streak(); renderLab(); refreshTitleProg(); }
 }
-for (const id of ["season", "lab", "locker", "controls"]) $(id).addEventListener("click", onScreenClick);
+for (const id of ["season", "lab", "locker", "controls", "lb"]) $(id).addEventListener("click", onScreenClick);
+$("lbTabs").addEventListener("click", e => { const b = e.target.closest("[data-lbt]"); if (!b) return; LB.tab = b.dataset.lbt; SFX.click(0, 1500, 0.2); renderLb(); });
+$("lbNick").addEventListener("change", () => { store.set("nick", ($("lbNick").value || "").trim().slice(0, 16)); if (typeof prBy === "function" && PR.lobby) PR.lobby.rename(prBy()); lobbySet(); renderLb(); });
+$("lbBtn").addEventListener("click", () => screenOpen("lb"));
 $("controlsBtn").addEventListener("click", () => screenOpen("controls"));
 $("seasonBtn").addEventListener("click", () => screenOpen("season"));
 $("labBtn").addEventListener("click", () => screenOpen("lab"));
@@ -6816,16 +7221,82 @@ function netAttach(room, via) {
   room.onPeers(ch => {
     if (NET.room !== room) return;
     const me = ch.peers.find(p => p.sameTab); if (me) NET.myPeer = me.peer;
-    netResolve(ch.peers.map(p => p.by)); mmCheck(); renderMpLive();
+    netResolve(ch.peers.map(p => p.by)); mmCheck(); renderMpLive(); lbIngest(ch.peers); if (ui.screen === "lb") renderLb();
   }, fail);
   NET.state = "online"; NET.conn = room.connected(); lobbySet(); renderMp();
+}
+// ---------- leaderboard: records shared through the online lobby and kept on this device ----------
+const LB = { tab: "w", cache: null };
+function lbPid() { let id = store.get("pid", ""); if (!id || typeof id !== "string") { id = "p" + Math.random().toString(36).slice(2, 10); store.set("pid", id); } return id; }
+function lbName() {
+  const nick = String(store.get("nick", "") || "").trim();
+  if (nick) return nick.slice(0, 16);
+  if (NET.myId && NET.names[NET.myId]) return shortName(NET.names[NET.myId]);
+  return "Operator";
+}
+function lbLoad() { if (!LB.cache) { const c = store.get("lb", {}); LB.cache = c && typeof c === "object" ? c : {}; } return LB.cache; }
+function lbMine() {
+  const d = dailyToday(), db = dailyBest(d.key);
+  return [lbPid(), lbName(), game.bestWave | 0, game.best | 0, d.key, db ? db.score | 0 : 0, Date.now()];
+}
+function lbClean(x) {
+  if (!Array.isArray(x) || typeof x[0] !== "string" || !/^p[a-z0-9]{4,16}$/.test(x[0])) return null;
+  const n = String(x[1] || "Operator").replace(/[^\p{L}\p{N} _.-]/gu, "").trim().slice(0, 16) || "Operator";
+  const num = (v, hi) => clamp(Math.floor(+v || 0), 0, hi);
+  return [x[0], n, num(x[2], 9999), num(x[3], 99999999), typeof x[4] === "string" ? x[4].slice(0, 12) : "", num(x[5], 99999999), num(x[6], 4e12)];
+}
+function lbMerge(x) {
+  const e = lbClean(x); if (!e) return false;
+  const all = lbLoad(), old = all[e[0]];
+  if (!old) { all[e[0]] = e; return true; }
+  const m = [e[0], e[6] >= old[6] ? e[1] : old[1], Math.max(old[2], e[2]), Math.max(old[3], e[3]), old[4], old[5], Math.max(old[6], e[6])];
+  if (e[4] === old[4]) m[5] = Math.max(old[5], e[5]); else if (e[4] > old[4]) { m[4] = e[4]; m[5] = e[5]; }
+  const changed = m.some((v, i) => v !== old[i]); all[e[0]] = m; return changed;
+}
+function lbSave() {
+  const all = lbLoad(), ids = Object.keys(all);
+  if (ids.length > 300) { ids.sort((a, b) => all[b][6] - all[a][6]).slice(300).forEach(id => delete all[id]); }
+  store.set("lb", all);
+}
+// what this player shares: their own record plus the best they know of, so the board spreads between friends
+function lbPacket() {
+  lbMerge(lbMine());
+  const all = Object.values(lbLoad()), today = dailyToday().key, pick = new Map();
+  for (const key of [2, 3]) for (const e of all.slice().sort((a, b) => b[key] - a[key]).slice(0, 8)) pick.set(e[0], e);
+  for (const e of all.filter(e => e[4] === today).sort((a, b) => b[5] - a[5]).slice(0, 6)) pick.set(e[0], e);
+  return { me: lbMine(), top: [...pick.values()].slice(0, 20) };
+}
+function lbIngest(peers) {
+  let ch = false;
+  for (const p of peers) { if (p.sameTab) continue; const lb = p.presence && p.presence.lb; if (!lb || typeof lb !== "object") continue;
+    if (lb.me) ch = lbMerge(lb.me) || ch; if (Array.isArray(lb.top)) for (const e of lb.top.slice(0, 24)) ch = lbMerge(e) || ch; }
+  if (ch) { lbSave(); if (ui.screen === "lb") renderLb(); }
+}
+function lbOnline() { const s = new Set(); if (NET.room) for (const p of NET.room.peers()) { if (p.sameTab) continue; const lb = p.presence && p.presence.lb; if (lb && Array.isArray(lb.me)) s.add(lb.me[0]); } return s; }
+function renderLb() {
+  if (ui.screen !== "lb") return;
+  lbMerge(lbMine()); lbSave();
+  const all = Object.values(lbLoad()), me = lbPid(), on = lbOnline(), today = dailyToday().key, tab = LB.tab;
+  for (const b of document.querySelectorAll("#lbTabs .tabbtn")) b.classList.toggle("on", b.dataset.lbt === tab);
+  let rows = tab === "w" ? all.filter(e => e[2] > 0).sort((a, b) => b[2] - a[2] || b[3] - a[3]) : tab === "s" ? all.filter(e => e[3] > 0).sort((a, b) => b[3] - a[3]) : all.filter(e => e[4] === today && e[5] > 0).sort((a, b) => b[5] - a[5]);
+  const myRank = rows.findIndex(e => e[0] === me);
+  const shown = rows.slice(0, 50);
+  if (myRank >= 50) shown.push(rows[myRank]);
+  const big = e => tab === "w" ? `Wave ${e[2]}` : tab === "s" ? e[3].toLocaleString() : e[5].toLocaleString();
+  const small = e => tab === "w" ? `${e[3].toLocaleString()} pts` : tab === "s" ? `best wave ${e[2]}` : "today's daily run";
+  $("lbRows").innerHTML = shown.length ? shown.map(e => { const r = rows.indexOf(e) + 1;
+    return `<li class="${e[0] === me ? "me" : ""} ${r <= 3 ? "m" + r : ""}"><span class="rk">${r}</span><span class="nm">${esc(e[1])}${e[0] === me ? " <em>you</em>" : ""}${on.has(e[0]) ? ' <i class="on" title="Online now"></i>' : ""}</span><span class="vl"><b>${big(e)}</b><small>${small(e)}</small></span></li>`; }).join("")
+    : `<li class="empty">${tab === "d" ? "Nobody has played today's daily run yet. Be the first!" : "No records yet. Play a run to get on the board."}</li>`;
+  const n = all.length, online = on.size;
+  $("lbStat").textContent = NET.state === "online" ? `Connected · ${online} other player${online === 1 ? "" : "s"} online · ${n} player${n === 1 ? "" : "s"} on your board` : NET.state === "connecting" ? "Connecting to share scores…" : `Offline · showing the ${n} player${n === 1 ? "" : "s"} saved on this device`;
+  if (document.activeElement !== $("lbNick")) $("lbNick").value = store.get("nick", "") || "";
 }
 function lobbySet() {
   if (!NET.room || NET.state === "offline") return;
   const df = { v: PVP_V, st: PVP.go ? "go" : PVP.m ? "match" : PVP.queued ? "q" : "menu", m: PVP.mode };
   if (PVP.queued || PVP.go) Object.assign(df, { map: PVP.vote, t: PVP.qT, n: PVP.nonce });
   if (PVP.go) df.go = PVP.go;
-  NET.room.presence({ df }).catch(() => {});
+  NET.room.presence({ df, lb: lbPacket() }).catch(() => {});
 }
 function lobbyPeers() { return NET.room ? NET.room.peers().filter(p => p.kind !== "agent") : []; }
 function queueFor(n) {
@@ -6884,7 +7355,7 @@ async function pvpJoin(g, hostPeer) {
 
 // ---------- entering, leaving ----------
 function pvpEnterMatch() {
-  for (const s of ["season", "lab", "locker", "controls", "mp"]) $(s).hidden = true; ui.screen = null; clearDisplay();
+  for (const s of ["season", "lab", "locker", "controls", "mp", "lb"]) $(s).hidden = true; ui.screen = null; clearDisplay();
   if (mapId !== PVP.m.map) setMap(PVP.m.map);
   Object.assign(PVP, { gs: null, hostState: null, round: 0, phase: "wait", phaseAt: performance.now(), ev: [], fx: [], pending: new Map(), seen: new Map(),
     pfSent: false, readied: false, killedBy: "", killedW: "", kills: 0, deaths: 0, xp: 0, boardKey: "", msgKey: "", deadT: 0, cands: null });
@@ -7386,7 +7857,7 @@ function pvpHud() {
 // on every screen and hurt whoever they hit there; blasts, stomps, lasers
 // and missiles are worked out on the host and sent as hurt events.
 // =====================================================================
-const COOP_T = ["scout", "kamikaze", "brute", "crawler", "goliath", "spotter", "mender", "hive", "swarm", "thumper", "bulwark"];
+const COOP_T = ["scout", "kamikaze", "brute", "crawler", "goliath", "spotter", "mender", "hive", "swarm", "thumper", "bulwark", "carrier"];
 const COOP = { on: false, host: false, ghosts: new Map(), ghostList: [], nid: 0, byId: new Map(), puppets: new Map(), mis: new Map(),
   sh: [], shSeq: 0, k: [], kSeq: 0, hu: [], huSeq: 0, ce: [], ceSeq: 0, seen: {}, hostGone: 0, w: 0, b: 0, over: false, liveT: 0, started: false, kills: 0 };
 const pvpCoopMode = () => !!(PVP.m && modeOf(PVP.m.n)[4] === "coop");
@@ -7482,8 +7953,9 @@ function coopSnap() {
     if (e.root) { _v1.set(0, 0, 1).applyQuaternion(e.root.quaternion); yaw = Math.atan2(_v1.x, _v1.z); }
     const row = [e.nid, ti, r1(p.x), r1(p.y), r1(p.z), r2(yaw), Math.max(1, Math.round(e.hp / e.maxHp * 100))];
     if (e.type === "spotter" && e.state === "aim") row.push([r1(e.aim.x), r1(e.aim.y), r1(e.aim.z), r1(e.stateT)]);
-    if (e.type === "goliath") {
-      row.push([r2(e.torsoYaw || 0), e.ventT > 0 ? 1 : 0]);
+    if (e.type === "carrier") { const gp = e.beam.visible ? e.beamDot.position : null; row.push([e.engines.reduce((m, q, i) => m | (q.alive ? 1 << i : 0), 0), gp ? 1 : 0, gp ? r1(gp.x) : 0, gp ? r1(gp.y) : 0, gp ? r1(gp.z) : 0]); }
+    if (e.type === "goliath") row.push([r2(e.torsoYaw || 0), e.ventT > 0 ? 1 : 0]);
+    {
       for (const k of e.marks || []) { if (!k.nid) k.nid = ++COOP.nid; out.push([k.nid, -3, r1(k.p.x), r1(k.p.y), r1(k.p.z), 0, Math.round(clamp(1 - k.t / k.T, 0, 1) * 100)]); }
     }
     out.push(row);
@@ -7508,7 +7980,7 @@ function coopApplyHit(peer, x) {
   const dmg = clamp(+x[2] || 0, 0, 2000); if (!(dmg > 0)) return;
   const rp = PVP.remotes.get(peer), c = e.center(new V3());
   const dir = rp ? c.clone().sub(rp.center(new V3())).normalize() : new V3(0, 0, -1);
-  e.lastHitPoint = c;
+  e.lastHitPoint = c; e._part = Number.isInteger(x[6]) ? x[6] : -1;
   e.damage(dmg, dir, { crit: !!x[3], weapon: typeof x[4] === "string" ? x[4] : "", splash: !!x[5], remote: true, by: peer, quiet: true });
 }
 
@@ -7523,9 +7995,11 @@ function coopMakePuppet(ti, x, y, z) {
   else if (type === "swarm") e = new Swarmling(p, new V3());
   else if (type === "thumper") e = new Thumper(p);
   else if (type === "bulwark") e = new Bulwark(p);
+  else if (type === "carrier") e = new Carrier(p);
   else e = new Drone(type, p);
   e.puppet = true; e.tp = p.clone(); e.tyaw = 0;
-  if (type === "goliath") { e.state = "fight"; e.onGround = true; game.boss = e; forHuds(() => { H("boss").hidden = false; }); }
+  if (type === "goliath") { e.state = "fight"; e.onGround = true; game.boss = e; forHuds(() => { H("boss").hidden = false; H("bossName").textContent = "GOLIATH WALKER"; }); }
+  if (type === "carrier") { e.state = "fight"; game.boss = e; forHuds(() => { H("boss").hidden = false; H("bossName").textContent = "CARRIER"; }); }
   e.damage = coopPuppetDamage;
   enemies.push(e);
   if (!game.seen) game.seen = new Set();
@@ -7534,7 +8008,7 @@ function coopMakePuppet(ti, x, y, z) {
 }
 function coopPuppetDamage(dmg, dir, opts = {}) {
   if (this.dead || !(dmg > 0)) return false;
-  COOP.ce.push([++COOP.ceSeq, this.nid, r1(dmg), opts.crit ? 1 : 0, String(opts.weapon || W.curKey || "").slice(0, 16), opts.splash ? 1 : 0]);
+  COOP.ce.push([++COOP.ceSeq, this.nid, r1(dmg), opts.crit ? 1 : 0, String(opts.weapon || W.curKey || "").slice(0, 16), opts.splash ? 1 : 0, typeof this._part === "number" && !opts.splash ? this._part : -1]); this._part = -1;
   while (COOP.ce.length > 30) COOP.ce.shift();
   this.flash = 1; PVP.sendAt = Math.min(PVP.sendAt, performance.now() + 30);
   if (this.lastHitPoint && !opts.splash && !opts.quiet) SFX.metal(this.lastHitPoint);
@@ -7601,6 +8075,12 @@ function coopTickPuppets(dt) {
         e.beepT = (e.beepT || 0) - dt; if (e.beepT <= 0) { e.beepT = Math.max(0.07, 0.35 - st * 0.2); SFX.beep(e.pos); }
       }
     }
+    if (e.type === "carrier" && x) {
+      const mask = x[0] | 0; e.engines.forEach((q, i) => { if (q.alive && !(mask & (1 << i))) { PVP.remoteFx = true; try { e.killEngine(i); } finally { PVP.remoteFx = false; } } });
+      if (x[1]) { const gp = new V3(+x[2], +x[3], +x[4]), from = e.coreMesh.getWorldPosition(new V3()); e.beam.visible = e.beamDot.visible = true; e.beam.position.copy(from); e.beam.lookAt(gp); e.beam.scale.set(1, 1, from.distanceTo(gp)); e.beamDot.position.set(gp.x, gp.y + 0.05, gp.z); }
+      else e.beam.visible = e.beamDot.visible = false;
+      for (const q of e.engines) if (q.alive) { q.fan.rotation.y += dt * 30; q.fan2.rotation.y = q.fan.rotation.y + Math.PI / 2; }
+    }
     if (e.type === "goliath" && x) {
       e.torsoYaw = angLerp(e.torsoYaw || 0, +x[0] || 0, k); e.torso.rotation.y = e.torsoYaw;
       for (const m of e.coreMats) m.emissiveIntensity = e.coreBase * (1 + (x[1] ? 4 + Math.sin(game.time * 18) * 1.5 : 0) + e.flash * 2);
@@ -7649,7 +8129,7 @@ function coopClientWaves(co) {
   if (w > game.wave && !b) { // a new wave started on the host
     game.wave = w; game.inBreak = false; if (game.state === "shop") closeShop();
     const boss = w % 5 === 0;
-    forHuds(() => { H("breakbar").hidden = true; H("bannerSub").textContent = boss ? "Heavy walker inbound" : w === 1 ? "Drones inbound" : "Here they come"; H("bannerTxt").textContent = boss ? "Goliath" : "Wave " + w; const bn = H("banner"); bn.classList.toggle("boss", boss); bn.classList.remove("show"); void bn.offsetWidth; bn.classList.add("show"); });
+    forHuds(() => { H("breakbar").hidden = true; H("bannerSub").textContent = boss ? (w % 10 === 0 ? "Mothership inbound" : "Heavy walker inbound") : w === 1 ? "Drones inbound" : "Here they come"; H("bannerTxt").textContent = boss ? (w % 10 === 0 ? "Carrier" : "Goliath") : "Wave " + w; const bn = H("banner"); bn.classList.toggle("boss", boss); bn.classList.remove("show"); void bn.offsetWidth; bn.classList.add("show"); });
     if (boss) SFX.alarm(); else SFX.horn();
   }
   if (b && !game.inBreak && w >= 1) { // wave cleared
@@ -8625,7 +9105,7 @@ const onGLTF = gltf => {
   game.state = "title";
   $("loadwrap").style.display = "none";
   $("startBtn").disabled = false; $("mpBtn").disabled = false; $("startBtn").focus(); refreshCoop(); drawMapThumbs(); startTitleHero();
-  window.DF = { deployGoliath, ejectMech, mechMissiles, COOP, hurtGhost: g => withCtx(g, () => hurtPlayer(30, null)), OBJ, objStart, dailyToday, startDaily, TUT, PR, VOICE, TOUCH, PVP, NET, pvpCands: () => pvpSpawnCands(), los: (a, b) => lineOfSight(new V3(a.x, 1.5, a.z), new V3(b.x, 1.5, b.z)), boxes, game, player, W, enemies, startGame, spawnEnemy, equip, explosion, input, camera, perf, quality, hurt: hurtPlayer, openShop, closeShop, startOverlay, pickups, spawnPickup,
+  window.DF = { LB, lbPacket, lbMerge, renderLb, Carrier, mechStats, renderLab, deployGoliath, ejectMech, mechMissiles, COOP, hurtGhost: g => withCtx(g, () => hurtPlayer(30, null)), OBJ, objStart, dailyToday, startDaily, TUT, PR, VOICE, TOUCH, PVP, NET, pvpCands: () => pvpSpawnCands(), los: (a, b) => lineOfSight(new V3(a.x, 1.5, a.z), new V3(b.x, 1.5, b.z)), boxes, game, player, W, enemies, startGame, spawnEnemy, equip, explosion, input, camera, perf, quality, hurt: hurtPlayer, openShop, closeShop, startOverlay, pickups, spawnPickup,
     pause(v) { loopPaused = v; clock.getDelta(); }, advance(sec, step = 1 / 60) { for (let t = 0; t < sec - 1e-6; t += step) tick(step, step); renderAll(step); }, sim(sec, step = 1 / 30) { for (let t = 0; t < sec - 1e-6; t += step) tick(step, step); },
     renderer, setMap, get mapId() { return mapId; }, PROF, grantXP, saveAll, screenOpen, screenClose, goTitle, challengeEvent, callKillstreak, allies, tierOf, mapFX, get C1() { return C1; }, get C2() { return C2; }, useCtx, withCtx, get split() { return splitMode; }, connectedPads,
     giveAll(atts) { for (const k of ORDER) { const w = W.list[k]; w.owned = true; if (atts) { for (const a of ATT[k]) { w.attOwned[a.id] = w.attOn[a.id] = true; } applyAttachments(w); } } game.credits = 5000; refreshHUDWeapon(); }, ATT, has, applyThermal, rewardIcon, weaponIcon, COS, get PRISTINE() { return PRISTINE; }, get v6() { return { bouncers, discs, seekers, vortexes, frostBeams, mines, swarmDrones, quakeShells }; } };
