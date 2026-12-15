@@ -5372,6 +5372,19 @@ for (const C of [Drone, Crawler, Enemy, Goliath, Carrier]) {
     return orig.call(this, dmg, dir, opts);
   };
 }
+// testing command: type wipe() in the browser console to clear the current wave
+function wipeWave() {
+  if (game.mode === "pvp") return "wipe() doesn't work in Versus";
+  if (game.state !== "playing") return "Start a wave first, then run wipe()";
+  if (!(COOP.on && !COOP.host)) game.queue.length = 0; // nothing left to spawn this wave
+  for (let pass = 0; pass < 3; pass++) for (const e of enemies.slice()) {
+    if (e.dead || e.isPlayer) continue;
+    e.lastHitPoint = e.center(new V3()); e.aegisT = 0;
+    e.damage(1e7, null, { weapon: "wipe" });
+  }
+  return "Wave " + game.wave + " wiped";
+}
+window.wipe = wipeWave;
 function updateAegisFx(dt) {
   if (!AEGIS.geo) { AEGIS.geo = new THREE.IcosahedronGeometry(1, 2); AEGIS.mat = glowMat([0.25, 1.1, 1.5], 0.16); AEGIS.wire = glowMat([0.4, 2, 2.6], 0.3); AEGIS.wire.wireframe = true; }
   for (const e of enemies) {
