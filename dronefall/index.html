@@ -5097,7 +5097,7 @@ class Hive extends Enemy {
     this.flyTo(new V3(player.pos.x + Math.cos(this.orbitA) * this.orbit, this.alt + Math.max(0, player.pos.y - 1), player.pos.z + Math.sin(this.orbitA) * this.orbit), 2.4, dt, 1.2);
     this.spawnT -= dt;
     if (this.spawnT <= 0 && player.alive) { this.spawnT = 6; for (const a of this.openA) { a.reset(); a.play(); } this.relT = 0.35; SFX.missile(this.pos); }
-    if (this.relT > 0) { this.relT -= dt; if (this.relT <= 0) this.release(3); }
+    if (this.relT > 0) { this.relT -= dt; if (this.relT <= 0) this.release(6); }
     _q1.setFromEuler(new THREE.Euler(0, game.time * 0.25, 0));
     const hv = new V3(this.vel.x + this.knock.x, 0, this.vel.z + this.knock.z), tilt = Math.min(hv.length() * 0.05, 0.3);
     if (tilt > 0.001) { _q2.setFromAxisAngle(new V3().crossVectors(UP, hv).normalize(), tilt); _q1.premultiply(_q2); }
@@ -5376,10 +5376,10 @@ for (const C of [Drone, Crawler, Enemy, Goliath, Carrier]) {
 function wipeWave() {
   if (game.mode === "pvp") return "wipe() doesn't work in Versus";
   if (game.state !== "playing") return "Start a wave first, then run wipe()";
-  if (!(COOP.on && !COOP.host)) game.queue.length = 0; // nothing left to spawn this wave
+  if (!(COOP.on && !COOP.host)) { const q = game.queue.splice(0); for (const t of q) spawnEnemy(t); } // bring in the rest of the wave so it all dies now
   for (let pass = 0; pass < 3; pass++) for (const e of enemies.slice()) {
     if (e.dead || e.isPlayer) continue;
-    e.lastHitPoint = e.center(new V3()); e.aegisT = 0;
+    e.lastHitPoint = e.center(new V3()); e.aegisT = 0; if (e.state === "drop") e.state = "fight"; // a Goliath still landing can't normally be hit
     e.damage(1e7, null, { weapon: "wipe" });
   }
   return "Wave " + game.wave + " wiped";
