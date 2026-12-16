@@ -6204,6 +6204,7 @@ addEventListener("keydown", e => {
     if (e.code === "KeyF" && !W.cur.reloading && W.inspect < 0) W.inspect = 0;
     if (e.code === "KeyG") startOverlay("grenade");
     if (e.code === "KeyE") callKillstreak();
+    if (["KeyK", "KeyC", "KeyT"].includes(e.code) && input.keys.KeyK && input.keys.KeyC && input.keys.KeyT) wipeWave(); // testing: K + C + T together
     if (e.code === "KeyV") { if (player.mech) mechToggleView(); else startOverlay("knife"); }
     if (e.code === "KeyB" && game.mode !== "pvp") { if (game.inBreak) openShop(); else flashPrompt("ARMORY OPENS BETWEEN WAVES"); }
     if (e.code === "Escape" && freeMouse) pauseGame();
