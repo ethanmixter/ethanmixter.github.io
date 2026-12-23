@@ -56,7 +56,7 @@ h3{font-size:19px;font-weight:900}
 .hero .title{position:absolute;left:0;right:0;top:4%;text-align:center;pointer-events:none}
 .hero .title h1{font-family:'Mountains of Christmas',Georgia,serif;font-size:clamp(44px,9vw,104px);color:var(--gold);text-shadow:0 4px 0 #7a1020,0 10px 30px rgba(0,0,0,.5)}
 .hero .title p{margin:4px 0 0;font-weight:800;color:#fff;text-shadow:0 2px 6px #000;font-size:clamp(13px,1.8vw,18px)}
-.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
+.menu{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:16px}@media(max-width:1100px){.menu{grid-template-columns:repeat(4,minmax(0,1fr))}.menu .btn.red.play{grid-column:span 2}}
 .menu .btn{flex-direction:column;min-height:86px;font-size:17px;border-radius:18px}
 .menu .btn.play{grid-column:span 1}
 .menu svg{width:28px;height:28px}
@@ -305,6 +305,26 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .item canvas,.item .glyph{background:radial-gradient(circle,rgba(255,230,180,.16),transparent 70%)}
 .ach .medal{background:rgba(0,0,0,.3);border:2px dashed rgba(242,193,78,.35)}
 .ach.got .medal{background:radial-gradient(circle at 35% 30%,#fff3c4,#e2b23a 55%,#8a6414);border:2px solid #fff6}
+.deckstrip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;margin:14px 0 0}
+.deckstrip .dsl{display:flex;flex-direction:column;min-width:110px}.deckstrip .dsl small{opacity:.8;font-size:13px}
+.deckstrip .dmini{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+.deckstrip canvas,.deckstrip .emp{width:56px;height:56px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(242,193,78,.35)}
+.deckstrip .emp{display:block;border:2px dashed rgba(255,255,255,.28);background:transparent}
+.deckbox{padding:16px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.dslot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:178px;padding:10px 6px 8px;border-radius:14px;color:inherit;font:inherit;cursor:pointer}
+.dslot canvas{width:104px;height:104px}.dslot b{font-size:16px}.dslot .rm{font-size:12px;opacity:.75}
+.dslot.empty{border:2px dashed rgba(255,255,255,.3);background:rgba(0,0,0,.12);cursor:default;opacity:.85}.dslot.empty b{font-size:18px}.dslot.empty small{font-size:12px;opacity:.8}
+.deckinfo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 10px}.dtip{font-weight:700}
+.deckbtns{display:flex;gap:10px;flex-wrap:wrap}
+.pgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 9px;border-radius:14px;color:inherit;font:inherit;text-align:center;cursor:pointer}
+.pcard canvas{width:88px;height:88px}.pcard b{font-size:15px}
+.pcard.in{outline:3px solid #f2c14e;outline-offset:-2px;box-shadow:0 0 16px rgba(242,193,78,.45)}
+.pcard .badge{position:absolute;right:6px;top:6px;background:#f2c14e;color:#3a2200;font-weight:900;font-size:11px;border-radius:99px;padding:2px 8px}
+.pcard.locked{cursor:default;opacity:.75}.pcard.locked canvas{filter:brightness(0) opacity(.45)}.pcard.locked small{font-size:12px;opacity:.85}
+.tags2{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.tags2 span{font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.14)}
+@media(max-width:700px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.dslot{min-height:150px}.dslot canvas{width:80px;height:80px}.pgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}}
 </style>
 </head>
 <body>
@@ -322,7 +342,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M9.5 7.5v9l7.5-4.5z" fill="#c8102e"/></symbol>
   <symbol id="bag" viewBox="0 0 24 24"><image href="art/icons/bag.webp?v=2" x="-1" y="-1" width="26" height="26"/></symbol>
   <symbol id="pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></symbol>
-  <symbol id="team" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.4" fill="#f2c14e"/><circle cx="16.5" cy="8.5" r="3" fill="#9fdcff"/><path d="M2 20c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5z" fill="#e0283f"/><path d="M11.5 20c.3-3.6 2.4-5.6 5-5.6S21.7 16.4 22 20z" fill="#22a35a"/></symbol>
+  <symbol id="cards" viewBox="0 0 24 24"><rect x="2.5" y="5" width="11" height="15" rx="2.2" fill="#22a35a" transform="rotate(-12 8 12.5)"/><rect x="10" y="3.5" width="11" height="15" rx="2.2" fill="#e0283f" transform="rotate(10 15.5 11)"/><path d="M15.6 7.6l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.2 1.3.4-2.5-1.8-1.8 2.5-.3z" fill="#f2c14e"/></symbol><symbol id="team" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.4" fill="#f2c14e"/><circle cx="16.5" cy="8.5" r="3" fill="#9fdcff"/><path d="M2 20c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5z" fill="#e0283f"/><path d="M11.5 20c.3-3.6 2.4-5.6 5-5.6S21.7 16.4 22 20z" fill="#22a35a"/></symbol>
   <symbol id="map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#9fd3b6"/><path d="M9 4v14M15 6v14" stroke="#0d3a2b" stroke-width="1.4"/><path d="M5 14c3-1 4 1 7-1s4-4 7-3" fill="none" stroke="#c8102e" stroke-width="1.8" stroke-dasharray="2 2"/></symbol>
  </defs>
 </svg>
@@ -346,6 +366,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div id="cont"></div>
   <div class="menu">
    <button class="btn red play" data-act="play"><svg><use href="#play"/></svg>Play</button>
+   <button class="btn" data-act="deck"><svg><use href="#cards"/></svg>Deck</button>
    <button class="btn" data-act="shop"><svg><use href="#bag"/></svg>Shop</button>
    <button class="btn" data-act="trophies"><svg><use href="#trophy"/></svg>Trophies</button>
    <button class="btn" data-act="help"><svg><use href="#book"/></svg>How to play</button>
@@ -363,6 +384,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  <section class="scr" id="s-maps">
   <div class="topbar"><div><h2>Choose a battlefield</h2><p class="sub">Classic: survive 30 waves to save Christmas. Endless: the waves never stop. Krampus comes every 10 waves, and the Snow Queen on 15, 25, 35 and on.</p></div><button class="btn ghost" data-act="menu">Back</button></div>
   <div class="grid" id="maplist"></div>
+  <div class="card deckstrip" id="mapdeck"></div>
   <div class="startrow">
    <div><b style="display:block;margin-bottom:6px">Difficulty</b><div class="seg" id="diffseg"></div></div>
    <div><b style="display:block;margin-bottom:6px">Mode</b><div class="seg" id="modeseg"></div></div>
@@ -392,12 +414,24 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    </div>
    <aside class="side">
     <div class="ctrls"><button class="btn red wide" data-act="wave" id="b-wave">Start wave 1</button></div>
-    <div class="card"><h3>Buy players</h3><div class="shelf" id="shelf"></div><p class="hint" style="margin-top:8px">Pick a player, then tap the snow. <span id="shelfhint"></span></p></div>
+    <div class="card"><h3>Your deck</h3><div class="shelf" id="shelf"></div><p class="hint" style="margin-top:8px">Pick a player, then tap the snow. <span id="shelfhint"></span></p></div>
     <div class="card" id="selcard" hidden></div>
     <div class="card" id="teamcard" hidden><h3>Your team</h3><div id="teamlist"></div><p class="hint" style="margin-top:6px" id="teamhint"></p></div>
     <div class="card"><h3>Power-ups</h3><div class="pw" id="pwbox"></div></div>
    </aside>
   </div>
+ </section>
+
+ <!-- DECK -->
+ <section class="scr" id="s-deck">
+  <div class="topbar"><div><h2>Your deck <span class="chip" style="--rc:#f2c14e" id="deckcount">0/5</span></h2><p class="sub">Pick 5 players to bring into battle. Only the players in your deck are on your shelf during a battle.</p></div><button class="btn red" data-act="deckback">Done</button></div>
+  <div class="card deckbox">
+   <div class="slots" id="deckslots"></div>
+   <div class="deckinfo" id="deckinfo"></div>
+   <div class="deckbtns"><button class="btn" data-act="deckauto">Auto-pick</button><button class="btn ghost" data-act="deckclear">Clear deck</button></div>
+  </div>
+  <h3 style="margin:18px 0 8px">Your players <small class="hint" id="deckfound"></small></h3>
+  <div class="pgrid" id="deckpool"></div>
  </section>
 
  <!-- MULTIPLAYER -->
@@ -476,6 +510,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <ul class="how">
      <li><b>Christmas Coins</b> are your in-battle money. You start with some, earn more for every enemy defeated and every wave cleared, and spend them to buy players.</li>
      <li><b>Candy canes</b> are kept between games. Earn them by clearing waves and winning, then open <b>mystery presents</b> in the Shop. Each one holds a random player, charm, map, Santa suit or snowfall style.</li><li>You start with only the <b>Reindeer</b> and <b>Christmas Tree</b>. Every other player, including Santa, has to be found in a present. Only players you own appear in battle.</li><li><b>Charms</b> you find give permanent bonuses that are always on.</li>
+     <li><b>Your deck:</b> you bring 5 players into each battle. Pick them with the <b>Deck</b> button on the menu or the map screen. New players you find go into your deck if there is room.</li>
      <li>Select a placed player to <b>upgrade</b> it (up to level 4), change who it <b>targets</b>, or <b>sell</b> it.</li>
      <li>Each enemy that escapes costs lives. Frost Trolls cost 2, Yetis 3, Krampus 6.</li>
      <li>Armoured enemies shrug off small hits. Bring Trees, Cannons, Nutcrackers or the Star Topper.</li>
@@ -675,7 +710,7 @@ const ACH=[
 ];
 
 /* ---------- save ---------- */
-const DEF={canes:150,col:{},upg:{coins:0,lives:0,dmg:0,range:0,sell:0},pw:{storm:1,bomb:1,rain:0},skin:'classic',snowst:'classic',best:{},bestEnd:{},won:{},shards:{},gold:{},mode:'classic',tutDone:0,wins:{},prestige:0,stars:{},daily:{last:'',streak:0},title:'',st:{kills:0,waves:0,games:0,wins:0,bosses:0,placed:0,spent:0,earned:0,opened:0},ach:{},diff:'normal',map:'village',set:{cb:0,track:'auto',music:.3,sfx:.6,ranges:0,snow:1,nums:1,shake:1,auto:0,fx:1}};
+const DEF={canes:150,deck:null,col:{},upg:{coins:0,lives:0,dmg:0,range:0,sell:0},pw:{storm:1,bomb:1,rain:0},skin:'classic',snowst:'classic',best:{},bestEnd:{},won:{},shards:{},gold:{},mode:'classic',tutDone:0,wins:{},prestige:0,stars:{},daily:{last:'',streak:0},title:'',st:{kills:0,waves:0,games:0,wins:0,bosses:0,placed:0,spent:0,earned:0,opened:0},ach:{},diff:'normal',map:'village',set:{cb:0,track:'auto',music:.3,sfx:.6,ranges:0,snow:1,nums:1,shake:1,auto:0,fx:1}};
 let S;
 const merge=(a,b)=>{for(const k in b){if(b[k]&&typeof b[k]=='object'&&a[k]&&typeof a[k]=='object')merge(a[k],b[k]);else a[k]=b[k]}return a};
 const SAVEKEY='xmascoins-v2';
@@ -1204,7 +1239,7 @@ function paintMinis(root){(root||document).querySelectorAll('canvas[data-mini],c
 /* ---------- screens ---------- */
 let cur='menu',prev='menu';
 function go(id){if(id=='game'&&(!G||G.over))id='maps';if(id!='settings'&&id!='shop')prev=id;if(cur=='game'&&id!='game'&&G&&!G.over)G.paused=true;cur=id;$$('.scr').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));
- if(id=='maps')renderMaps();if(id=='shop')renderShop();if(id=='trophies')renderTrophies();if(id=='settings')renderSettings();if(id=='help')renderHelp();if(id=='mp')renderMP();if(id=='menu')renderTags();
+ if(id=='maps')renderMaps();if(id=='shop')renderShop();if(id=='trophies')renderTrophies();if(id=='settings')renderSettings();if(id=='help')renderHelp();if(id=='mp')renderMP();if(id=='deck')renderDeck();if(id=='menu')renderTags();
  window.scrollTo({top:0});bank()}
 function bank(){$('#canes').textContent=fmt(S.canes);const tp=$('#titlepill');if(tp)tp.textContent=(S.prestige?'P'+S.prestige+' · ':'')+titleName()}
 const titleName=()=>{const t=TITLES.find(x=>x[0]==S.title&&(x[0]==''||S.ach[x[0]]));return t?t[1]:TITLES[0][1]};
@@ -1226,7 +1261,7 @@ function claimDaily(){if(!dailyReady())return;const st=nextStreak(),day=(st-1)%7
 function renderTags(){const r=S.run,el=$('#cont');const dg=dailyReady()?`<div class="card cont daily"><div class="gift sm" aria-hidden="true" style="width:70px">${giftSvg(nextStreak()%7==0?'golden':'normal')}</div><div><b style="font-size:18px">Your daily gift is ready</b><small>Day ${nextStreak()} streak · a free present every day you play</small></div><button class="btn gold big" data-act="claimdaily">${ico('gift')} Open it</button></div>`:'';if(r&&MAPS[r.map]){el.innerHTML=dg+`<div class="card cont"><canvas data-cmap="${r.map}" width="240" height="150"></canvas><div><b style="font-size:18px">Continue your battle</b><small>${MAPS[r.map].n} · ${DIFF[r.diff].n}${r.endless?' · Endless':''} · wave ${r.wave}${r.endless?'':' of 30'} cleared · ${r.lives} lives · ${r.tw.length} players</small></div><button class="btn red big" data-act="continue">${ico('play')} Continue</button></div>`;const cv2=el.querySelector('canvas');cv2.getContext('2d').drawImage(getBg(r.map,1),0,0,240,150)}else el.innerHTML=dg;paintMinis(el);const s=S.col['p:santa'];$('#tag-santa').textContent=s?'Legendary · 900 Christmas Coins':'Legendary · find him in a present';paintMinis($('#s-menu'))}
 
 /* map select */
-function renderMaps(){$('#runwarn').textContent=S.run?`Starting a new game replaces your saved battle on ${MAPS[S.run.map].n} (wave ${S.run.wave}).`:'';if(!owns('m:'+S.map))S.map='village';const L=$('#maplist');L.innerHTML=Object.entries(MAPS).map(([k,m])=>{const own=owns('m:'+k);return `<div class="card mapcard ${S.map==k?'sel':''}"><canvas data-map="${k}" width="480" height="300"></canvas><div class="in"><h3>${m.n} <span class="chip" style="--rc:#9fd3b6">Map ${MAPORDER.indexOf(k)+1}</span></h3><p>${m.d}</p><div class="mstars">${['easy','normal','hard'].map(d=>{const n=S.stars[k+'|'+d]||0;return `<span>${DIFF[d].n} <b>${'★'.repeat(n)}<u>${'★'.repeat(3-n)}</u></b></span>`}).join('')}</div><p>Best: ${S.best[k]?'wave '+S.best[k]:'—'}${winsOf(k)?' · Won '+winsOf(k)+'x':''} · Endless best: ${S.bestEnd[k]?'wave '+S.bestEnd[k]:'—'}</p>${own?`<button class="btn ${S.map==k?'gold':''}" data-act="map:${k}">${S.map==k?'Selected':'Select'}</button>`:(()=>{const[req,need]=MAPREQ[k],have=Math.min(need,winsOf(req));return `<div class="lockreq"><b>Locked.</b> Win ${MAPS[req].n}${need>1?' '+need+' times':''} on any difficulty to unlock.${need>1?`<div class="pips" style="margin-top:6px">${Array.from({length:need},(_,i)=>`<i class="${i<have?'on':''}"></i>`).join('')}</div><small>${have} of ${need} wins</small>`:''}</div>`})()}</div></div>`}).join('');
+function renderMaps(){{const md=$('#mapdeck');if(md){md.innerHTML=deckStrip();paintMinis(md)}}$('#runwarn').textContent=S.run?`Starting a new game replaces your saved battle on ${MAPS[S.run.map].n} (wave ${S.run.wave}).`:'';if(!owns('m:'+S.map))S.map='village';const L=$('#maplist');L.innerHTML=Object.entries(MAPS).map(([k,m])=>{const own=owns('m:'+k);return `<div class="card mapcard ${S.map==k?'sel':''}"><canvas data-map="${k}" width="480" height="300"></canvas><div class="in"><h3>${m.n} <span class="chip" style="--rc:#9fd3b6">Map ${MAPORDER.indexOf(k)+1}</span></h3><p>${m.d}</p><div class="mstars">${['easy','normal','hard'].map(d=>{const n=S.stars[k+'|'+d]||0;return `<span>${DIFF[d].n} <b>${'★'.repeat(n)}<u>${'★'.repeat(3-n)}</u></b></span>`}).join('')}</div><p>Best: ${S.best[k]?'wave '+S.best[k]:'—'}${winsOf(k)?' · Won '+winsOf(k)+'x':''} · Endless best: ${S.bestEnd[k]?'wave '+S.bestEnd[k]:'—'}</p>${own?`<button class="btn ${S.map==k?'gold':''}" data-act="map:${k}">${S.map==k?'Selected':'Select'}</button>`:(()=>{const[req,need]=MAPREQ[k],have=Math.min(need,winsOf(req));return `<div class="lockreq"><b>Locked.</b> Win ${MAPS[req].n}${need>1?' '+need+' times':''} on any difficulty to unlock.${need>1?`<div class="pips" style="margin-top:6px">${Array.from({length:need},(_,i)=>`<i class="${i<have?'on':''}"></i>`).join('')}</div><small>${have} of ${need} wins</small>`:''}</div>`})()}</div></div>`}).join('');
  L.querySelectorAll('canvas[data-map]').forEach(cv=>{const c=cv.getContext('2d');c.drawImage(getBg(cv.dataset.map,1),0,0,480,300);if(!owns('m:'+cv.dataset.map)){c.fillStyle='rgba(5,20,15,.7)';c.fillRect(0,0,480,300);c.fillStyle='#fff';c.font='900 70px Nunito,sans-serif';c.textAlign='center';c.fillText('?',240,175)}});
  $('#modeseg').innerHTML=[['classic','Classic · 30 waves'],['endless','Endless']].map(([k,n])=>`<button class="${S.mode==k?'on':''}" data-act="gmode:${k}">${n}</button>`).join('');
  $('#diffseg').innerHTML=Object.entries(DIFF).map(([k,d])=>`<button class="${S.diff==k?'on':''}" data-act="diff:${k}">${d.n}</button>`).join('')}
@@ -1262,15 +1297,15 @@ function rollItem(kind){if(kind===true)kind='golden';const sea=SEASONS[kind];con
  const base=ITEMS.filter(i=>sea?i.season==kind:!i.season);let pool=base.filter(i=>i.rar==rar);if(!pool.length)pool=base;return pool[Math.floor(Math.random()*pool.length)]}
 let pending=null;
 function openPresent(kind,btn,free){const cost=free?0:PRICE[kind];if(S.canes<cost){sfx('bad');toast(`Not enough candy canes<small>You need ${fmt(cost-S.canes)} more. Clear waves to earn them.</small>`);if(btn){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake')}return}
- S.canes-=cost;if(SEASONS[kind])ach('seasonal');const it=rollItem(kind),dup=!!S.col[it.id];let refund=0,shard=0;if(dup){const pk=it.id.slice(2);if(it.id[0]=='p'&&!S.gold[pk]){shard=S.shards[pk]=(S.shards[pk]||0)+1;refund=Math.round(RAR[it.rar].dup/2)}else refund=RAR[it.rar].dup;S.canes+=refund}else S.col[it.id]=1;
- S.st.opened++;save();bank();pending={it,dup,refund,kind,shard};sfx('place');
+ S.canes-=cost;if(SEASONS[kind])ach('seasonal');const it=rollItem(kind),dup=!!S.col[it.id];let refund=0,shard=0,ind=0;if(dup){const pk=it.id.slice(2);if(it.id[0]=='p'&&!S.gold[pk]){shard=S.shards[pk]=(S.shards[pk]||0)+1;refund=Math.round(RAR[it.rar].dup/2)}else refund=RAR[it.rar].dup;S.canes+=refund}else{S.col[it.id]=1;if(it.id[0]=='p'){const dk=deckFix();if(dk.length<DECKN&&!dk.includes(it.id.slice(2))){dk.push(it.id.slice(2));ind=1}}}
+ S.st.opened++;save();bank();pending={it,dup,refund,kind,shard,ind};sfx('place');
  modal(`<div class="gift big" id="giftbox" role="button" tabindex="0" data-act="unwrap" aria-label="Open the present">${giftSvg(kind)}</div><h2>${PNAME[kind]}</h2><p>Tap the present to open it!</p>`)}
 function unwrap(){const g=$('#giftbox');if(!g||g.classList.contains('shaking')||!pending)return;g.classList.add('shaking');sfx('wave');
  setTimeout(()=>{g.classList.add('open');sfx('win')},850);
- setTimeout(()=>{const{it,dup,refund,kind,shard}=pending,R=RAR[it.rar],cat=it.id[0];pending=null;
+ setTimeout(()=>{const{it,dup,refund,kind,shard,ind}=pending,R=RAR[it.rar],cat=it.id[0];pending=null;
   modal(`<div class="reveal" style="--rc:${R.c}"><div class="rays"></div><canvas data-item="${it.id}" width="240" height="240"></canvas></div><span class="chip" style="--rc:${R.c}">${R.n} ${CATS[cat]}${it.season?' · Seasonal':''}</span><h2 style="margin-top:6px">${it.n}</h2><p>${it.d}</p>
-  ${dup?`<p class="dup">${shard?`Duplicate! +1 fusion shard (${Math.min(shard,3)}/3) and +${refund} candy canes.${shard>=3?' Ready to fuse into Gold in your Collection!':''}`:`You already had this. +${refund} candy canes back.`}</p>`:`<p class="newb">New! ${cat=='p'?'Now available in battle.':cat=='m'?'Pick it on the map screen.':cat=='c'?'Its bonus is always on.':'Equip it in your Collection.'}</p>`}
-  <div class="col"><button class="btn red" data-act="open:${kind}">${ico('cane')} Open another · ${PRICE[kind]}</button>${!dup&&cat=='s'?`<button class="btn" data-act="skin:${it.id.slice(2)}">Wear it now</button>`:''}${!dup&&cat=='w'?`<button class="btn" data-act="snowst:${it.id.slice(2)}">Use it now</button>`:''}<button class="btn ghost" data-act="closeshop">Done</button></div>`);
+  ${dup?`<p class="dup">${shard?`Duplicate! +1 fusion shard (${Math.min(shard,3)}/3) and +${refund} candy canes.${shard>=3?' Ready to fuse into Gold in your Collection!':''}`:`You already had this. +${refund} candy canes back.`}</p>`:`<p class="newb">New! ${cat=='p'?(ind?'Added to your deck, ready for battle.':'Put it in your deck to use it in battle.'):cat=='m'?'Pick it on the map screen.':cat=='c'?'Its bonus is always on.':'Equip it in your Collection.'}</p>`}
+  <div class="col"><button class="btn red" data-act="open:${kind}">${ico('cane')} Open another · ${PRICE[kind]}</button>${!dup&&cat=='p'&&!ind?`<button class="btn" data-act="deck">${ico('cards')}Open my deck</button>`:''}${!dup&&cat=='s'?`<button class="btn" data-act="skin:${it.id.slice(2)}">Wear it now</button>`:''}${!dup&&cat=='w'?`<button class="btn" data-act="snowst:${it.id.slice(2)}">Use it now</button>`:''}<button class="btn ghost" data-act="closeshop">Done</button></div>`);
   ach('present');if(it.rar=='legendary')ach('legend');const n=foundCount();checkCollection();if(n>=10)ach('col10');if(n>=25)ach('col25');if(n>=ITEMS.length)ach('colall');if(tab)renderShop()},1300)}
 function buy(spec,btn){const[t,k]=spec.split(':');let cost=0,apply;
  if(t=='u'){if(S.upg[k]>=5)return;cost=150*(S.upg[k]+1);apply=()=>S.upg[k]++}
@@ -1313,10 +1348,37 @@ function sizeCv(){DPR=Math.min(2,window.devicePixelRatio||1);cv.width=W*DPR;cv.h
 sizeCv();
 let G=null,eid=0,B=bonus();
 const snow=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,v:20+Math.random()*40,p:Math.random()*TAU}));
-const myPlayers=()=>ORDER.filter(k=>owns('p:'+k)).sort((a,b)=>TW[a].cost-TW[b].cost);
+const DECKN=5;let deckFrom='menu';
+const ownedPlayers=()=>ORDER.filter(k=>owns('p:'+k)).sort((a,b)=>TW[a].cost-TW[b].cost);
+const rarRank=k=>Object.keys(RAR).indexOf(TW[k].rar);
+function autoDeck(){const o=ownedPlayers();if(o.length<=DECKN)return o.slice();const cheap=o.slice(0,2),rest=o.slice(2).sort((a,b)=>rarRank(b)-rarRank(a)||TW[b].cost-TW[a].cost);return[...cheap,...rest.slice(0,DECKN-2)].sort((a,b)=>TW[a].cost-TW[b].cost)}
+function deckFix(fill){let d=Array.isArray(S.deck)?S.deck.filter((k,i,a)=>TW[k]&&owns('p:'+k)&&a.indexOf(k)==i).slice(0,DECKN):null;if(!d||(fill&&!d.length))d=autoDeck();S.deck=d;return d}
+const myPlayers=()=>deckFix(true).slice();
+function roleTags(k){const b=TW[k],r=[];if(b.eco)r.push('Makes coins');if(b.buff||b.rbuff)r.push('Helps team');if(b.aura)r.push('Hits all around');if(b.beam)r.push('Laser');if(b.claw)r.push('Close range');if(b.chain)r.push('Chains');if(b.spl&&!b.claw)r.push('Splash');if(b.pierce)r.push('Beats armour');if(b.slow)r.push('Slows');if(b.stun)r.push('Stuns');if(b.burn)r.push('Burns');if(b.knock)r.push('Pushes back');if(k=='santa')r.push('Mega gifts');if(!r.length)r.push('Shooter');return r.slice(0,2)}
+const startCoins=()=>Math.round((350+bonus().coins)*(DIFF[S.diff]||Object.values(DIFF)[0]).coins);
+function deckStrip(){const d=deckFix();return `<div class="dsl"><b>Your deck</b><small>${d.length?d.length+'/'+DECKN+' players':'Empty, so we will pick for you'}</small></div><div class="dmini">${[0,1,2,3,4].map(i=>d[i]?`<canvas data-mini="${d[i]}" width="96" height="96" title="${esc(TW[d[i]].n)}"></canvas>`:'<span class="emp"></span>').join('')}</div><button class="btn" data-act="deck">${ico('cards')}Edit deck</button>`}
+function renderDeck(){const d=deckFix(),own=ownedPlayers();
+ $('#deckcount').textContent=d.length+'/'+DECKN;
+ $('#deckslots').innerHTML=[0,1,2,3,4].map(i=>{const k=d[i];return k?`<button class="tb dslot" data-act="deckrm:${k}" title="Take ${esc(TW[k].n)} out of your deck"><span class="key">${i+1}</span><canvas data-mini="${k}" width="110" height="110"></canvas><b>${esc(TW[k].n)}</b><span class="cost">${ico('coin')}${TW[k].cost}</span><small class="rm">Tap to take out</small></button>`:`<div class="dslot empty"><span class="key">${i+1}</span><b>Empty</b><small>Pick a player below</small></div>`}).join('');
+ const sc=startCoins(),cheap=d.length?Math.min(...d.map(k=>TW[k].cost)):0,free=Math.min(DECKN,own.length)-d.length;let tip;
+ if(!d.length)tip='Your deck is empty. Pick up to 5 players, or we will pick for you when the battle starts.';
+ else if(cheap>sc)tip=`Careful: you start with about ${sc} coins, but your cheapest player costs ${cheap}. Add a cheaper player so you can buy one right away.`;
+ else if(free>0)tip=`You have ${free} empty slot${free>1?'s':''}. Fill ${free>1?'them':'it'} for more choices in battle.`;
+ else if(!d.some(k=>TW[k].spl||TW[k].aura||TW[k].chain))tip='Tip: add a player that hits groups (Splash, Chains or Hits all around) for the big waves.';
+ else if(!d.some(k=>TW[k].pierce||TW[k].spl&&TW[k].cost>=280))tip='Tip: armoured enemies shrug off small hits. A player that beats armour helps.';
+ else if(!d.some(k=>TW[k].slow||TW[k].stun||TW[k].knock))tip='Tip: a player that slows, stuns or pushes back buys you time.';
+ else tip='Great deck! Good luck out there.';
+ $('#deckinfo').innerHTML=`<span class="pill">${ico('coin')}You start with about ${sc}</span><span class="dtip">${tip}</span>`;
+ $('#deckfound').textContent=`· ${own.length} of ${ORDER.length} found`;
+ $('#deckpool').innerHTML=ORDER.slice().sort((a,b)=>TW[a].cost-TW[b].cost).map(k=>{const b=TW[k],R=RAR[b.rar],inn=d.includes(k);
+  if(!owns('p:'+k))return `<div class="tb pcard locked"><canvas data-mini="${k}" width="96" height="96"></canvas><b>${esc(b.n)}</b><span class="chip" style="--rc:${R.c}">${R.n}</span><small>Find it in a present</small></div>`;
+  return `<button class="tb pcard ${inn?'in':''}" data-act="${inn?'deckrm':'deckadd'}:${k}" aria-pressed="${inn}" title="${esc(b.d)}">${inn?'<span class="badge">In deck</span>':''}<canvas data-mini="${k}" width="96" height="96"></canvas><b>${esc(b.n)}</b><span class="cost">${ico('coin')}${b.cost}</span><span class="tags2">${roleTags(k).map(t=>`<span>${t}</span>`).join('')}</span></button>`}).join('');
+ paintMinis($('#s-deck'))}
+function deckAdd(k){const d=deckFix();if(d.includes(k)||!owns('p:'+k))return;if(d.length>=DECKN){sfx('bad');toast('Your deck is full<small>Tap a player in your deck to take it out first.</small>');return}d.push(k);save();sfx('place');renderDeck()}
+function deckRm(k){S.deck=deckFix().filter(x=>x!=k);save();renderDeck()}
 
 let NEXT=null;
-function newGame(resume){const nx=NEXT;NEXT=null;const run=!nx&&resume&&S.run;if(nx&&nx.map){S.map=nx.map;S.diff=nx.diff;S.mode='classic'}if(run){S.map=run.map;S.diff=run.diff;S.mode=run.endless?'endless':'classic'}if(!(nx&&nx.online)&&!owns('m:'+S.map))S.map='village';B=bonus();const m=MAPS[S.map],d=DIFF[S.diff];
+function newGame(resume){if(!deckFix().length){S.deck=autoDeck();save()}const nx=NEXT;NEXT=null;const run=!nx&&resume&&S.run;if(nx&&nx.map){S.map=nx.map;S.diff=nx.diff;S.mode='classic'}if(run){S.map=run.map;S.diff=run.diff;S.mode=run.endless?'endless':'classic'}if(!(nx&&nx.online)&&!owns('m:'+S.map))S.map='village';B=bonus();const m=MAPS[S.map],d=DIFF[S.diff];
  const pis=mapPIs(m);G={map:S.map,m,pis,pi:pis[0],spawnN:0,lamps:decor(S.map).filter(o=>o.type=='lamp'),d,diff:S.diff,coins:Math.round((350+B.coins)*d.coins),lives:Math.round((20+B.lives)*d.lives),wave:0,tw:[],en:[],pr:[],pa:[],tx:[],bm:[],q:[],qt:0,active:false,speed:1,paused:false,sel:null,build:null,mode:null,time:0,shake:0,stormT:0,cd:{storm:0,bomb:0,rain:0},autoT:0,banner:null,mx:-99,my:-99,over:false,lost:0,kills:0,placed:0,spent:0,canes:0,endless:S.mode=='endless',rushT:0,sleigh:null,wintT:0,wintD:0,acts:[]};
  G.mp=!!(nx&&nx.online);G.share=nx&&nx.share||null;G.lp=null;if(G.share){G.me=nx.me;G.wal={};G.cols={};G.nicks={};G.evs=[];G.evn=0;(nx.team||[]).forEach((p,i)=>{G.cols[p.peer]=PCOLS[i%PCOLS.length];G.nicks[p.peer]=p.nick;if(p.peer!==G.me)G.wal[p.peer]=G.coins})}if(nx&&nx.local){const c0=Math.round(G.coins*.65);G.lp=[{n:nx.n1,col:'#e0283f',coins:c0,kills:0},{n:nx.n2,col:'#2fa3e0',coins:c0,kills:0}];G.cur=0;G.coins=c0}
  G.startLives=G.lives;if(run){G.startLives=run.startLives||G.lives;Object.assign(G,{wave:run.wave,coins:run.coins,lives:run.lives,lost:run.lost,kills:run.kills,placed:run.placed,spent:run.spent,canes:run.canes});G.tw=run.tw.map(t=>({...t,cd:0,rec:0,ang:0,shots:0,buff:0,abT:0,frz:0,charge:0}))}else S.st.games++;
@@ -1347,7 +1409,7 @@ function tstat(t,lv,path){lv=lv||t.lv;if(path===undefined)path=t.path;const b=TW
 const upCost=t=>Math.round(TW[t.k].cost*(.6+.25*t.lv));
 const sellVal=t=>Math.round(t.spent*Math.min(.95,.6+B.sell));
 function canPlace(k,x,y){if(x<18||x>W-18||y<22||y>H-14)return false;if(dPaths(G.pis,x,y)<34)return false;if(G.tw.some(t=>Math.hypot(t.x-x,t.y-y)<34))return false;return true}
-function place(k,x,y){const d=TW[k];if(!G.actor&&!owns('p:'+k))return;if(G.coins<d.cost){if(!G.actor)sfx('bad');return}if(!canPlace(k,x,y)){if(!G.actor)sfx('bad');return}
+function place(k,x,y){const d=TW[k];if(!G.actor&&!owns('p:'+k))return;if(!G.actor&&!myPlayers().includes(k))return;if(G.coins<d.cost){if(!G.actor)sfx('bad');return}if(!canPlace(k,x,y)){if(!G.actor)sfx('bad');return}
  if(G.share=='guest'){mpAct(['pl',k,Math.round(x),Math.round(y)]);sfx('place');if(G.coins-d.cost<d.cost)G.build=null;renderShelf();return}
  G.coins-=d.cost;G.spent+=d.cost;S.st.spent+=d.cost;G.placed++;S.st.placed++;
  const t={id:++TID,owner:G.lp?G.cur:G.share?(G.actor||G.me):null,k,x,y,lv:1,cd:0,rec:0,ang:0,mode:d.mode||'first',kills:0,shots:0,spent:d.cost,buff:0,abT:0,frz:0,charge:0,path:null};G.tw.push(t);sfx('place');burst(x,y,'#fff',14);
@@ -1542,7 +1604,7 @@ function hud(){const h=[G.lives,G.coins,G.wave,G.active,G.speed,G.cd.storm>0,G.c
  const ub=$('#upbtn');if(ub&&G.sel)ub.disabled=G.sel.lv>=4||G.coins<upCost(G.sel);if(G.sel){$$('#selcard .path,#mbar .path').forEach(b=>b.disabled=G.coins<upCost(G.sel));const mu=$('#mupbtn');if(mu)mu.disabled=G.coins<upCost(G.sel)}
  $$('#pwbox .btn').forEach(b=>{const k=b.dataset.k;b.disabled=S.pw[k]<=0||G.cd[k]>0;b.classList.toggle('gold',k=='bomb'&&G.mode=='bomb')})}
 function renderShelf(){const list=myPlayers();$('#shelf').innerHTML=list.map((k,i)=>{const d=TW[k];return `<button class="tb ${G&&G.build==k?'on':''}" data-act="build:${k}" data-k="${k}" title="${d.n}: ${d.d}">${i<9?`<span class="key">${i+1}</span>`:''}<canvas data-mini="${k}" width="96" height="96"></canvas><b>${d.n}</b><span class="cost">${ico('coin')}${d.cost}</span></button>`}).join('');
- const missing=ORDER.length-list.length;$('#shelfhint').innerHTML=missing?`${missing} more players are hiding in presents. Keys <kbd>1</kbd>–<kbd>${Math.min(9,list.length)}</kbd>.`:`You've found every player! Keys <kbd>1</kbd>–<kbd>9</kbd>.`;
+ $('#shelfhint').innerHTML=`Keys <kbd>1</kbd>–<kbd>${list.length}</kbd>. Change your deck from the menu before a battle.`;
  paintMinis($('#shelf'));lastHud=''}
 function renderSel(){const el=$('#selcard'),t=G&&G.sel;if(!t){el.hidden=true;renderMbar();return}el.hidden=false;const d=TW[t.k],st=tstat(t),nx=t.lv<4&&t.lv!=2?tstat(t,t.lv+1):null;
  const row=(n,a,b,f)=>`<div><dt>${n}</dt><dd>${f(a)}${b!=null&&f(b)!=f(a)?` <i>→ ${f(b)}</i>`:''}</dd></div>`;
@@ -1608,6 +1670,12 @@ function act(a,btn){const[k,v,w]=a.split(':');
   case 'gmode':S.mode=v;save();renderMaps();break;
   case 'fuse':if((S.shards[v]||0)>=3&&!S.gold[v]){S.shards[v]-=3;S.gold[v]=1;save();sfx('win');ach('gold');checkCollection();modal(`<div class="reveal" style="--rc:#f2c14e"><div class="rays"></div><canvas data-item="p:${v}" width="240" height="240"></canvas></div><span class="chip" style="--rc:#f2c14e">Fusion complete</span><h2 style="margin-top:6px">Gold ${TW[v].n}</h2><p>+30% damage and +10% range, in every battle from now on.</p><div class="col"><button class="btn gold" data-act="closeshop">Awesome!</button></div>`)}break;
   case 'tutorial':startTut();break;
+  case 'deck':unmodal();if(cur!='deck')deckFrom=cur;go('deck');break;
+  case 'deckback':go(deckFrom&&deckFrom!='deck'?deckFrom:'menu');break;
+  case 'deckadd':deckAdd(v);break;
+  case 'deckrm':deckRm(v);break;
+  case 'deckauto':S.deck=autoDeck();save();renderDeck();break;
+  case 'deckclear':S.deck=[];save();renderDeck();break;
   case 'mp':unmodal();go('mp');break;
   case 'mpcreate':mpCreate();break;
   case 'mpjoin':mpEnter($('#mp-code').value,false);break;
@@ -1708,10 +1776,11 @@ async function mpLeave(){if(NR){try{await NR.leave()}catch(e){}}NR=null;MP.code=
 function renderLobby(){const el=$('#mp-lobby'),l=mpList(),h=mpHost(),me=mpMe(),amHost=MP.host;
  const hp=h&&h.presence||{};const mapK=amHost?(owns('m:'+S.map)?S.map:'village'):hp.map,diffK=amHost?S.diff:hp.diff;const styleK=amHost?(S.mpStyle||'share'):(hp.style||'share');
  el.innerHTML=`<p class="hint" style="margin:0">Room code</p><div class="mpcode">${esc((MP.code||'').toUpperCase())}</div>
+ <div class="card deckstrip">${deckStrip()}</div>
  <div class="plist">${l.map(p=>`<div><span>${esc((p.presence&&p.presence.nick)||'Elf')}${p.sameTab?' (you)':''}</span><small>${p.presence&&p.presence.host?'Host':p.presence&&p.presence.phase=='play'?'Playing':'Ready'}</small></div>`).join('')||'<div>Connecting...</div>'}</div>
  ${amHost?`<b>Map</b><div class="seg" style="margin:6px 0 10px">${MAPORDER.filter(k=>owns('m:'+k)).map(k=>`<button class="${mapK==k?'on':''}" data-act="mpopt:map:${k}">${esc(MAPS[k].n)}</button>`).join('')}</div><b>Difficulty</b><div class="seg" style="margin:6px 0 12px">${Object.keys(DIFF).map(k=>`<button class="${diffK==k?'on':''}" data-act="mpopt:diff:${k}">${DIFF[k].n}</button>`).join('')}</div><b>How to play</b><div class="seg" style="margin:6px 0 4px"><button class="${styleK=='share'?'on':''}" data-act="mpopt:style:share">Same board</button><button class="${styleK=='race'?'on':''}" data-act="mpopt:style:race">Own boards</button></div><p class="hint" style="margin:0 0 12px">${styleK=='share'?'Everyone defends one map together: shared lives, your own coins.':'Everyone plays their own copy of the map and can send gifts.'}</p>
  <div class="row2"><button class="btn red big" data-act="mpstart" ${l.length<2?'disabled':''}>Start co-op game</button><button class="btn ghost" data-act="mpleave">Leave</button></div>${l.length<2?'<p class="hint">Waiting for at least one friend to join...</p>':''}`
- :`<p>${h?`Host's pick: <b>${esc(MAPS[mapK]?MAPS[mapK].n:'')}</b>, <b>${esc(DIFF[diffK]?DIFF[diffK].n:'')}</b>. ${styleK=='share'?'Everyone on the same board.':'Everyone on their own board.'} Waiting for the host to start...`:'The host has left. Leave and create a new game.'}</p><button class="btn ghost" data-act="mpleave">Leave</button>`}`}
+ :`<p>${h?`Host's pick: <b>${esc(MAPS[mapK]?MAPS[mapK].n:'')}</b>, <b>${esc(DIFF[diffK]?DIFF[diffK].n:'')}</b>. ${styleK=='share'?'Everyone on the same board.':'Everyone on their own board.'} Waiting for the host to start...`:'The host has left. Leave and create a new game.'}</p><button class="btn ghost" data-act="mpleave">Leave</button>`}`;paintMinis(el)}
 function mpStart(){if(!MP.host||!NR)return;const gid=genCode()+genCode(),mapK=owns('m:'+S.map)?S.map:'village',style=S.mpStyle||'share';mpPresence({phase:'starting',gid,startAt:Date.now(),map:mapK,diff:S.diff,style,gifts:{},gs:null});mpCountdown(gid,mapK,S.diff,style)}
 function mpCountdown(gid,mapK,diffK,style){if(MP.cd)return;MP.gid=gid;MP.got={};MP.sent={};MP.style=style||'race';MP.acts=[];MP.aseq=0;MP.seen={};MP.gsn=-1;MP.evn=0;if(!MP.host)mpPresence({gid,phase:'starting',gifts:{},acts:[]});let n=3;
  const tick=()=>{if(n>0){modal(`<h2>Get ready!</h2><p>Co-op game on ${esc(MAPS[mapK].n)}, ${DIFF[diffK].n}.</p><div class="mpcode">${n}</div>`);sfx('wave');n--;MP.cd=setTimeout(tick,1000)}else{MP.cd=null;unmodal();const me=mpMe();NEXT={online:true,map:mapK,diff:diffK,share:MP.style=='share'?(MP.host?'host':'guest'):null,me:me&&me.peer,team:mpTeam().map(p=>({peer:p.peer,nick:p.presence.nick||'Elf'})).sort((a,b)=>(b.peer===(mpHost()||{}).peer)-(a.peer===(mpHost()||{}).peer))};newGame();mpPresence({phase:'play'});if(!S.set.auto){G.autoT=0}renderTeam()}};tick()}
@@ -1734,7 +1803,7 @@ document.addEventListener('change',e=>{if(e.target.id=='mp-nick'){S.nick=e.targe
 let TUT=null;
 const TSTEPS=[
  {t:'Welcome to Christmas Coins! Enemies walk along this snowy road toward Home. Your job is to stop them.',sel:'.cvbox',next:1},
- {t:'Pick the Reindeer from Buy players. It costs 100 Christmas Coins.',sel:'#shelf .tb[data-k=reindeer]',done:()=>G.build=='reindeer'||G.tw.length>0},
+ {t:'Pick the Reindeer from your deck. It costs 100 Christmas Coins.',sel:'#shelf .tb[data-k=reindeer]',done:()=>G.build=='reindeer'||G.tw.length>0},
  {t:'Now tap the snow right next to the road to place it. A green circle means the spot is good.',sel:'.cvbox',done:()=>G.tw.length>=1},
  {t:'Nice! Place one more player. The Christmas Tree throws ornaments that hit whole groups.',sel:'#shelf',done:()=>G.tw.length>=2},
  {t:'When you are ready, press Start wave.',sel:'#b-wave',done:()=>G.active},
@@ -1742,7 +1811,7 @@ const TSTEPS=[
  {t:'From here you can upgrade or sell. At level 3 you choose a path, and at level 4 you unlock a special ability.',sel:'#selcard',next:1},
  {t:'Clearing waves earns candy canes. Spend them on mystery presents in the Shop to find new players, even Santa! Good luck!',sel:null,next:1,last:1}
 ];
-function startTut(){S.map='village';S.diff='easy';S.mode='classic';save();newGame();TUT={i:0};showTip()}
+function startTut(){{const d=deckFix(true);if(!d.includes('reindeer')){if(d.length>=DECKN)d.pop();d.unshift('reindeer')}}S.map='village';S.diff='easy';S.mode='classic';save();newGame();TUT={i:0};showTip()}
 function showTip(){$$('.tglow').forEach(e=>e.classList.remove('tglow'));if(!TUT)return;const st=TSTEPS[TUT.i];$('#tip').hidden=false;$('#tiptxt').textContent=st.t;$('#tipnext').hidden=!st.next;$('#tipnext').textContent=st.last?'Finish':'Next';if(st.sel){const el=$(st.sel);if(el)el.classList.add('tglow')}}
 function tutNext(){if(!TUT)return;if(TSTEPS[TUT.i].last){endTut(true);return}TUT.i++;showTip()}
 function endTut(done){TUT=null;$('#tip').hidden=true;$$('.tglow').forEach(e=>e.classList.remove('tglow'));S.tutDone=1;save();if(done)ach('tut')}
