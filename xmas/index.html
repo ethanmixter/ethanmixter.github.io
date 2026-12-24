@@ -356,7 +356,25 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .mgover[hidden]{display:none}.mgover img{width:min(190px,26%);flex:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}.mgover>div{max-width:520px}.mgover h3{margin:0 0 6px;font-size:22px}.mgover p{margin:0 0 10px}
 body.mgon{overflow:hidden}
 @media(max-width:700px){.mgover{flex-direction:column;text-align:center;gap:8px;padding:12px}.mgover img{width:90px}.townwrap{border-width:16px}.elfspot{width:15%}}
+.town3d{position:relative;height:min(74vh,700px);min-height:380px;border:28px solid transparent;border-image:url(art/ui/frame.webp?v=2) 56/28px round;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.5);overflow:hidden;touch-action:none;background:#dfe8f0}
+.town3d[hidden],.townwrap[hidden]{display:none}
+.t3canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:none}
+.t3labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.t3sign,.t3bubble{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;font:inherit;white-space:nowrap;will-change:transform}
+.t3sign{display:flex;align-items:center;gap:.35em;padding:.25em .75em;border-radius:10px;font-weight:900;font-size:clamp(11px,1.5vw,17px);color:#fff;background:linear-gradient(#8a5a30,#5a3418);border:2px solid #f2c14e;box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.t3sign .ic{width:1.2em;height:1.2em}.t3sign.glow{background:linear-gradient(#e0283f,#a3101f)}
+.t3bubble{display:flex;flex-direction:column;align-items:center;background:#fffdf5;color:#3a2200;border:0;border-radius:12px;padding:.2em .7em;font-weight:900;font-size:clamp(10px,1.3vw,15px);box-shadow:0 4px 10px rgba(0,0,0,.35);line-height:1.2}
+.t3bubble small{font-weight:800;font-size:.78em;opacity:.8}
+.t3prompt{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;font-size:18px}.t3prompt[hidden]{display:none}
+.t3prompt kbd,.t3hint kbd{display:inline-block;min-width:1.4em;padding:0 .3em;margin:0 .1em;border-radius:5px;background:rgba(255,255,255,.85);color:#3a2200;font:800 .85em/1.4 Nunito,sans-serif;text-align:center}
+.t3hint{position:absolute;left:10px;top:8px;right:10px;z-index:2;pointer-events:none;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+@media(hover:none){.t3hint{display:none}.t3prompt kbd{display:none}}
+.t3joy{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);pointer-events:none;z-index:3}.t3joy[hidden]{display:none}
+.t3joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.75);transform:translate(-50%,-50%)}
+.t3load{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:20px;color:#3a2200;background:#dfe8f0;z-index:4}
+@media(max-width:700px){.town3d{border-width:14px;height:62vh}}
 </style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -390,7 +408,8 @@ body.mgon{overflow:hidden}
 
  <!-- MENU -->
  <section class="scr on" id="s-menu">
-  <div class="townhead"><h1>Christmas Coins</h1><p>Welcome to Elf Town! Tap a building to go there, or visit an elf in each corner to play a mini-game.</p></div>
+  <div class="townhead"><h1>Christmas Coins</h1><p id="townsub">Welcome to Elf Town! Tap a building to go there, or visit an elf in each corner to play a mini-game.</p></div>
+  <div class="town3d" id="town3d" hidden></div>
   <div class="townwrap"><div class="town" id="town"><img class="townbg" src="art/town/town.webp?v=1" alt="Elf Town, a snowy Christmas town seen from above with Santa's Workshop, shops, a giant Christmas tree and an elf in every corner"><div id="townspots"></div></div></div>
   <div id="cont"></div>
   <div class="menu townmenu">
@@ -1969,7 +1988,7 @@ const TOWN=[
  {a:'settings',n:'Settings',b:'Clock Tower',ic:'gear',x:556,y:358,w:72,h:184},
  {a:'towntree',n:'Daily gift',b:'The Town Tree',ic:'gift',x:430,y:210,w:110,h:146}];
 const TELVES=[{k:'toss',x:10,y:62},{k:'catch',x:832,y:96},{k:'sled',x:24,y:436},{k:'lights',x:832,y:452}];
-function renderTown(){const el=$('#townspots');if(!el)return;const st=mgState(),dr=dailyReady();
+function renderTown(){if(window.townApi&&townApi.refreshLabels)townApi.refreshLabels(townApi);const el=$('#townspots');if(!el)return;const st=mgState(),dr=dailyReady();
  el.innerHTML=TOWN.map(o=>{const tr=o.a=='towntree',lab=tr?(dr?'Daily gift!':'Town Tree'):o.n;return `<button class="spot${tr&&dr?' glow':''}" data-act="${o.a}" aria-label="${esc(o.b)}: ${esc(lab)}" title="${esc(o.b)}" style="left:${o.x/9.6}%;top:${o.y/6}%;width:${o.w/9.6}%;height:${o.h/6}%"><span class="sign">${ico(o.ic)}${esc(lab)}</span></button>`}).join('')
  +TELVES.map((e,i)=>{const m=MINI[e.k],left=Math.max(0,MGPAY-st[e.k].paid);return `<button class="elfspot" data-act="mg:${e.k}" aria-label="Play ${esc(m.n)} with ${m.elf} the elf" style="left:${e.x/9.6}%;top:${e.y/6}%;--d:${i*.4}s"><span class="bubble">${esc(m.n)}<small>${left?`${ico('cane')} ${left} prize round${left>1?'s':''} left`:`Best: ${st[e.k].best}`}</small></span><img src="art/town/elf_${e.k}.webp?v=1" alt=""></button>`}).join('')}
 
@@ -2130,8 +2149,16 @@ function watchCloud(){if(cloudUnsub||!USER)return;cloudUnsub=cloudRef().onSnapsh
   const localChanged=S.savedAt>S.syncAt+1;if(localChanged||(cur=='game'&&G&&!G.over))return; let d=null;try{d=JSON.parse(c.d)}catch(e){}if(d)applyCloud(d,c.at,false)},()=>{})}
 window.addEventListener('pagehide',()=>{if(USER&&S.savedAt>(S.syncAt||0))cloudPush()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&USER&&S.savedAt>(S.syncAt||0))cloudPush();if(!document.hidden&&USER&&S.syncAt){cloudRef().get().then(sn=>{if(!sn.exists)return;const c=sn.data();if(c.dev!=DEVID&&c.at>S.syncAt&&!(S.savedAt>S.syncAt+1)&&cur!='game'){try{applyCloud(JSON.parse(c.d),c.at,false)}catch(e){}}}).catch(()=>{})}});
+window.townDo=x=>{const b=document.createElement('button');b.dataset.act=x;b.hidden=true;document.body.appendChild(b);b.click();b.remove()};
+window.townApi={act:a=>townDo(a),info:()=>{const st=mgState(),mini={};for(const k in MINI)mini[k]={n:MINI[k].n,left:Math.max(0,MGPAY-st[k].paid),best:st[k].best};return{daily:dailyReady(),mini}}};
+setInterval(()=>{const T=window.Town3D;if(!T||!T.play)return;const on=cur=='menu'&&$('#mg').hidden&&!$('#modal').classList.contains('on')&&!document.hidden;if(on)T.play(townApi);else T.pause()},150);
 acctInit();
 }
+</script>
+<script type="module">
+const el=document.getElementById('town3d'),flat=document.querySelector('.townwrap');
+try{const T=await import('./town3d.js?v=1');el.hidden=false;flat.hidden=true;await T.start(el,window.townApi);window.Town3D=T;document.getElementById('townsub').textContent='Welcome to Elf Town! Walk around as Santa. Visit a building to go inside, or say hi to an elf in each corner to play a mini-game.'}
+catch(e){console.warn('3D Elf Town could not start, showing the picture town instead.',e);el.hidden=true;el.innerHTML='';flat.hidden=false;window.Town3D=null}
 </script>
 </body>
 </html>
